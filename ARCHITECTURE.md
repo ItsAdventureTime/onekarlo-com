@@ -8,7 +8,7 @@ index.html                 all text and markup
 ├── public/theme.js        before the first paint: controls, saved theme, skipped sections
 └── src/main.ts            starts everything below
     ├── src/story.ts       the opening: job steps and the AI question
-    ├── src/reveal.ts      pictures that play once when they are reached
+    ├── src/reveal.ts      headings and pictures that settle when they are reached
     ├── src/small.ts       lot trace, four AI decisions, payment rule, small pictures,
     │                      hidden email, menu highlight
     ├── src/theme.ts       light and dark switch
@@ -22,7 +22,7 @@ index.html                 all text and markup
 ## Choices
 
 **No framework.** The page has a handful of small interactions, and browser APIs cover
-all of them. The built HTML, CSS and JavaScript come to about 27 kB compressed.
+all of them. The built HTML, CSS and JavaScript come to about 29 kB compressed.
 
 **A separate `theme.js`.** The content security policy blocks inline scripts, and the
 saved theme has to apply before the first paint.
@@ -38,7 +38,13 @@ the fonts arrive. Fonts are cached for a year, so a changed font needs a new fil
 
 **Scroll lines without a script.** The brass squares beside the opening steps and the
 roles use `position: sticky`, and the line is drawn behind them. The strip under the menu
-uses a CSS scroll timeline where the browser has one.
+and the notes on phones use CSS scroll timelines where the browser has them.
+
+**One class for everything that settles.** `reveal.ts` adds `in` to a heading or picture
+when it comes into view, and removes it once the element is below the screen again. The
+stylesheet holds both states and the timing between them. The large headings below the
+opening are split into words by the script, so the HTML keeps them as plain sentences. The
+first heading is split in the HTML, because it has to be ready for the first paint.
 
 **Nothing pinned on phones.** On a wide screen the job record stays beside the steps and
 changes with each one. A phone has no room for that: the record took up most of the screen
@@ -61,7 +67,8 @@ real click or key press, so programs that collect addresses don't find it.
 ## Without scripts or motion
 
 With JavaScript off, every section is visible and the controls that need it stay hidden.
-With reduced motion on, pictures show their last frame and nothing slides or fades.
+With reduced motion on, headings and pictures are already in place. Colors still change and
+short fades remain.
 
 ## Publishing
 

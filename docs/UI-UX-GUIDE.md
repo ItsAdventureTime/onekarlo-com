@@ -13,6 +13,7 @@ The rules for layout, color, motion and interaction. For the words, see the
 - Pin the job record only where it fits beside the steps, from 860 pixels wide and 600
   high. On phones nothing is pinned except the thin progress strip, so no picture can
   cover the words. The menu bar is pinned from 720 pixels wide and 600 high.
+- On phones, leave at least 20 pixels between the progress strip and the name in the menu.
 - Each section is a full-width band with one idea. Navy bands open and close the page.
 - Only the sample job sits in a window. Pictures elsewhere use a plain panel.
 - A project puts the text on one side and the picture on the other, and the sides swap
@@ -82,34 +83,55 @@ The baseline is [WCAG 2.2](https://www.w3.org/TR/WCAG22/) at level AA.
 
 ## Motion
 
-One idea drives the motion: work gets joined up. Three rules follow from it.
+One idea drives the motion: loose pieces get joined up, and the visitor's scrolling does
+the joining. Four rules follow from it.
 
-1. A line draws at a steady speed, and each thing lights up as the line reaches it.
-2. Anything that moves starts where it was and ends where it belongs. The van leaves a
-   real gap under Inspecting, and each note flies to its own row in the record.
-3. The words stay still. Headings and paragraphs don't fade or slide in.
+1. What is below the screen is still loose. It settles as it comes into view, stays settled
+   once it has been passed, and comes loose again only after it has left the screen at the
+   bottom. The lines rewind the same way.
+2. A line draws at a steady speed, and each thing lights up as the line reaches it.
+3. Anything that moves starts where it was and ends where it belongs. The van leaves a real
+   gap under Inspecting, and each note travels to its own row in the record.
+4. The reading text stays still. Large headings are the only words that move.
 
 Effects follow causes. The stock count drops when the item leaves the shelf, and the sold
 count rises when it lands.
 
+The opening is the main event, and everything after it is quieter:
+
+- **Wide screens:** the first note goes into the record while the other three wait on its
+  top edge. Each one leaves when its own step comes up. In a window too short for the
+  queue, all four go in together.
+- **Phones:** the line pulls the notes in as the visitor scrolls. The record fills in one
+  row after another when it is reached.
+- **Both:** the record stays unfinished until the visitor answers the AI suggestion.
+
+Large headings start as loose blue words and settle into a sentence. The closing question
+asks about a mess, so its words start further apart.
+
 | What moves | How long |
 | --- | --- |
 | A button or switch answering a press | 0.1 to 0.16 s |
-| A state change, or details opening | 0.2 to 0.3 s |
-| A note or a card traveling | about 0.4 s |
-| One stop along a line | 0.12 s (`--beat`) |
-| A whole picture | 0.5 to 1.7 s |
-| The five AI stages | under 2 s |
+| A state change, or details opening | 0.2 to 0.5 s |
+| A word, card or box settling | 0.6 to 0.9 s |
+| A note traveling to its row | 0.8 s |
+| One stop along a line | 0.2 s (`--beat`) |
+| A whole picture | 1 to 2.5 s |
 
-- `--ease` is for things that arrive, `--move` for things that travel, and `linear` for
-  lines.
+- Motion has to be noticed to be worth its cost. An earlier version kept most moves under
+  0.4 seconds, and on a real phone it looked as if nothing moved. Judge it at normal
+  scrolling speed, not frame by frame.
+- `--join` is for loose pieces settling, `--ease` for small things that appear, `--move`
+  for things that travel, and `linear` for lines.
 - Scrolling belongs to the visitor. Never change its speed, direction or stops.
-- On wide screens the sample job changes one thing per step, and scrolling up reverses it.
-  On phones the whole record fills in, one row after another. Either way it stays
-  unfinished until the visitor answers the AI suggestion.
-- A picture plays once, when half of it is in view. The five small pictures also replay
-  when a mouse points at them.
-- The square on the opening line tugs down twice, then waits. Nothing loops.
+- A picture starts when about 40% of it is in view. The five small pictures wait on their
+  first frame until 60%, and replay when tapped or pointed at.
+- The square on the opening line tugs down twice, then waits. Nothing loops or bounces.
+- A line ends at its last marker, never partway down an empty screen. It fades out where it
+  goes under the strip.
+- Changing the theme spreads the new colors from the button in a growing square.
+- Loose pieces tilt a few degrees at most, and full-width boxes less than one. They must
+  stay readable while they wait.
 - Reveal a box with `clip-path` when it holds words. Scaling it would stretch them.
 - Prefer `transform`, `opacity` and small `clip-path` areas. Never animate size or
   position properties that move other things.
@@ -117,16 +139,21 @@ count rises when it lands.
 The dots, the square that runs along the line and the blocks that clear when a system's
 details open are small arcade touches. Don't add game characters, names, logos or mazes.
 
-With `prefers-reduced-motion: reduce`, nothing slides or fades, pictures show their
-finished state and the strip is hidden. The sample job still changes with each step.
+With `prefers-reduced-motion: reduce`, nothing travels. Colors and short fades stay,
+because they show what changed. Headings and pictures are already in place, and the strip
+is hidden. The sample job still changes with each step.
 
 ## Building it
 
 - Keep the first screen static so it doesn't wait for a script.
 - Set a picture to its starting state only after the script has started.
 - Start steps and pictures with `IntersectionObserver`. The squares beside the steps and
-  the roles use `position: sticky`, so those lines need no script. The strip under the
-  menu uses a CSS scroll timeline inside `@supports`, and other browsers leave it out.
+  the roles use `position: sticky`, so those lines need no script. The strip and the notes on
+  phones use CSS scroll timelines inside `@supports`, and other browsers leave them out.
+- Give an observer's margin as a share of the screen, not in pixels. A phone's screen grows
+  when the address bar hides, and a fixed margin then fires at the wrong moment.
+- `offsetLeft` and `offsetTop` ignore transforms. Use `spot` in `src/reveal.ts` to measure
+  something that may be moved or tilted at that moment.
 - Paint dots with a gradient or a dashed SVG line with round ends. Safari draws thick dotted
   borders as squares.
 - To make a line give way to another, let the new one grow over it. Safari can skip the
@@ -151,7 +178,9 @@ finished state and the strip is hidden. The sample job still changes with each s
       past roles shows, and switching lots leaves nothing behind.
 - [ ] A link to a section, such as `/#how`, opens at that section.
 - [ ] The first screen shows that the page continues, at phone and desktop sizes.
-- [ ] Reduced motion shows every state without animation.
+- [ ] On a phone and on a desktop, the headings, notes and pictures visibly settle at normal
+      scrolling speed, and do it again after scrolling back up.
+- [ ] Reduced motion shows every state, and nothing travels.
 - [ ] The page is readable with JavaScript turned off.
 - [ ] The built files contain no readable email address.
 - [ ] New copy follows the content guide.
