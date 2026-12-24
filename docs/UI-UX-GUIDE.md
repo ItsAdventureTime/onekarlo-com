@@ -8,8 +8,11 @@ The rules for layout, color, motion and interaction. For the words, see the
 - The page is one guided read from top to bottom: a sample job, the real systems, how
   the work gets done, past roles, the homelab and contact.
 - The first screen must not look finished. The opening text stops short of the fold, so
-  the dotted line, its label and the next heading are already in view. On narrow
-  screens the label waits at the bottom edge instead.
+  the dotted line, its label and the next heading are already in view. On phones the
+  title of the scattered notes does that job.
+- Pin the job record only where it fits beside the steps, from 860 pixels wide and 600
+  high. On phones nothing is pinned except the thin progress strip, so no picture can
+  cover the words. The menu bar is pinned from 720 pixels wide and 600 high.
 - Each section is a full-width band with one idea. Navy bands open and close the page.
 - Only the sample job sits in a window. Pictures elsewhere use a plain panel.
 - A project puts the text on one side and the picture on the other, and the sides swap
@@ -79,22 +82,37 @@ The baseline is [WCAG 2.2](https://www.w3.org/TR/WCAG22/) at level AA.
 
 ## Motion
 
-One idea drives the motion: a dotted line turns solid as work gets done. It appears in
-the line beside the opening steps, the sample job, the method, the AI picture, the roles
-and the strip under the menu.
+One idea drives the motion: work gets joined up. Three rules follow from it.
 
+1. A line draws at a steady speed, and each thing lights up as the line reaches it.
+2. Anything that moves starts where it was and ends where it belongs. The van leaves a
+   real gap under Inspecting, and each note flies to its own row in the record.
+3. The words stay still. Headings and paragraphs don't fade or slide in.
+
+Effects follow causes. The stock count drops when the item leaves the shelf, and the sold
+count rises when it lands.
+
+| What moves | How long |
+| --- | --- |
+| A button or switch answering a press | 0.1 to 0.16 s |
+| A state change, or details opening | 0.2 to 0.3 s |
+| A note or a card traveling | about 0.4 s |
+| One stop along a line | 0.12 s (`--beat`) |
+| A whole picture | 0.5 to 1.7 s |
+| The five AI stages | under 2 s |
+
+- `--ease` is for things that arrive, `--move` for things that travel, and `linear` for
+  lines.
 - Scrolling belongs to the visitor. Never change its speed, direction or stops.
-- The sample job changes one thing per step, and scrolling up reverses it. It stays
+- On wide screens the sample job changes one thing per step, and scrolling up reverses it.
+  On phones the whole record fills in, one row after another. Either way it stays
   unfinished until the visitor answers the AI suggestion.
-- Everything else appears once, within about half a second, and stays.
-- A picture may play once if the movement explains something, such as the van moving to
-  Needs parts. The five small pictures also replay when they come back into view or a
-  mouse points at them, and they rest on their last frame.
-- The AI picture draws one stage after another, in about five seconds. Its text is there
-  from the start.
-- Movement that starts by itself ends within about six seconds. The square on the opening
-  line tugs down three times, then waits.
-- Each marker beside the steps and the roles turns brass only when the square reaches it.
+- A picture plays once, when half of it is in view. The five small pictures also replay
+  when a mouse points at them.
+- The square on the opening line tugs down twice, then waits. Nothing loops.
+- Reveal a box with `clip-path` when it holds words. Scaling it would stretch them.
+- Prefer `transform`, `opacity` and small `clip-path` areas. Never animate size or
+  position properties that move other things.
 
 The dots, the square that runs along the line and the blocks that clear when a system's
 details open are small arcade touches. Don't add game characters, names, logos or mazes.
@@ -105,8 +123,8 @@ finished state and the strip is hidden. The sample job still changes with each s
 ## Building it
 
 - Keep the first screen static so it doesn't wait for a script.
-- Hide content for a reveal only after the script has started.
-- Start steps and reveals with `IntersectionObserver`. The squares beside the steps and
+- Set a picture to its starting state only after the script has started.
+- Start steps and pictures with `IntersectionObserver`. The squares beside the steps and
   the roles use `position: sticky`, so those lines need no script. The strip under the
   menu uses a CSS scroll timeline inside `@supports`, and other browsers leave it out.
 - Serve fonts from this site, subset, as WOFF2. Text outside plain English may load a
@@ -122,8 +140,9 @@ finished state and the strip is hidden. The sample job still changes with each s
 - [ ] A printed page has dark text on white.
 - [ ] The layout reflows at 320 pixels without horizontal scrolling.
 - [ ] The job steps, AI question, lot trace and four AI decisions work with a keyboard.
-- [ ] The sample job runs forward and backward, and its pinned record leaves room for
-      the text on a small phone.
+- [ ] The sample job runs forward and backward.
+- [ ] On a phone, scroll the whole page down and back up. Nothing covers the words, and
+      every button in the record can be tapped.
 - [ ] The first screen shows that the page continues, at phone and desktop sizes.
 - [ ] Reduced motion shows every state without animation.
 - [ ] The page is readable with JavaScript turned off.

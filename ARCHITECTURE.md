@@ -8,7 +8,7 @@ index.html                 all text and markup
 ├── public/theme.js        runs before the first paint: script controls, saved theme
 └── src/main.ts            starts everything below
     ├── src/story.ts       the opening: job steps and the AI question
-    ├── src/reveal.ts      sections and pictures that appear on scroll
+    ├── src/reveal.ts      pictures that play once when they are reached
     ├── src/small.ts       lot trace, four AI decisions, payment rule, small pictures,
     │                      hidden email, menu highlight
     ├── src/theme.ts       light and dark switch
@@ -39,6 +39,18 @@ the fonts arrive. Fonts are cached for a year, so a changed font needs a new fil
 **Scroll lines without a script.** The brass squares beside the opening steps and the
 roles use `position: sticky`, and the line is drawn behind them. The strip under the menu
 uses a CSS scroll timeline where the browser has one.
+
+**Nothing pinned on phones.** On a wide screen the job record stays beside the steps and
+changes with each one. A phone has no room for that: the record took up most of the screen
+and the words slid behind it. Below 860 pixels everything is one column, and the record
+fills in when the visitor reaches it. The move is pure CSS, with `display: contents` and
+grid rows, so the HTML is the same at every width.
+
+**Sections drawn after the first screen.** Everything below the opening starts with
+`content-visibility: auto`, so the browser can skip it while the page opens. `src/main.ts`
+then draws one section at a time in spare moments and turns the setting off. That way
+nothing changes height while someone scrolls. In seven simulated phone tests, the
+browser's typical work on opening fell from about 0.9 seconds to 0.6.
 
 **No email address in the page or the built files.** `startMail` puts it together after a
 real click or key press, so programs that collect addresses don't find it.
