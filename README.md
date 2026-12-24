@@ -31,7 +31,7 @@ finished site to `dist/`.
 | `index.html` | All the text and markup |
 | `src/story.ts` | The opening, where four notes become one record |
 | `src/small.ts` | The lot trace, the four AI decisions, the small pictures, the hidden email |
-| `src/reveal.ts` | Pictures that play once when you reach them |
+| `src/reveal.ts` | Headings and pictures that settle into place when you reach them |
 | `src/theme.ts`, `public/theme.js` | The light and dark versions, both navy |
 | `src/styles/` | Color tokens, layout and components |
 | `public/` | Fonts, share image, 404 page and security headers |
