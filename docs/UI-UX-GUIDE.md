@@ -127,6 +127,10 @@ finished state and the strip is hidden. The sample job still changes with each s
 - Start steps and pictures with `IntersectionObserver`. The squares beside the steps and
   the roles use `position: sticky`, so those lines need no script. The strip under the
   menu uses a CSS scroll timeline inside `@supports`, and other browsers leave it out.
+- Paint dots with a gradient or a dashed SVG line with round ends. Safari draws thick dotted
+  borders as squares.
+- To make a line give way to another, let the new one grow over it. Safari can skip the
+  last frame of a `clip-path` transition and leave part of the old line on the screen.
 - Serve fonts from this site, subset, as WOFF2. Text outside plain English may load a
   second font file, so check the network panel after adding any.
 - Keep the first screen free of late arrivals. Anything a script turns on needs its space
@@ -143,6 +147,9 @@ finished state and the strip is hidden. The sample job still changes with each s
 - [ ] The sample job runs forward and backward.
 - [ ] On a phone, scroll the whole page down and back up. Nothing covers the words, and
       every button in the record can be tapped.
+- [ ] In Safari on an iPhone, upright and sideways, the dots are round, the line beside the
+      past roles shows, and switching lots leaves nothing behind.
+- [ ] A link to a section, such as `/#how`, opens at that section.
 - [ ] The first screen shows that the page continues, at phone and desktop sizes.
 - [ ] Reduced motion shows every state without animation.
 - [ ] The page is readable with JavaScript turned off.
