@@ -7,12 +7,12 @@ hostnames, addresses, and private infrastructure details.
 ## Design principles
 
 1. **Progressive enhancement**: the document remains meaningful HTML; TypeScript
-   adds filtering, dialogs, terminal behavior, and topology interaction.
+   adds the guided opening, the scroll reveals, the lot trace, and the
+   theme switch.
 2. **Small runtime surface**: Vite compiles native TypeScript and CSS without a
    frontend framework runtime or client-side router.
-3. **Data-driven content**: project, profile, navigation, terminal, and topology
-   content live in typed source modules rather than being duplicated in event
-   handlers or styles.
+3. **Content in HTML**: all copy lives in `index.html`, so it can be read, searched,
+   and indexed without JavaScript. Scripts only change state.
 4. **Privacy by default**: public copy uses capability and system-pattern
    language. Identifying client, company, location, host, and credential data
    stays out of the public repository.
@@ -57,56 +57,48 @@ server-side application, runtime database, or API dependency in the browser.
 ## Frontend modules
 
 ```text
-index.html
+index.html                all content and section anchors
+├── public/theme.js       shows script controls and applies a saved theme before paint
 └── src/main.ts
-    ├── src/data.ts       profile, navigation, terminal, topology data
-    ├── src/projects.ts   active-project data and project UI
-    ├── src/terminal.ts   simulated command-line interaction
-    ├── src/topology.ts   node inspector and connection state
-    ├── src/clipboard.ts  copy interaction and status feedback
+    ├── src/story.ts      guided opening: job steps and AI decision
+    ├── src/reveal.ts     sections and pictures that appear once on scroll
+    ├── src/small.ts      lot trace, payment rule, details, navigation highlight
+    ├── src/theme.ts      light and dark mode switch
     └── src/styles/
-        ├── tokens.css       colors, type, spacing, motion tokens
-        ├── main.css         layout and global rules
-        └── components.css   section and component styles
+        ├── fonts.css       self-hosted font faces
+        ├── tokens.css      light and dark color tokens
+        ├── main.css        base, header, progress strip, layout, guided opening
+        └── components.css  job record, buttons, pictures, reveals
 ```
 
-`src/projects.ts` owns the Active Projects & Systems collection. Each entry
-contains a stable identifier, a category, a short capability description,
-representative systems, a status, and optional detail content. Rendering,
-filter state, dialog state, focus return, and empty-state messaging remain in
-the same feature boundary.
+`public/theme.js` is a separate file because the content security policy blocks
+inline scripts.
 
 ## Interaction, accessibility, and memory safety
 
 The interface applies modern web standards and WCAG 2.2 AA accessibility:
 
-- category filters expose their pressed state with `aria-pressed`;
-- project cards are keyboard-operable and open an accessible, labeled dialog;
-- Escape closes the dialog and focus returns to the triggering card;
-- focus trap and `inert` background handling isolate active modal interactions;
-- non-actionable static cards avoid `tabindex="0"` to eliminate redundant keyboard tab stops;
-- interactive targets satisfy the minimum 44px touch target guidelines;
-- contrast ratios for body, dimmed, and terminal text meet WCAG AA standards (≥4.5:1);
-- visible `:focus-visible` styles remain distinct for keyboard navigation;
-- canvas particle loops manage `requestAnimationFrame` with explicit handle tracking,
-  teardown on tab inactivity, and reduced-motion bypass to eliminate CPU/memory leaks;
-- pointer-follow decoration is nonessential and disabled for reduced-motion users.
+- the lot and payment rule buttons expose their pressed state with `aria-pressed`;
+- the job steps are plain text in reading order, and a live region announces changes to
+  the cost line;
+- short project entries use native `details` elements;
+- decorative lines and window controls are hidden from assistive technology;
+- `:focus-visible` styles stay distinct in both themes;
+- with `prefers-reduced-motion: reduce`, nothing is hidden for a reveal and states change
+  without animation.
 
-## Core Web Vitals & LCP performance
+## Loading
 
-The site implements modern CSS and loading optimizations to minimize Largest Contentful Paint:
-
-- `font-size-adjust: from-font` metric stabilization prevents layout reflows during web font swaps;
-- `content-visibility: auto` with `contain-intrinsic-size` defers rendering of offscreen sections (`#projects`, `#topology`, `#philosophy`), minimizing initial layout calculation and main-thread blocking;
-- hero section styles are inlined in `<head>` for zero-delay First Contentful Paint.
+- The first screen is static HTML and CSS and does not wait for a script.
+- Fonts are subset WOFF2 files served from the same origin.
+- The page has no runtime dependencies, canvas, or third-party requests.
 
 ## Responsive layout and content
 
 The page uses a wide shared canvas with fluid gutters on large screens. Text
-blocks keep a local readable measure, while the hero, project collection,
-topology inspector, and philosophy steps use CSS Grid to fill the available
-space. Section spacing is tokenized so adjacent sections do not create a large
-gap by stacking independent spacer values.
+blocks keep a local readable measure. Sections use CSS Grid and collapse to one column
+on phones, where the job record stays pinned at the top while the steps pass below it.
+Screens too small to pin it show the record filled in, in one place.
 
 Visible copy uses English (US), sentence case, short sentences, and concrete
 verbs. Project entries stay anonymized and focus on workflows, constraints,
@@ -234,9 +226,9 @@ See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the runbook.
 
 | Change | Primary files | Verification |
 | --- | --- | --- |
-| Project content | `src/projects.ts`, `docs/CONTENT-GUIDE.md` | build, content/privacy review |
-| Filter or dialog behavior | `src/projects.ts`, `src/main.ts` | keyboard and mobile QA |
+| Project content | `index.html`, `docs/CONTENT-GUIDE.md` | build, content/privacy review |
+| Guided opening or lot trace | `src/story.ts`, `src/small.ts` | keyboard and mobile QA |
 | Layout or motion | `src/styles/` | desktop/mobile/reduced-motion QA |
-| Terminal or topology | `src/terminal.ts`, `src/topology.ts` | build and interaction QA |
+| Theme or reveals | `src/theme.ts`, `public/theme.js`, `src/reveal.ts` | light, dark, and reduced-motion QA |
 | Delivery behavior | `deploy.sh`, `docs/DEPLOYMENT.md` | `bash -n`, sandbox build, dry review |
 | Caddy reference | `quadlet/`, `ARCHITECTURE.md` | format and syntax review |

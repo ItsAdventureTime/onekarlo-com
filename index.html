@@ -2,243 +2,367 @@
 <html lang="en-US">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="dark" />
-  <title>JK de Guzman | Full-stack product engineer</title>
-  <meta name="description" content="Full-stack product engineer building workflow software, mobile tools, self-hosted AI systems, and the Linux platforms behind them." />
-
-  <!-- Canonical & Favicon -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#14284b" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#2b4675" media="(prefers-color-scheme: dark)" />
+  <title>Juan Karlo de Guzman | Full-stack product engineer</title>
+  <meta name="description" content="I learn how your team does the job, then build software that fits the way they work. Job costing, inventory tracking, work orders and the systems behind them." />
   <link rel="canonical" href="https://onekarlo.com/" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23070a12' stroke='%2310b981' stroke-width='8'/><text x='50%' y='58%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='42' fill='%2310b981'>JK</text></svg>" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-  <!-- OpenGraph Social Sharing -->
-  <meta property="og:title" content="JK de Guzman | Full-stack product engineer" />
-  <meta property="og:description" content="A practical look at workflow software, mobile tools, self-hosted AI systems, and reliable Linux platforms." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://onekarlo.com/" />
-  <meta property="og:site_name" content="onekarlo.com" />
-  <meta property="og:image" content="https://onekarlo.com/og-image.svg" />
-  <meta property="og:image:alt" content="onekarlo.com engineering portfolio for JK de Guzman" />
-
-  <!-- Twitter Card -->
+  <meta property="og:site_name" content="Juan Karlo de Guzman" />
+  <meta property="og:title" content="Juan Karlo de Guzman | Full-stack product engineer" />
+  <meta property="og:description" content="One leaking tap, four people, four places to look. See how I turn that into one record everyone can use." />
+  <meta property="og:image" content="https://onekarlo.com/og-image.png" />
+  <meta property="og:image:width" content="1440" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="A finished job record for a leaking tap, next to the words: I build software around the way your team works." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="JK de Guzman | Full-stack product engineer" />
-  <meta name="twitter:description" content="Building workflow software, mobile tools, self-hosted AI systems, and reliable Linux platforms." />
-  <meta name="twitter:image" content="https://onekarlo.com/og-image.svg" />
-  <meta name="twitter:image:alt" content="onekarlo.com engineering portfolio for JK de Guzman" />
 
-  <!-- Google Fonts Preconnect & Optimized Loading -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Critical Inline CSS for Instant First Contentful Paint -->
-  <style>
-    :root { color-scheme: dark; --bg-dark: #070a12; --text-primary: #f8fafc; }
-    html, body { background-color: var(--bg-dark); color: var(--text-primary); margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    .hero-title { font-size: clamp(2.35rem, 4.8vw, 3.6rem); letter-spacing: -0.035em; line-height: 1.15; text-wrap: balance; }
-    .hero-subtitle { font-size: 1.1rem; color: #94a3b8; line-height: 1.7; text-wrap: pretty; }
-  </style>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "WebSite", "name": "Juan Karlo de Guzman", "url": "https://onekarlo.com/"}
+  </script>
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/src/styles/main.css" />
 </head>
 <body>
+  <a class="skip" href="#main">Skip to the main content</a>
 
-  <!-- Accessible Skip to Content Anchor -->
-  <a href="#main-content" class="skip-link">Skip to main content</a>
-
-  <!-- Ambient Particle Canvas -->
-  <canvas id="bg-canvas" aria-hidden="true"></canvas>
-
-  <!-- Interactive Cursor Spotlight Follower -->
-  <div id="cursor-glow" aria-hidden="true"></div>
-
-  <!-- Navigation Header -->
-  <header class="site-header" id="site-header">
-    <div class="container nav-wrapper">
-      <a href="#hero" class="brand-logo" aria-label="onekarlo.com home">
-        <span class="dot"></span>
-        <span class="brand-text-full">onekarlo.com</span>
-        <span class="brand-text-short">onekarlo</span>
-      </a>
-      
-      <nav class="nav-menu-container" aria-label="Main navigation">
-        <ul class="nav-menu" id="nav-menu">
-          <li><a href="#hero" class="nav-link active">Home</a></li>
-          <li><a href="#projects" class="nav-link">Projects</a></li>
-          <li><a href="#topology" class="nav-link">Topology</a></li>
-          <li><a href="#philosophy" class="nav-link">Philosophy</a></li>
-        </ul>
-        <div id="nav-slider" class="nav-slider-indicator" aria-hidden="true"></div>
-      </nav>
-
-      <!-- Direct LinkedIn Connect Action -->
-      <a href="https://www.linkedin.com/in/juan-karlo-de-guzman-51b79517/" target="_blank" rel="noopener noreferrer" id="open-contact-btn" class="nav-btn">
-        <span class="btn-text-full">Connect with me ↗</span>
-        <span class="btn-text-short">Connect ↗</span>
-      </a>
-    </div>
+  <header class="menubar">
+    <a class="brand" href="#top">Juan&nbsp;Karlo de&nbsp;Guzman</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#how">How I work</a>
+      <a href="#experience">Experience</a>
+      <a href="#homelab">Homelab</a>
+    </nav>
+    <button class="theme" id="theme" type="button" hidden>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" /></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" /></svg>
+    </button>
+    <a class="btn small" href="https://www.linkedin.com/in/juan-karlo-de-guzman-51b79517/" target="_blank" rel="noopener noreferrer">Connect<span class="wide"> on LinkedIn</span></a>
   </header>
+  <div class="progress" aria-hidden="true"><i></i><b></b></div>
 
-  <main id="main-content">
-    <!-- Hero & System Matrix Section -->
-    <section id="hero" class="hero-section">
-      <div class="container hero-grid">
-        <!-- Hero Text & Pillar Cards -->
-        <div class="reveal-on-scroll">
-          <div class="hero-telemetry-bar">
-            <div class="telemetry-item">
-              <span class="telemetry-dot"></span>
-              <span>Mac mini M1</span>
-            </div>
-            <span class="telemetry-divider">/</span>
-            <div class="telemetry-item">
-              <span>OrbStack Docker</span>
-            </div>
-            <span class="telemetry-divider">/</span>
-            <div class="telemetry-item">
-              <span>Cloudflare Tunnels</span>
-            </div>
+  <main id="main">
+    <!-- The guided opening: scattered notes become one record -->
+    <section class="band navy" id="top" aria-labelledby="hero-title">
+      <div class="wrap scrolly">
+        <div class="lead">
+          <h1 id="hero-title">I build software around the way your team works.</h1>
+          <p class="intro">I’m Juan Karlo, a full-stack product engineer. I learn how the job really gets done, find where information goes missing, and build one app that holds it together.</p>
+          <div class="actions">
+            <a class="btn big" href="#s1">Show me how</a>
+            <a class="link" href="#work">Skip to the work</a>
           </div>
+        </div>
 
-          <h1 class="hero-title">
-            I build products for <span class="title-accent">real work</span>
-          </h1>
-
-          <p class="hero-subtitle">
-            I design, build, and run workflow software, internal tools, self-hosted services, and the homelab infrastructure behind them.
-          </p>
-
-          <!-- 4 Pillar Cards -->
-          <div class="pillar-grid">
-            <div class="pillar-card">
-              <div class="pillar-icon-box">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+        <div class="stage" id="stage">
+          <div class="slips" aria-hidden="true">
+            <p class="slips-title">One leaking tap. Four people, four places to look.</p>
+            <div class="slip note"><p>Receptionist’s notebook</p><b>Tap leaking. Call back?</b></div>
+            <div class="slip chat"><p>Technician’s phone</p><b>Need a valve for this one</b></div>
+            <div class="slip mail"><p>Buyer’s inbox</p><b>Which job is this valve for?</b></div>
+            <div class="slip sheet"><p>Office spreadsheet</p><b>Travel time</b><b>?</b></div>
+          </div>
+          <div class="win record">
+            <p class="bar">tap-job</p>
+            <div class="record-in">
+              <div class="record-head"><h2>Kitchen tap</h2><p class="status" id="status">Done</p></div>
+              <nav class="track" aria-label="Steps in the example job">
+                <a href="#s1">Call</a><a href="#s2">Repair</a><a href="#s3">Part</a><a href="#s4">Bill</a>
+              </nav>
+              <ul class="rows">
+                <li><span>Receptionist</span><b>Kitchen tap is leaking</b></li>
+                <li><span>Technician</span><b>Needs a new valve</b></li>
+                <li><span>Buyer</span><b>Tap valve ordered</b></li>
+                <li><span>Bookkeeper</span><b>Visit, valve<i id="travel" hidden>, travel</i></b></li>
+              </ul>
+              <div class="slot">
+                <div class="cost"><h3>What did the job cost?</h3><p id="cost" role="status">The repair visit and the valve, all on one record.</p></div>
+                <div class="ai needs-js" id="ai">
+                  <h3>Is travel time missing?</h3>
+                  <p>AI suggests adding it. You decide.</p>
+                  <div class="pair">
+                    <button class="btn ai-yes" id="ai-add" type="button">Add it</button>
+                    <button class="btn ai-no" id="ai-skip" type="button">Leave it out</button>
+                  </div>
+                </div>
               </div>
-              <h3>Product engineering</h3>
-              <p>Workflow apps for audits, approvals, traceability, and day-to-day operations.</p>
-            </div>
-
-            <div class="pillar-card">
-              <div class="pillar-icon-box">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a8 8 0 0 0-8 8c0 3.36 2.07 6.24 5 7.42V20a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-2.58c2.93-1.18 5-4.06 5-7.42a8 8 0 0 0-8-8z"></path><line x1="10" y1="14" x2="14" y2="14"></line></svg>
-              </div>
-              <h3>AI infrastructure and serving</h3>
-              <p>Model routing with PyTorch and vLLM, Go proxies, GPU workloads, and side-by-side evaluation.</p>
-            </div>
-
-            <div class="pillar-card">
-              <div class="pillar-icon-box">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
-              </div>
-              <h3>Platform engineering and homelab</h3>
-              <p>Dedicated Mac mini M1 hardware, OrbStack Docker containers, Cloudflare Tunnels, and zero open router ports.</p>
-            </div>
-
-            <div class="pillar-card">
-              <div class="pillar-icon-box">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
-              </div>
-              <h3>Systems and operations</h3>
-              <p>I map business processes, write practical runbooks, and keep self-hosted services easy to maintain.</p>
             </div>
           </div>
         </div>
 
-        <!-- Interactive Terminal Emulator -->
-        <div id="terminal-app" class="reveal-on-scroll">
-          <!-- Rendered dynamically by src/terminal.ts -->
+        <div class="steps">
+          <div class="step" id="s1"><h2>Someone calls about a leak.</h2><p>The receptionist writes it down once, and the job gets its own record. Everyone after that works from the same page.</p></div>
+          <div class="step" id="s2"><h2>The technician finds the cause.</h2><p>The missing part goes on the record, not in a chat message that someone has to remember.</p></div>
+          <div class="step" id="s3"><h2>The buyer orders the valve.</h2><p>The order already says which job it’s for, so nobody has to ask.</p></div>
+          <div class="step" id="s4"><h2>The bookkeeper checks the bill.</h2><p>The software spots a gap: nobody mentioned travel time. AI can suggest the fix, but a person decides. <strong class="needs-js">Try it on the record.</strong></p></div>
+          <div class="step" id="s5"><h2>Now everyone can see what the job cost.</h2><p>Four people, one record, and no chasing. That’s the kind of software I build.</p><a class="link" href="#work">See the real systems</a></div>
         </div>
       </div>
     </section>
 
-    <!-- Filterable Case Studies & Projects -->
-    <section id="projects" class="section projects-section">
-      <!-- SmoothUI-inspired composition boundary adapted to vanilla DOM + Motion (no React/Tailwind runtime). -->
-      <div class="container" data-reveal-stagger="smoothui-inspired">
-        <div class="section-header">
-          <span class="section-tag">Selected work, anonymized</span>
-          <h2 class="section-title">Active projects and systems</h2>
-          <p class="section-description">
-            These projects cover workflow software, mobile companions, and the systems behind them. The details stay focused on the work and the technical choices.
-          </p>
-        </div>
-        <div class="projects-context" aria-label="Project focus areas">
-          <div class="projects-context-item">
-            <span class="projects-context-index tabular-nums">01</span>
-            <span>Workflow software</span>
+    <!-- Work -->
+    <section class="band" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <header class="head rv">
+          <h2 id="work-title">That job was made up. These are real.</h2>
+          <p>Four places where information kept getting lost, and what I built for each. Client details stay private, so I redrew the screens with made-up data.</p>
+        </header>
+
+        <article class="proj" aria-labelledby="p1">
+          <div class="proj-text rv">
+            <h3 id="p1">Service operations and job costing</h3>
+            <dl class="why">
+            <div><dt>The problem</dt><dd>Spreadsheets and handoffs hid who had approved a purchase and what a job had actually cost.</dd></div>
+            <div><dt>What I built</dt><dd>One work order that holds the whole record, instead of separate purchasing, billing and expense modules. Every cost traces back to one job.</dd></div>
+            <div><dt>The hard part</dt><dd>I have no accountancy background. I got there by listening, staying curious and doing the research.</dd></div>
+            </dl>
+            <details class="how">
+              <summary>How it works</summary>
+              <ul class="facts"><li>Purchases and expenses each have a clear approval step.</li><li>One supplier invoice can be split across several work orders.</li><li>Photos, receipts and invoices stay with the record they belong to.</li></ul>
+            </details>
+            <p class="stack">React, TypeScript, FastAPI, PostgreSQL</p>
           </div>
-          <div class="projects-context-item">
-            <span class="projects-context-index tabular-nums">02</span>
-            <span>Mobile tools</span>
+          <figure class="shot rv">
+            <ol class="chain" aria-label="Steps on one job record">
+              <li>Estimate</li><li>Work order</li><li>Purchase</li><li>Supplier invoice</li><li>Bill</li>
+            </ol>
+            <table class="bars">
+              <caption>Planned against actual</caption>
+              <thead><tr><th scope="col">Cost</th><th scope="col">Compared</th><th scope="col">Result</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Labor</th><td><span class="plan" style="--w:62%"></span><span class="real" style="--w:58%"></span></td><td>Under plan</td></tr>
+                <tr><th scope="row">Parts</th><td><span class="plan" style="--w:48%"></span><span class="real over" style="--w:86%"></span></td><td><strong>Over plan</strong></td></tr>
+                <tr><th scope="row">Expenses</th><td><span class="plan" style="--w:24%"></span><span class="real" style="--w:24%"></span></td><td>On plan</td></tr>
+              </tbody>
+            </table>
+            <p class="key"><span class="plan"></span>Planned <span class="real"></span>Actual</p>
+            <figcaption>Parts cost more than planned on this job, and you can see it without opening a spreadsheet.</figcaption>
+          </figure>
+        </article>
+
+        <article class="proj full" aria-labelledby="p2">
+          <div class="proj-text rv">
+            <h3 id="p2">Inventory traceability</h3>
+            <dl class="why">
+            <div><dt>The problem</dt><dd>Generic stock tools hid expiry dates and batch history behind slow, separate screens.</dd></div>
+            <div><dt>What I built</dt><dd>One flow from receiving to dispatch, with lot numbers, serial numbers and expiry checks. A team handling regulated supplies can say which supplier’s batch went into which delivery.</dd></div>
+            </dl>
+            <details class="how">
+              <summary>How it works</summary>
+              <ul class="facts"><li>Stock that expires first is offered first.</li><li>Receiving works with a handheld scanner and a keyboard.</li><li>Quotes reuse the same pricing and approval rules.</li></ul>
+            </details>
+            <p class="stack">React, TypeScript, PostgreSQL</p>
           </div>
-          <div class="projects-context-item">
-            <span class="projects-context-index tabular-nums">03</span>
-            <span>AI and homelab systems</span>
+          <figure class="shot rv">
+            <div class="trace" id="trace" data-lot="a">
+              <div class="trace-pick" role="group" aria-label="Choose a lot to trace">
+                <p>Where did it go?</p>
+                <button class="btn pick needs-js" type="button" data-lot="a" aria-pressed="true">Trace lot A</button>
+                <button class="btn pick needs-js" type="button" data-lot="b" aria-pressed="false">Trace lot B</button>
+              </div>
+              <ol class="trace-map">
+                <li><div class="col">Supplier</div><p class="a">First supplier</p><p class="b">Second supplier</p></li>
+                <li><div class="col">Receiving</div><p class="a">Lot A scanned</p><p class="b">Lot B scanned</p></li>
+                <li><div class="col">Storage</div><p class="a">Expires soon, use first</p><p class="b">Expires later</p></li>
+                <li><div class="col">Dispatch</div><p class="a">Morning order</p><p class="a">Afternoon order</p><p class="b">Next day’s order</p></li>
+              </ol>
+            </div>
+            <figcaption>Pick a lot to see which supplier it came from and which orders it went into.</figcaption>
+          </figure>
+        </article>
+
+        <article class="proj flip" aria-labelledby="p3">
+          <div class="proj-text rv">
+            <h3 id="p3">Workshop work orders</h3>
+            <dl class="why">
+            <div><dt>The problem</dt><dd>Paper repair orders led to idle time, missing parts and vehicles leaving before the final check.</dd></div>
+            <div><dt>What I built</dt><dd>One shared board for service advisors, parts staff and technicians. It covers intake photos, estimates, approvals and parts costs.</dd></div>
+            </dl>
+            <details class="how">
+              <summary>How it works</summary>
+              <ul class="facts"><li>Every estimate has an approval step.</li><li>Used parts come off the stock count.</li><li>A vehicle can’t be released until its checklist is done.</li></ul>
+            </details>
+            <p class="stack">React, TypeScript, FastAPI, PostgreSQL</p>
           </div>
-        </div>
-        <div id="projects-filter-bar" class="projects-filter-bar" role="group" aria-label="Project categories">
-          <!-- Filter buttons rendered by src/projects.ts -->
-        </div>
-        <div id="projects-grid" class="projects-grid">
-          <!-- Project cards rendered by src/projects.ts -->
+          <figure class="shot rv">
+            <div class="board">
+              <section><div class="col">Arrived</div><p class="job">Gray van<span>Brakes squeal</span></p><p class="job">Blue car<span>Oil leak</span></p><p class="job">Small truck<span>Won’t start</span></p></section>
+              <section><div class="col">Inspecting</div><p class="job">Red truck<span>Pulls to the left</span></p><p class="job">Silver car<span>Warning light</span></p><p class="job">Yellow taxi<span>Clutch slips</span></p></section>
+              <section><div class="col">Needs parts</div><p class="job now" id="van">White van<span>Battery on order</span></p><p class="job">Black pickup<span>Mirror arrived</span></p></section>
+              <section><div class="col">Final check</div><div class="job"><p>Green car</p><ul class="checks"><li class="done">Test drive</li><li class="done">Old parts shown</li><li>Signed off</li></ul></div><p class="job">Gray wagon<span>Ready to collect</span></p></section>
+            </div>
+            <figcaption>The white van needs a battery, so it moves to Needs parts and everyone knows why it’s waiting.</figcaption>
+          </figure>
+        </article>
+
+        <article class="proj" aria-labelledby="p4">
+          <div class="proj-text rv">
+            <h3 id="p4">A language program that uses its own feedback</h3>
+            <dl class="why">
+            <div><dt>The problem</dt><dd>Learners and teachers had no consistent way to connect feedback, practice and progress.</dd></div>
+            <div><dt>What I built</dt><dd>A program where a speaking or writing assessment decides the next practice activity. Teachers follow the same steps, even when they work remotely.</dd></div>
+            </dl>
+            <details class="how">
+              <summary>How it works</summary>
+              <ul class="facts"><li>Skills are scored against CEFR, a common scale for language levels.</li><li>New teachers start with written procedures.</li><li>Progress is tracked across learning cycles.</li></ul>
+            </details>
+            <p class="stack">Curriculum, scoring guides, teacher onboarding, progress reviews</p>
+          </div>
+          <figure class="shot rv">
+            <table class="levels">
+              <caption>Speaking assessment</caption>
+              <thead><tr><th scope="col">Skill</th><th scope="col">A1</th><th scope="col">A2</th><th scope="col">B1</th><th scope="col">B2</th><th scope="col">C1</th><th scope="col">C2</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Vocabulary</th><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"><span class="sr">Current level</span></td><td></td><td></td></tr>
+                <tr><th scope="row">Fluency</th><td class="f"></td><td class="f"></td><td class="f"><span class="sr">Current level</span></td><td></td><td></td><td></td></tr>
+                <tr class="low"><th scope="row">Grammar</th><td class="f"></td><td class="f"><span class="sr">Current level, the lowest skill</span></td><td></td><td></td><td></td><td></td></tr>
+                <tr><th scope="row">Pronunciation</th><td class="f"></td><td class="f"></td><td class="f"><span class="sr">Current level</span></td><td></td><td></td><td></td></tr>
+              </tbody>
+            </table>
+            <p class="next"><strong>Next lesson:</strong> tell a story about last weekend, using the past tense.</p>
+            <figcaption>Grammar has the lowest score, so the next lesson practices grammar.</figcaption>
+          </figure>
+        </article>
+
+        <div class="more rv" id="more">
+          <h3>Five more systems</h3>
+          <details name="more">
+            <summary>Self-hosted model evaluation</summary>
+            <div class="det">
+              <p>A private place to run open AI models and compare their answers side by side, with the routing and computing cost in view.</p>
+              <ul class="facts"><li>One gateway chooses the model and switches to another if the first one fails.</li><li>Answers stream in as they are written.</li><li>GPU servers are matched to the workload.</li></ul>
+              <p class="stack">PyTorch, vLLM, Go, Linux</p>
+            </div>
+          </details>
+          <details name="more">
+            <summary>Project controls and progress billing</summary>
+            <div class="det">
+              <p>Connects budgets, purchasing, billing and collections for project work, so commitments and cash can be compared in one place.</p>
+              <ul class="facts"><li>An approval table covers requests, orders and expenses.</li><li>Billing keeps track of retained amounts and changes to the contract.</li><li>Accounting exports keep a stable format.</li></ul>
+              <p class="stack">React, TypeScript, CSV and Excel exports</p>
+            </div>
+          </details>
+          <details name="more">
+            <summary>Field companion apps</summary>
+            <div class="det">
+              <p>Phone apps for people working away from a desk. They capture photos and notes, approve requests and update a job’s status.</p>
+              <ul class="facts"><li>Each screen follows the task, not the desktop menu.</li><li>Web and phone share the same records.</li><li>The app always shows whether a change has been saved.</li></ul>
+              <p class="stack">iOS, Android, shared APIs</p>
+            </div>
+          </details>
+          <details name="more">
+            <summary>Storefront and stock management</summary>
+            <div class="det">
+              <p>A full online store built as a teaching demo for an information systems course, with a shop in front and stock control behind it.</p>
+              <ul class="facts"><li>Checkout and stock counts change together, or not at all.</li><li>Payments are simulated.</li><li>Teachers can reset the demo to a clean state.</li></ul>
+              <p class="stack">React, TypeScript, Hono, Cloudflare Workers, D1</p>
+            </div>
+          </details>
+          <details name="more">
+            <summary>Repeatable application hosting</summary>
+            <div class="det">
+              <p>A Linux hosting setup that can be rebuilt from its own definition files and rolled back when an update goes wrong.</p>
+              <ul class="facts"><li>Each service runs in its own container with limited rights.</li><li>Updates replace the whole system image at once.</li><li>Every service is described in a file, not set up by hand.</li></ul>
+              <p class="stack">Linux, Podman, systemd, SELinux</p>
+            </div>
+          </details>
         </div>
       </div>
     </section>
 
-    <!-- Interactive System Topology Inspector -->
-    <section id="topology" class="section">
-      <div class="container" data-reveal-stagger="smoothui-inspired">
-        <div class="section-header">
-          <span class="section-tag">Infrastructure</span>
-          <h2 class="section-title">How the production stack fits together</h2>
-          <p class="section-description">
-            Select a layer to see its role, runtime settings, and security controls.
-          </p>
-        </div>
-        <div class="topology-wrapper">
-          <!-- Data Flow Beam Indicator Bar -->
-          <div class="topology-beam-bar" aria-label="Data flow pipeline">
-            <div class="beam-step"><span>Anycast CDN</span> <span class="beam-arrow">➔</span></div>
-            <div class="beam-step"><span>Cloudflare Tunnel</span> <span class="beam-arrow">➔</span></div>
-            <div class="beam-step"><span>Mac mini M1</span> <span class="beam-arrow">➔</span></div>
-            <div class="beam-step"><span>OrbStack Docker</span> <span class="beam-arrow">➔</span></div>
-            <div class="beam-step"><span>Self-hosted services</span></div>
+    <!-- How I work -->
+    <section class="band navy" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <header class="head rv">
+          <h2 id="how-title">How I get there</h2>
+          <p>The code comes third. The first two steps decide whether it’s worth writing.</p>
+        </header>
+        <ol class="method rv">
+          <li><h3>Walk through a real job</h3><p>I start with how your team does it today, including who approves purchases and where costs get written down.</p></li>
+          <li><h3>Decide what the app must do</h3><p>We look at the decisions people make during the job and settle what the software needs to handle.</p></li>
+          <li><h3>Build it and put it live</h3><p>I build the screens, the database and everything between them, then deploy and maintain the result.</p></li>
+          <li><h3>Test it against the job’s rules</h3><p>Running without errors isn’t enough. It has to follow the same rules your team does.</p></li>
+        </ol>
+        <div class="review">
+          <div class="rv">
+            <h3>AI writes code. I answer for it.</h3>
+            <p>I use AI coding agents throughout development. I review their code, test it against the business rules and take responsibility for what ships.</p>
+            <p>Here’s a made-up example. The rule is to pay a supplier only after the goods arrive. The AI’s first version forgot that, so I added the missing check.</p>
           </div>
-
-          <div id="topology-nodes" class="topology-nodes-grid" role="group" aria-label="Production topology layers">
-            <!-- Rendered dynamically by src/topology.ts -->
-          </div>
-          <div id="topology-detail">
-            <!-- Detail card rendered by src/topology.ts -->
+          <div class="demo rv">
+            <pre class="diff"><code><span>function canPay(order) {</span><del>  return order.approved</del><ins>  return order.approved
+    &amp;&amp; order.received</ins><span>}</span></code></pre>
+            <div class="rule needs-js" role="group" aria-label="Test the payment rule">
+              <button class="toggle" type="button" id="r-approved" aria-pressed="true">Order approved</button>
+              <button class="toggle" type="button" id="r-received" aria-pressed="false">Goods received</button>
+              <p class="result" id="result" role="status" data-ok="false">Payment blocked: the goods haven’t arrived.</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Operating Philosophy Pipeline -->
-    <section id="philosophy" class="section">
-      <div class="container" data-reveal-stagger="smoothui-inspired">
-        <div class="section-header">
-          <span class="section-tag">Working style</span>
-          <h2 class="section-title">How I work</h2>
-          <p class="section-description">
-            I start with the logs, test the boundaries, and trace failures until the cause is clear.
-          </p>
+    <!-- Experience -->
+    <section class="band" id="experience" aria-labelledby="exp-title">
+      <div class="wrap">
+        <header class="head rv">
+          <h2 id="exp-title">I’ve worked on the other side of the screen</h2>
+          <p>These roles showed me how much of a business can depend on spreadsheets, email and information that lives in someone’s head. The full timeline is on <a href="https://www.linkedin.com/in/juan-karlo-de-guzman-51b79517/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
+        </header>
+        <ol class="roles">
+          <li class="role rv is-now"><div><h3>Product engineer and solutions consultant</h3><p class="now">What I do now</p><p>I design and build web applications for small businesses. I start by mapping how the team handles a job, then deploy and maintain what I build.</p></div><div class="mini" aria-hidden="true"><ol class="mini-flow"><li>Map</li><li>Build</li><li>Deploy</li><li>Maintain</li></ol></div></li>
+          <li class="role rv"><div><h3>Project coordinator and executive assistant</h3><p>I helped founders plan weekly sprints, recorded decisions and followed up on open tasks.</p></div><div class="mini" aria-hidden="true"><div class="mini-week"><i>M</i><i>T</i><i>W</i><i>T</i><i>F</i><b style="grid-area:2/1/3/3">Plan</b><b style="grid-area:3/2/4/5" class="on">Follow up</b><b style="grid-area:4/4/5/6">Report</b></div></div></li>
+          <li class="role rv"><div><h3>Business development</h3><p>I researched prospects, tracked outreach, and drafted proposals and service agreements.</p></div><div class="mini" aria-hidden="true"><ol class="mini-pipe"><li>Research</li><li>First contact</li><li>Proposal</li><li>Agreement</li></ol></div></li>
+          <li class="role rv"><div><h3>Paralegal</h3><p>I kept case files and schedules current, proofread legal documents and processed invoices.</p></div><div class="mini" aria-hidden="true"><div class="mini-doc"><p>Engagement letter</p><span style="--w:92%"></span><span style="--w:78%" class="fix"></span><span style="--w:86%"></span></div></div></li>
+          <li class="role rv"><div><h3>Customer and technical support</h3><p>I found the cause of product and service problems, handled warranty claims and arranged repair visits.</p></div><div class="mini" aria-hidden="true"><div class="mini-chat"><p>It stopped working again.</p><p>What happened just before that?</p></div></div></li>
+          <li class="role rv"><div><h3>Teacher manager</h3><p>I reviewed online classes against each student’s goals, coached teachers and checked that the changes lasted.</p></div><div class="mini" aria-hidden="true"><ul class="checks plain"><li class="done">Matches the student’s goal</li><li class="done">Student speaks often</li><li>Mistakes picked up later</li></ul></div></li>
+          <li class="role rv"><div><h3>English teacher</h3><p>I planned one-on-one and group lessons around each student’s goals and coached students for English exams.</p></div><div class="mini" aria-hidden="true"><ol class="mini-lesson"><li>Listen</li><li>Practice</li><li>Speak</li><li>Feedback</li></ol></div></li>
+          <li class="role rv"><div><h3>Websites, servers and film</h3><p>I looked after websites and their servers. I also studied production design, and edited and color-corrected a short film.</p></div><div class="mini" aria-hidden="true"><div class="mini-film"><figure><div class="strip"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i></div><figcaption>Before color correction</figcaption></figure><figure><div class="strip graded"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i></div><figcaption>After</figcaption></figure></div></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Homelab -->
+    <section class="band tint" id="homelab" aria-labelledby="lab-title">
+      <div class="wrap">
+        <div class="lab-text rv">
+          <h2 id="lab-title">Where I try things first</h2>
+          <div>
+            <p>I run demos and my own tools on a Mac mini at home. Each app gets its own container, so a broken experiment stays in its box.</p>
+            <p>Visitors come in through a private tunnel, and my router has no ports open to the internet. This site doesn’t depend on it: Cloudflare’s network serves the pages you’re reading.</p>
+          </div>
         </div>
-        <div id="philosophy-pipeline" class="philosophy-pipeline">
-          <!-- Rendered dynamically by src/main.ts -->
+        <ol class="route rv" aria-label="How a visitor reaches a demo">
+          <li>Your browser</li><li>Cloudflare</li><li>Private tunnel</li><li>Mac mini</li><li>One container per app</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Close -->
+    <section class="band navy close" id="hello" aria-labelledby="hello-title">
+      <div class="wrap">
+        <h2 id="hello-title" class="rv">So, what’s your messiest workflow?</h2>
+        <div class="rv">
+          <p class="intro">Tell me how one job moves through your team. That’s where I start.</p>
+          <div class="actions">
+            <a class="btn big" href="https://www.linkedin.com/in/juan-karlo-de-guzman-51b79517/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
+            <a class="link" href="mailto:hello@example.com">hello@example.com</a>
+            <a class="link" href="https://github.com/ItsAdventureTime" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Project Deep-Dive Modal Root -->
-  <div id="project-modal-root"></div>
-
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container">
-      <p>© 2026 <b>Juan Karlo "JK" de Guzman</b>. Built with TypeScript and Vite. Served from the edge via Cloudflare Workers and backed by a local Mac mini M1 homelab.</p>
-    </div>
+  <footer class="foot">
+    <p>© 2026 Juan Karlo de Guzman</p>
+    <p>The data in the pictures is made up. The experience behind it isn’t.</p>
   </footer>
 
   <script type="module" src="/src/main.ts"></script>

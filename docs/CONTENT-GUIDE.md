@@ -1,7 +1,7 @@
 # Public Content Guide
 
-This guide is the source of truth for the public **Active Projects & Systems**
-section and related portfolio copy.
+This guide is the source of truth for the public work, experience, and homelab
+copy.
 
 ## Goal
 
@@ -48,27 +48,22 @@ motion, and content review.
 
 ## Project entry model
 
-Project data lives in src/data.ts as PROJECTS_DATA. Each entry should keep
-the existing typed shape:
+Projects live in `index.html`, in the `#work` section. There are two kinds.
 
-| Field | Guidance |
+A full story has text on one side and a picture on the other:
+
+| Part | Guidance |
 | --- | --- |
-| id | Stable internal identifier such as p9; never encode a client name |
-| title | Capability-focused title; avoid product or organization names |
-| category | Existing typed filter category |
-| categoryLabel | Short user-facing category label |
-| description | One concise statement of the system's value |
-| tags | Frameworks, patterns, or capabilities that are safe to share |
-| metrics | Verifiable build signals; avoid identifying volume or dates |
-| caseStudy.overview | Anonymized scope and workflow |
-| caseStudy.challenge | The generalized operational problem |
-| caseStudy.solution | The architectural response |
-| caseStudy.architectureHighlights | Four or fewer concrete patterns |
-| caseStudy.techStack | Grouped technologies without private endpoints |
+| Title | What the system does; avoid product or organization names |
+| The problem | One or two sentences about how the work was done before |
+| What I built | The response, in terms of the people who use it |
+| How it works | Concrete rules or behaviors, one line each, in a `details` element |
+| Tools | Technologies only, with no private endpoints |
+| Picture | A redrawn screen with made-up data, never a screenshot |
+| Caption | One sentence that says what the picture shows |
 
-Use the existing category before adding a new one. If a new category is
-necessary, update the ProjectItem type, the filter list, styles, and this
-guide in the same change.
+A short entry is a `details` element with one paragraph, up to three points, and
+the tools. Keep the note above the stories that says the screens use made-up data.
 
 ## Writing pattern
 
@@ -95,12 +90,12 @@ The system for [named company] in [location] processes [identifying volume].
 
 ## Interaction and accessibility expectations
 
-When changing project cards or dialogs:
+When changing a project:
 
-- keep filters as real buttons with an accurate aria-pressed state;
-- keep cards keyboard-operable and preserve visible focus;
-- keep the dialog labeled, modal, dismissible with Escape, and focus-restoring;
-- preserve readable contrast and narrow-screen layout;
+- use native `details` elements for short entries and for How it works;
+- keep the lot buttons as real buttons with an accurate aria-pressed state;
+- give each illustration a text equivalent, or hide it when the copy says the same;
+- preserve readable contrast in light and dark mode;
 - keep decorative motion nonessential and honor prefers-reduced-motion.
 
 Use [WCAG 2.2](https://www.w3.org/TR/WCAG22/) and [MDN's reduced-motion

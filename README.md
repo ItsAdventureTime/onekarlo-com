@@ -15,16 +15,14 @@ clients, companies, locations, hosts, or private infrastructure.
 
 ## What it demonstrates
 
-- A data-driven **Active Projects & Systems** section with category filters,
-  accessible project details, and mobile-friendly cards.
-- A simulated terminal and topology inspector built with browser APIs.
-- Core Web Vitals & LCP performance optimization (`font-size-adjust` metric stabilization,
-  `content-visibility: auto` layout deferral, and zero-runtime CSS).
-- WCAG 2.2 AA accessibility (streamlined keyboard tab flow, high-contrast tokens,
-  and minimum 44px touch targets).
-- Memory-safe client lifecycles with guarded `requestAnimationFrame` and event cleanup.
-- A lightweight HTML, TypeScript, and CSS application with no frontend
-  framework runtime.
+- A guided opening: four scattered notes about one made-up repair job become a single
+  record as the visitor scrolls, including a decision AI leaves to a person.
+- Four project stories with small working illustrations, and five shorter entries
+  in native `details` elements.
+- Light and dark mode. The page follows the system setting until the visitor
+  uses the switch.
+- Plain HTML content that stays readable without JavaScript.
+- Self-hosted fonts and no runtime dependencies.
 - A sandboxed build and Cloudflare Workers Static Assets deployment path.
 
 ## Stack
@@ -46,11 +44,13 @@ accessible to the public (`workers_dev: false`).
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` | Document shell, metadata, and section anchors |
-| `src/data.ts` | Profile, navigation, terminal, and topology data |
-| `src/projects.ts` | Active-project data and project rendering |
-| `src/styles/` | Tokens, layout, and component styles |
-| `public/` | Static assets and fallback pages |
+| `index.html` | All page content, metadata, and section anchors |
+| `src/story.ts` | The guided opening, where four notes become one job record |
+| `src/reveal.ts` | Sections and pictures that appear once on scroll |
+| `src/theme.ts`, `public/theme.js` | Light and dark mode switch |
+| `src/small.ts` | Lot trace, payment rule, project details, and navigation highlight |
+| `src/styles/` | Fonts, tokens, layout, and component styles |
+| `public/` | Fonts, share image, and fallback page. `og-image.png` is a 1440 by 900 screenshot of `og-image.svg` set in Red Hat Display |
 | `quadlet/` | Sanitized Caddy and Quadlet reference fragments |
 | `docs/` | Content, deployment, and release guides |
 | `wrangler.jsonc` | Cloudflare Workers Static Assets configuration |
@@ -123,8 +123,8 @@ The existing VPS Caddy files remain available only for an intentional rollback.
 
 ## Content and privacy
 
-Use [docs/CONTENT-GUIDE.md](docs/CONTENT-GUIDE.md) when changing the Active
-Projects & Systems section. Keep public entries capability-focused and remove
+Use [docs/CONTENT-GUIDE.md](docs/CONTENT-GUIDE.md) when changing the work
+or experience sections. Keep public entries capability-focused and remove
 client names, company names, geographic locations, IP addresses, usernames,
 filesystem paths, credentials, and identifying project metadata.
 

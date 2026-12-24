@@ -12,9 +12,6 @@
     "preview:workers": "rm -rf node_modules/.cache/wrangler && wrangler versions upload ./dist --preview-alias staging",
     "deploy:workers": "rm -rf node_modules/.cache/wrangler && wrangler deploy ./dist"
   },
-  "dependencies": {
-    "motion": "13.1.0"
-  },
   "devDependencies": {
     "typescript": "^5.9.3",
     "vite": "^6.4.3",
