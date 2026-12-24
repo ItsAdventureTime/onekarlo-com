@@ -4,7 +4,7 @@ export function startReveal(): void {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
 
   // Items in a group follow each other.
-  const groups = '.drops, .chain, .mini-flow, .mini-chat, .mini-pipe, .mini-doc, .mini-lesson, .route, .method, .slips, .strip';
+  const groups = '.drops, .chain, .mini-flow, .mini-chat, .mini-pipe, .mini-doc, .mini-lesson, .route, .method, .relay ol, .slips, .strip';
   document.querySelectorAll(groups).forEach((group) =>
     [...group.children].forEach((child, i) => (child as HTMLElement).style.setProperty('--i', String(i))),
   );

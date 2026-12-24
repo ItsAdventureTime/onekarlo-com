@@ -23,7 +23,10 @@
   <meta name="twitter:card" content="summary_large_image" />
 
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "WebSite", "name": "Juan Karlo de Guzman", "url": "https://onekarlo.com/"}
+  {"@context": "https://schema.org", "@graph": [
+    {"@type": "WebSite", "name": "Juan Karlo de Guzman", "url": "https://onekarlo.com/"},
+    {"@type": "Person", "name": "Juan Karlo de Guzman", "url": "https://onekarlo.com/", "jobTitle": "Full-stack product engineer", "sameAs": ["https://www.linkedin.com/in/juan-karlo-de-guzman-51b79517/", "https://github.com/ItsAdventureTime"]}
+  ]}
   </script>
   <script src="/theme.js"></script>
   <link rel="stylesheet" href="/src/styles/main.css" />
@@ -118,10 +121,21 @@
           <h2 id="work-title">That job was made up. These are real.</h2>
           <p>Four places where information kept getting lost, and what I built for each. Client details stay private, so I redrew the screens with made-up data.</p>
         </header>
+        <nav class="asks rv" aria-labelledby="asks-title">
+          <h3 id="asks-title">Which question do you keep hearing?</h3>
+          <ul>
+            <li><a href="#p1">What did that job cost?</a></li>
+            <li><a href="#p2">Who got that batch?</a></li>
+            <li><a href="#p3">Is my car ready yet?</a></li>
+            <li><a href="#p4">Is the training working?</a></li>
+            <li><a href="#more">Something else</a></li>
+          </ul>
+        </nav>
 
         <article class="proj" aria-labelledby="p1">
           <div class="proj-text rv">
             <h3 id="p1">Service operations and job costing</h3>
+            <p class="fit"><span>You’d want this if</span> you finish a job, send the bill and still can’t say whether it made money.</p>
             <dl class="why">
             <div><dt>The problem</dt><dd>Spreadsheets and handoffs hid who had approved a purchase and what a job had actually cost.</dd></div>
             <div><dt>What I built</dt><dd>One work order that holds the whole record, instead of separate purchasing, billing and expense modules. Every cost traces back to one job.</dd></div>
@@ -154,6 +168,7 @@
         <article class="proj full" aria-labelledby="p2">
           <div class="proj-text rv">
             <h3 id="p2">Inventory traceability</h3>
+            <p class="fit"><span>You’d want this if</span> a supplier recalls one batch and you need to know today which customers got it.</p>
             <dl class="why">
             <div><dt>The problem</dt><dd>Generic stock tools hid expiry dates and batch history behind slow, separate screens.</dd></div>
             <div><dt>What I built</dt><dd>One flow from receiving to dispatch, with lot numbers, serial numbers and expiry checks. A team handling regulated supplies can say which supplier’s batch went into which delivery.</dd></div>
@@ -185,6 +200,7 @@
         <article class="proj flip" aria-labelledby="p3">
           <div class="proj-text rv">
             <h3 id="p3">Workshop work orders</h3>
+            <p class="fit"><span>You’d want this if</span> a customer calls about their car and you have to walk the shop floor to find an answer.</p>
             <dl class="why">
             <div><dt>The problem</dt><dd>Paper repair orders led to idle time, missing parts and vehicles leaving before the final check.</dd></div>
             <div><dt>What I built</dt><dd>One shared board for service advisors, parts staff and technicians. It covers intake photos, estimates, approvals and parts costs.</dd></div>
@@ -209,6 +225,7 @@
         <article class="proj" aria-labelledby="p4">
           <div class="proj-text rv">
             <h3 id="p4">A language program that uses its own feedback</h3>
+            <p class="fit"><span>You’d want this if</span> your team goes to class every week and nobody can say what got better.</p>
             <dl class="why">
             <div><dt>The problem</dt><dd>Learners and teachers had no consistent way to connect feedback, practice and progress.</dd></div>
             <div><dt>What I built</dt><dd>A program where a speaking or writing assessment decides the next practice activity. Teachers follow the same steps, even when they work remotely.</dd></div>
@@ -251,6 +268,7 @@
                 <div class="lines"><i></i><i></i><i></i></div>
               </div>
               <h4>Self-hosted model evaluation</h4>
+              <p class="fit"><span>You’d want this if</span> you want to use AI without sending your data to someone else’s service.</p>
               <p>A private place to run open AI models and compare them. If one fails, the next one answers.</p>
               <details>
                 <summary>What’s inside</summary>
@@ -267,6 +285,7 @@
                 <div class="cart"><p>Sold</p><div><i class="sold"></i></div><p class="count"><s>0</s><b>1</b></p></div>
               </div>
               <h4>Storefront and stock management</h4>
+              <p class="fit"><span>You’d want this if</span> your online store keeps selling things you’ve already run out of.</p>
               <p>A teaching demo of an online store. When something sells, the stock count changes with it.</p>
               <details>
                 <summary>What’s inside</summary>
@@ -285,6 +304,7 @@
                 <p class="held">Held back</p>
               </div>
               <h4>Project controls and progress billing</h4>
+              <p class="fit"><span>You’d want this if</span> your client pays in stages and you lose track of what you can bill for now.</p>
               <p>Budgets, orders and bills in one place, including the part of a bill that’s held back until later.</p>
               <details>
                 <summary>What’s inside</summary>
@@ -302,6 +322,7 @@
                 <div class="desk"><p>Job record</p><span></span><span></span><b>Photo</b></div>
               </div>
               <h4>Field companion apps</h4>
+              <p class="fit"><span>You’d want this if</span> photos and notes from a job reach the office days later, or never.</p>
               <p>Phone apps for people away from a desk. A saved photo or note is on the office record too.</p>
               <details>
                 <summary>What’s inside</summary>
@@ -319,6 +340,7 @@
                 <div class="parts"><i></i><i></i><i></i><i></i></div>
               </div>
               <h4>Repeatable application hosting</h4>
+              <p class="fit"><span>You’d want this if</span> an update breaks your app and you need the old version back.</p>
               <p>A Linux setup rebuilt from its own files. If an update goes wrong, it goes back to the last good version.</p>
               <details>
                 <summary>What’s inside</summary>
@@ -343,23 +365,72 @@
         <ol class="method rv">
           <li><h3>Walk through a real job</h3><p>I start with how your team does it today, including who approves purchases and where costs get written down.</p></li>
           <li><h3>Decide what the app must do</h3><p>We look at the decisions people make during the job and settle what the software needs to handle.</p></li>
-          <li><h3>Build it and put it live</h3><p>I build the screens, the database and everything between them, then deploy and maintain the result.</p></li>
-          <li><h3>Test it against the job’s rules</h3><p>Running without errors isn’t enough. It has to follow the same rules your team does.</p></li>
+          <li><h3>Build it, test it, put it live</h3><p>I lead the work on the screens, the database and everything between them. It has to follow the same rules your team does, and I look after it once it’s live.</p></li>
         </ol>
-        <div class="review">
-          <div class="rv">
-            <h3>AI writes code. I answer for it.</h3>
-            <p>I use AI coding agents throughout development. I review their code, test it against the business rules and take responsibility for what ships.</p>
-            <p>Here’s a made-up example. The rule is to pay a supplier only after the goods arrive. The AI’s first version forgot that, so I added the missing check.</p>
+        <header class="review rv">
+          <h3>Each AI model has a job. I make the decisions.</h3>
+          <p>Here’s step three up close. Most of the time one AI model plans, another builds and a third reviews, because each has its own strengths and weaknesses. I’m the human harness that holds them together: nothing moves on until I’ve decided, and I test the result by hand.</p>
+        </header>
+        <div class="relay rv">
+          <p class="legend"><span class="is-open">Blue dots are AI at work</span> <span class="is-set">The brass line is me</span></p>
+          <ol>
+            <li><div class="theirs"><h4>Plan</h4><p>One model works out the design and what could go wrong.</p></div><p class="mine">I choose the approach.</p></li>
+            <li><div class="theirs"><h4>Build</h4><p>A different model writes the code.</p></div><p class="mine">I check that it does what the job needs.</p></li>
+            <li><div class="theirs"><h4>Review</h4><p>A third model looks for mistakes. It didn’t write the code, so it has nothing to defend.</p></div><p class="mine">I decide what gets fixed.</p></li>
+            <li><div class="theirs"><h4>Test</h4><p>An AI agent runs the tests.</p></div><p class="mine">I try it by hand, the way your team will.</p></li>
+            <li class="live"><h4>Live</h4><p class="mine">I put it online and look after it.</p></li>
+          </ol>
+        </div>
+        <div class="seat rv needs-js">
+          <div class="seat-text">
+            <h3>Take my seat</h3>
+            <p>Here’s a made-up job with four decisions in it. The rule: pay a supplier only after the goods arrive.</p>
           </div>
-          <div class="demo rv">
-            <pre class="diff"><code><span>function canPay(order) {</span><del>  return order.approved</del><ins>  return order.approved
-    &amp;&amp; order.received</ins><span>}</span></code></pre>
-            <div class="rule needs-js" role="group" aria-label="Test the payment rule">
-              <button class="toggle" type="button" id="r-approved" aria-pressed="true">Order approved</button>
-              <button class="toggle" type="button" id="r-received" aria-pressed="false">Goods received</button>
-              <p class="result" id="result" role="status" data-ok="false">Payment blocked: the goods haven’t arrived.</p>
+          <div class="demo" id="seat" data-turn="1">
+            <ol class="turns" aria-hidden="true"><li>Plan</li><li>Build</li><li>Review</li><li>Test</li></ol>
+            <div class="turn">
+              <h4>The planning model offers two ways to do it.</h4>
+              <p>Both would work on a quiet day.</p>
+              <div class="choices">
+                <button class="btn choice" type="button" data-why="Then comes a busy week, and someone misses the reminder. The software should do the checking.">Remind someone to check</button>
+                <button class="btn choice" type="button">Block the payment until the goods arrive</button>
+              </div>
             </div>
+            <div class="turn" hidden>
+              <h4>The building model says it’s done.</h4>
+              <pre class="diff"><code><span>function canPay(order) {</span><span>  return order.approved</span><span>}</span></code></pre>
+              <p>It pays as soon as someone approves the order, and it runs without errors.</p>
+              <div class="choices">
+                <button class="btn choice" type="button">Ask another model to review it</button>
+                <button class="btn choice" type="button" data-why="Not yet. It runs, but it would pay for goods that never came.">Put it live</button>
+              </div>
+            </div>
+            <div class="turn" hidden>
+              <h4>The reviewing model found a gap.</h4>
+              <p>Nothing in the code checks that the goods arrived.</p>
+              <div class="choices">
+                <button class="btn choice" type="button" data-why="The builder missed its own mistake. That’s why a different model reviews it, and why a person has the last word.">Trust the builder</button>
+                <button class="btn choice" type="button">Send it back to be fixed</button>
+              </div>
+            </div>
+            <div class="turn" hidden>
+              <h4>The tests pass. Now try it by hand.</h4>
+              <p>The fix also checks that the goods arrived. Flip the switches to see if it works.</p>
+              <pre class="diff"><code><span>function canPay(order) {</span><del>  return order.approved</del><ins>  return order.approved
+    &amp;&amp; order.received</ins><span>}</span></code></pre>
+              <div class="rule" role="group" aria-label="Test the payment rule">
+                <button class="toggle" type="button" id="r-approved" aria-pressed="true">Order approved</button>
+                <button class="toggle" type="button" id="r-received" aria-pressed="false">Goods received</button>
+                <p class="result" id="result" role="status" data-ok="false">Payment blocked: the goods haven’t arrived.</p>
+              </div>
+              <div class="choices"><button class="btn choice" type="button" id="ship" data-why="Try it first. Turn on “Goods received” and see whether the payment goes through.">It follows the rule. Put it live</button></div>
+            </div>
+            <div class="turn" hidden>
+              <h4>It’s live, and you made every decision.</h4>
+              <p>Three models planned, built and reviewed. You chose the approach, asked for the review, sent the code back and tried it yourself. That’s my part in every build.</p>
+              <div class="choices"><button class="btn choice" type="button" id="again">Start again</button></div>
+            </div>
+            <p class="result why-not" id="why-not" role="status"></p>
           </div>
         </div>
       </div>
@@ -394,7 +465,7 @@
         <div class="lab-text rv">
           <h2 id="lab-title">Where I try things first</h2>
           <div>
-            <p>I run demos and my own tools on a Mac mini at home. Each app gets its own container, so a broken experiment stays in its box.</p>
+            <p>I run demos and my own tools on a Mac mini at home. Each app gets its own container, so a broken experiment stays in its box. It also means you can try a demo in your browser before anything changes at your company.</p>
             <p>Visitors come in through a private tunnel, and my router has no ports open to the internet. This site doesn’t depend on it: Cloudflare’s network serves the pages you’re reading.</p>
           </div>
         </div>
@@ -409,7 +480,7 @@
       <div class="wrap">
         <h2 id="hello-title" class="rv">So, what’s your messiest workflow?</h2>
         <div class="rv">
-          <p class="intro">Tell me how one job moves through your team. That’s where I start.</p>
+          <p class="intro">If something here sounded like your week, tell me how one job moves through your team. That’s where I start.</p>
           <div class="actions">
             <a class="btn big" href="https://www.linkedin.com/in/juan-karlo-de-guzman-51b79517/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
             <a class="link" href="https://github.com/ItsAdventureTime" target="_blank" rel="noopener noreferrer">GitHub</a>

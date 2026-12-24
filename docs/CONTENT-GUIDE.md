@@ -1,120 +1,55 @@
-# Public Content Guide
+# Content guide
 
-This guide is the source of truth for the public work, experience, and homelab
-copy.
+The rules for the words on the site. For how things look and move, see the
+[UI and UX guide](UI-UX-GUIDE.md).
 
-## Goal
+## Keep private
 
-Describe the work clearly enough to communicate engineering judgment while
-keeping client, company, location, and infrastructure identity private.
+Leave these out of the site and out of this repository:
 
-Public entries should explain the capability, workflow, technical pattern,
-operating constraint, or observable outcome. They should not function as client
-case studies or as an inventory of live systems.
+- names, logos and domains of clients and companies;
+- cities, countries and other places;
+- IP addresses, hostnames, usernames, email addresses and private file paths;
+- passwords, keys, tokens, ticket numbers and database names;
+- real screenshots, and any mix of numbers and dates that points to one client.
 
-## Required privacy boundary
+A framework or platform may be named when it says something about the work. If a detail
+only helps someone guess who the client was, take it out.
 
-Do not publish any of the following:
+## How it should sound
 
-- client or company names, logos, domains, or recognizable brand references;
-- office, city, country, region, or other geographic locations;
-- IP addresses, hostnames, SSH aliases, usernames, email addresses, or private
-  filesystem paths;
-- private repository names, ticket numbers, account identifiers, credentials,
-  API keys, tokens, database names, or internal network names;
-- screenshots, metrics, dates, or combinations of details that identify a
-  specific engagement without explicit approval.
+- Write in English (US), in the first person, with short sentences and plain verbs.
+- Describe what people do first and the technology second.
+- Use sentence case for headings and buttons.
+- State only what is true and can be backed up. No results, numbers or quotes that
+  nobody measured or said.
+- Say so when an example is made up.
+- Read new text aloud before publishing it. If it sounds like a pitch, rewrite it.
 
-Framework and platform names may be used when they communicate a technical
-pattern and do not identify a client or private deployment. Prefer the generic
-description when a named tool adds no useful context.
+## Projects
 
-## Language and tone
+Each full project in `#work` has text on one side and a picture on the other.
 
-Write in English (US) with a professional, conversational voice. Keep copy
-short, direct, and easy to read.
-
-- Prefer concrete verbs such as `build`, `connect`, `track`, `check`, and
-  `deploy`.
-- Put the workflow or user need before the framework list.
-- Use sentence case for headings and labels.
-- Cut filler, vague praise, inflated claims, and repeated qualifiers.
-- Keep technical names when they add useful context, but do not let them carry
-  the sentence.
-- Read new copy aloud and proofread it before publishing.
-
-Apply the [UI and UX guide](UI-UX-GUIDE.md) for the broader layout, interaction,
-motion, and content review.
-
-## Project entry model
-
-Projects live in `index.html`, in the `#work` section. There are two kinds.
-
-A full story has text on one side and a picture on the other:
-
-| Part | Guidance |
+| Part | What it says |
 | --- | --- |
-| Title | What the system does; avoid product or organization names |
-| The problem | One or two sentences about how the work was done before |
-| What I built | The response, in terms of the people who use it |
-| How it works | Concrete rules or behaviors, one line each, in a `details` element |
-| Tools | Technologies only, with no private endpoints |
-| Picture | A redrawn screen with made-up data, never a screenshot |
-| Caption | One sentence that says what the picture shows |
+| Title | What the system does, without a product or client name |
+| You'd want this if | One situation a client would recognize, in the words they'd use |
+| The problem | How the work was done before, in a sentence or two |
+| What I built | The answer, told through the people who use it |
+| How it works | Concrete rules, one per line, inside a `details` element |
+| Tools | Technologies only |
+| Picture | A redrawn screen with made-up data |
+| Caption | One sentence about what the picture shows |
 
-A short entry has a small moving picture, a title, and one or two sentences. Up to
-three points and the tools go in a `details` element below. The picture is hidden from
-screen readers, so the sentences must say what it shows. Keep the note above the stories that says the screens use made-up data.
+The five shorter entries have a moving picture, a title, the "You'd want this if" line
+and one or two sentences. Screen readers skip that picture, so the sentences have to say
+what it shows.
 
-## Writing pattern
+A "You'd want this if" line describes the visitor's problem. It isn't a claim about past
+results.
 
-Use this sequence:
+## AI
 
-1. **Capability**: what the system enables.
-2. **Workflow**: who or what process it supports, stated generically.
-3. **Constraint**: the reliability, audit, performance, or privacy concern.
-4. **Pattern**: the design or technology used to address it.
-5. **Signal**: the verifiable result, without sensitive scale or identity.
-
-Prefer:
-
-~~~text
-A role-aware operations system connects intake, approvals, purchasing, and
-billing around one traceable work record.
-~~~
-
-Avoid:
-
-~~~text
-The system for [named company] in [location] processes [identifying volume].
-~~~
-
-## Interaction and accessibility expectations
-
-When changing a project:
-
-- use native `details` elements for short entries and for How it works;
-- keep the work email behind the button in the contact section, never as plain text;
-- keep the lot buttons as real buttons with an accurate aria-pressed state;
-- give each illustration a text equivalent, or hide it when the copy says the same;
-- preserve readable contrast in light and dark mode;
-- keep decorative motion nonessential and honor prefers-reduced-motion.
-
-Use [WCAG 2.2](https://www.w3.org/TR/WCAG22/) and [MDN's reduced-motion
-guidance](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion)
-as the baseline references.
-
-## Review checklist
-
-Before committing content:
-
-- [ ] Title and copy contain no client, company, or location identifiers.
-- [ ] No address, IP, hostname, username, private path, or credential appears.
-- [ ] Claims are current, defensible, and written as generalized capability.
-- [ ] Metrics are signals, not identifying operational data.
-- [ ] Tags and technical details do not reveal private infrastructure.
-- [ ] The page still works with keyboard navigation and reduced motion.
-- [ ] Production build passes in Docker Sandbox.
-
-If a detail is useful only because it proves identity, remove it. Clarity is
-more valuable than unnecessary specificity.
+Juan Karlo makes the decisions, and different AI models plan, build and review because
+each is good at different things. A person also tests the result by hand. Never write
+that AI does the work alone, or that Juan Karlo only checks it afterward.
