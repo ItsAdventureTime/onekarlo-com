@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#14284b" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#2b4675" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#2b4675" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b1833" media="(prefers-color-scheme: dark)" />
   <title>Juan Karlo de Guzman | Full-stack product engineer</title>
   <meta name="description" content="I learn how your team does the job, then build software that fits the way they work. Job costing, inventory tracking, work orders and the systems behind them." />
   <link rel="canonical" href="https://onekarlo.com/" />
@@ -17,8 +17,8 @@
   <meta property="og:title" content="Juan Karlo de Guzman | Full-stack product engineer" />
   <meta property="og:description" content="One leaking tap, four people, four places to look. See how I turn that into one record everyone can use." />
   <meta property="og:image" content="https://onekarlo.com/og-image.png" />
-  <meta property="og:image:width" content="1440" />
-  <meta property="og:image:height" content="900" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="A finished job record for a leaking tap, next to the words: I build software around the way your team works." />
   <meta name="twitter:card" content="summary_large_image" />
 
@@ -42,7 +42,7 @@
       <a href="#experience">Experience</a>
       <a href="#homelab">Homelab</a>
     </nav>
-    <button class="theme" id="theme" type="button" hidden>
+    <button class="theme needs-js" id="theme" type="button" aria-label="Change colors">
       <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" /></svg>
       <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" /></svg>
     </button>
@@ -165,7 +165,7 @@
           </figure>
         </article>
 
-        <article class="proj full" aria-labelledby="p2">
+        <article class="proj flip" aria-labelledby="p2">
           <div class="proj-text rv">
             <h3 id="p2">Inventory traceability</h3>
             <p class="fit"><span>You’d want this if</span> a supplier recalls one batch and you need to know today which customers got it.</p>
@@ -190,14 +190,14 @@
                 <li><div class="col">Supplier</div><p class="a">First supplier</p><p class="b">Second supplier</p></li>
                 <li><div class="col">Receiving</div><p class="a">Lot A scanned</p><p class="b">Lot B scanned</p></li>
                 <li><div class="col">Storage</div><p class="a">Expires soon, use first</p><p class="b">Expires later</p></li>
-                <li><div class="col">Dispatch</div><p class="a">Morning order</p><p class="a">Afternoon order</p><p class="b">Next day’s order</p></li>
+                <li><div class="col">Dispatch</div><p class="a fork-to">Morning order</p><p class="a fork-to">Afternoon order</p><p class="b">Next day’s order</p></li>
               </ol>
             </div>
             <figcaption>Pick a lot to see which supplier it came from and which orders it went into.</figcaption>
           </figure>
         </article>
 
-        <article class="proj flip" aria-labelledby="p3">
+        <article class="proj" aria-labelledby="p3">
           <div class="proj-text rv">
             <h3 id="p3">Workshop work orders</h3>
             <p class="fit"><span>You’d want this if</span> a customer calls about their car and you have to walk the shop floor to find an answer.</p>
@@ -222,7 +222,7 @@
           </figure>
         </article>
 
-        <article class="proj" aria-labelledby="p4">
+        <article class="proj flip" aria-labelledby="p4">
           <div class="proj-text rv">
             <h3 id="p4">A language program that uses its own feedback</h3>
             <p class="fit"><span>You’d want this if</span> your team goes to class every week and nobody can say what got better.</p>
