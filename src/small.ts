@@ -92,20 +92,25 @@ export function startBlocks(): void {
       for (let i = 0; i < columns * rows; i++) {
         const block = document.createElement('i');
         wall.append(block);
-        const delay = (i % columns) * 14 + Math.random() * 140;
-        block.animate([{ opacity: 1 }, { opacity: 0, transform: 'scale(0.4)' }], { duration: 170, delay, fill: 'both' });
+        const delay = (i % columns) * 8 + Math.random() * 60;
+        block.animate([{ opacity: 1 }, { opacity: 0, transform: 'scale(0.4)' }], { duration: 130, delay, fill: 'both' });
       }
       text.append(wall);
-      setTimeout(() => wall.remove(), 14 * columns + 330);
+      setTimeout(() => wall.remove(), 8 * columns + 200);
     });
   });
 }
 
-// The five small pictures play when they come into view, and again when pointed at.
+// The five small pictures play once when they come into view, and again when pointed at.
 export function startPictures(): void {
   if (calm.matches || !('IntersectionObserver' in window)) return;
   const watch = new IntersectionObserver(
-    (entries) => entries.forEach((entry) => entry.target.classList.toggle('play', entry.isIntersecting)),
+    (entries) =>
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('play');
+        watch.unobserve(entry.target);
+      }),
     { threshold: 0.6 },
   );
   document.querySelectorAll<HTMLElement>('.pic').forEach((picture) => {
