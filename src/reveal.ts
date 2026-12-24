@@ -4,7 +4,7 @@ export function startReveal(): void {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
 
   // Items in a group follow each other.
-  const groups = '.chain, .mini-flow, .mini-chat, .mini-pipe, .mini-doc, .mini-lesson, .route, .method, .slips, .strip';
+  const groups = '.drops, .chain, .mini-flow, .mini-chat, .mini-pipe, .mini-doc, .mini-lesson, .route, .method, .slips, .strip';
   document.querySelectorAll(groups).forEach((group) =>
     [...group.children].forEach((child, i) => (child as HTMLElement).style.setProperty('--i', String(i))),
   );
@@ -26,4 +26,11 @@ export function startReveal(): void {
     { rootMargin: '100000px 0px -12% 0px' },
   );
   document.querySelectorAll('.rv').forEach((el) => watch.observe(el));
+
+  // The brass square rides 56% down the screen. A role is met once its top passes that line.
+  const met = new IntersectionObserver(
+    (entries) => entries.forEach((entry) => entry.target.classList.toggle('met', entry.isIntersecting)),
+    { rootMargin: '100000px 0px -44% 0px' },
+  );
+  document.querySelectorAll('.role').forEach((el) => met.observe(el));
 }

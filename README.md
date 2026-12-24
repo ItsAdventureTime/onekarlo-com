@@ -17,8 +17,8 @@ clients, companies, locations, hosts, or private infrastructure.
 
 - A guided opening: four scattered notes about one made-up repair job become a single
   record as the visitor scrolls, including a decision AI leaves to a person.
-- Four project stories with small working illustrations, and five shorter entries
-  in native `details` elements.
+- Four project stories with small working illustrations, and five short ones with moving
+  pictures. The finer points sit in native `details` elements.
 - Light and dark mode. The page follows the system setting until the visitor
   uses the switch.
 - Plain HTML content that stays readable without JavaScript.
@@ -48,7 +48,7 @@ accessible to the public (`workers_dev: false`).
 | `src/story.ts` | The guided opening, where four notes become one job record |
 | `src/reveal.ts` | Sections and pictures that appear once on scroll |
 | `src/theme.ts`, `public/theme.js` | Light and dark mode switch |
-| `src/small.ts` | Lot trace, payment rule, project details, and navigation highlight |
+| `src/small.ts` | Lot trace, payment rule, small pictures, hidden email, and navigation highlight |
 | `src/styles/` | Fonts, tokens, layout, and component styles |
 | `public/` | Fonts, share image, and fallback page. `og-image.png` is a 1440 by 900 screenshot of `og-image.svg` set in Red Hat Display |
 | `quadlet/` | Sanitized Caddy and Quadlet reference fragments |

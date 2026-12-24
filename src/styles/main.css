@@ -26,13 +26,14 @@ body {
 
 h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1.12; text-wrap: balance; }
 h1 { font-weight: 900; font-size: clamp(2.5rem, 4.9vw, 4.4rem); line-height: 1; letter-spacing: -0.03em; }
-p { text-wrap: pretty; max-width: 68ch; }
+p { max-width: 68ch; }
+p, dd, li, figcaption { text-wrap: pretty; }
 ul, ol { list-style: none; padding: 0; }
 button { font: inherit; color: inherit; cursor: pointer; }
 [hidden], html:not(.js) .needs-js { display: none !important; }
 
 a { color: inherit; }
-:focus-visible { outline: 3px solid var(--ai); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 3px solid var(--open); outline-offset: 3px; border-radius: 6px; }
 .menubar :focus-visible, .foot :focus-visible, .navy :focus-visible { outline-color: var(--wire); }
 
 .sr {
@@ -68,7 +69,7 @@ a { color: inherit; }
   @media (prefers-reduced-motion: no-preference) {
     .progress {
       display: block; position: fixed; inset: 62px 0 auto; z-index: 19; height: 12px; overflow: hidden; pointer-events: none;
-      background: radial-gradient(circle, var(--wire) 2.4px, transparent 2.9px) 0 0 / 22px 12px var(--desk);
+      background: radial-gradient(circle, var(--open-desk) 2.4px, transparent 2.9px) 0 0 / 22px 12px var(--desk);
     }
     .progress i { position: absolute; inset: 0; background: linear-gradient(var(--wire), var(--wire)) 0 50% / 100% 3px no-repeat var(--desk); transform-origin: 0 0; animation: read linear both; animation-timeline: scroll(root); }
     .progress b { position: absolute; left: 0; top: 0; width: 12px; height: 12px; border-radius: 2px; background: var(--wire); animation: run linear both; animation-timeline: scroll(root); }
@@ -93,10 +94,38 @@ a { color: inherit; }
 /* The guided opening: the words scroll, the record stays and changes */
 #top { padding-block: 0; }
 .scrolly { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(40px, 6vw, 100px); }
-.lead { grid-column: 1; min-height: calc(100svh - 62px); display: flex; flex-direction: column; justify-content: center; gap: 30px; padding-block: 40px 60px; }
-.stage { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 74px; align-self: start; height: calc(100svh - 74px); display: grid; align-content: center; padding-bottom: 24px; }
-.steps { grid-column: 1; }
-.step { min-height: 84svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 18px; scroll-margin-top: 62px; }
+/* The opening stops short of the fold, so the line and the next heading are in view */
+.lead { grid-column: 1; min-height: calc(100svh - 250px); display: flex; flex-direction: column; justify-content: center; gap: 28px; padding-block: 36px 30px; }
+.stage { grid-column: 2; grid-row: 1 / span 3; position: sticky; top: 74px; align-self: start; height: calc(100svh - 74px); display: grid; align-content: center; padding-bottom: 24px; }
+.cue { grid-column: 1; position: relative; z-index: 1; display: flex; align-items: center; height: 56px; padding-left: 62px; font: 800 1.35rem/1.2 var(--display); text-decoration: none; }
+.cue:hover span { text-decoration: underline; text-decoration-color: var(--wire); text-decoration-thickness: 3px; text-underline-offset: 7px; }
+.steps { grid-column: 1; position: relative; padding-left: 62px; }
+/* What the two colors mean, said once in the opening and once by the five systems */
+.legend { display: flex; flex-wrap: wrap; gap: 4px 26px; padding-bottom: 34px; max-width: none; color: var(--desk-soft); font-size: 1.0625rem; }
+.legend span { display: inline-flex; align-items: center; gap: 11px; }
+.legend span::before { content: ''; flex: none; width: 46px; height: 16px; border-radius: 8px; background: var(--rail); }
+.legend .is-open::before { background: radial-gradient(circle, var(--open-desk) 2.6px, transparent 3.1px) 50% 50% / 12px 16px var(--rail); }
+.legend .is-set::before { background: linear-gradient(var(--wire), var(--wire)) 50% 50% / 34px 6px no-repeat var(--rail); }
+
+/* The line the visitor draws by scrolling. The square stays at one height on the screen
+   while the dots pass under it, so it needs no script. */
+.rail { position: absolute; left: 0; top: -44px; bottom: 42svh; width: 24px; overflow: clip; border-radius: 6px; background: radial-gradient(circle, var(--open-desk) 2.8px, transparent 3.3px) 50% 14px / 24px 18px repeat-y var(--rail); }
+.rail b { position: sticky; top: calc(56svh - 12px); display: block; width: 24px; height: 24px; border-radius: 6px; background: var(--wire); }
+.rail b::before { content: ''; position: absolute; left: 0; bottom: 100%; width: 24px; height: 600svh; background: linear-gradient(var(--wire), var(--wire)) 50% 0 / 6px 100% no-repeat var(--rail); }
+.step::before { content: ''; position: absolute; z-index: 1; left: -62px; top: calc(clamp(1.9rem, 3vw, 2.9rem) * 0.53 - 12px); width: 24px; height: 24px; border-radius: 6px; border: 6px solid var(--rail); background: var(--open-desk); transition: background-color 0.3s, border-width 0.3s var(--ease); }
+.step.on::before { background: var(--wire); border-width: 3px; }
+html:not(.js) .rail { background: linear-gradient(var(--wire), var(--wire)) 50% 0 / 6px 100% no-repeat var(--rail); }
+html:not(.js) .step::before { background: var(--wire); }
+html:not(.js) .cue { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  /* Three short pulls at the line, then it waits */
+  .js .steps .rail b { animation: tug 1.5s 1.1s cubic-bezier(0.5, 0, 0.2, 1) 3; }
+  @keyframes tug { 0%, 100% { translate: 0 0; } 45%, 60% { translate: 0 72px; } }
+  .js .drops i { animation: drop 0.9s calc(0.75s + var(--i, 0) * 0.13s) var(--ease) backwards; }
+  @keyframes drop { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+}
+.step { position: relative; min-height: 84svh; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; scroll-margin-top: calc(34svh - 84px); }
+.step:last-child { min-height: 66svh; }
 .step h2 { font-size: clamp(1.9rem, 3vw, 2.9rem); font-weight: 900; letter-spacing: -0.02em; line-height: 1.06; }
 .step p { color: var(--desk-soft); font-size: clamp(1.15rem, 1.45vw, 1.4rem); max-width: 30em; }
 .step strong { color: var(--desk-ink); }
@@ -128,8 +157,28 @@ a { color: inherit; }
   /* The record is pinned at the top and the words pass below it */
   .lead h1 { font-size: clamp(2.5rem, 7.4vw, 4rem); }
   .stage { top: 74px; height: auto; z-index: 3; margin-inline: calc(var(--edge) * -1); padding: 16px var(--edge) 14px; background: var(--desk); }
-  .step { min-height: 64svh; justify-content: flex-start; gap: 10px; padding-top: 14px; scroll-margin-top: calc(74px + var(--stage, 420px)); }
+  .step { min-height: 64svh; gap: 10px; scroll-margin-top: calc(74px + var(--stage, 420px)); }
   .step:last-child { min-height: 46svh; }
+}
+
+/* On narrow screens the invitation waits at the bottom of the screen until its place comes up */
+@media (max-width: 859px) {
+  .cue { position: sticky; bottom: 14px; z-index: 4; width: fit-content; height: auto; min-height: 48px; margin: 0 auto 22px; padding: 10px 18px 10px 48px; border-radius: 12px; background: var(--rail); font-size: 1.1rem; transition: opacity 0.25s, visibility 0.25s; }
+  .stage[data-step]:not([data-step='0']) ~ .cue { opacity: 0; visibility: hidden; }
+  .cue::before { content: ''; position: absolute; left: 18px; top: 9px; bottom: 9px; width: 14px; background: radial-gradient(circle, var(--open-desk) 2.2px, transparent 2.7px) 50% 0 / 14px 10px repeat-y; }
+  .cue::after { content: ''; position: absolute; left: 18px; top: 8px; width: 14px; height: 14px; border-radius: 4px; background: var(--wire); }
+  .steps { padding-left: 40px; }
+  .legend { font-size: 1rem; }
+  .drops { overflow: clip; }
+  .rail { top: 0; bottom: 20svh; width: 18px; background-size: 18px 18px; }
+  .rail b { top: calc(var(--held, 420px) + (100svh - var(--held, 420px)) * 0.4 - 9px); width: 18px; height: 18px; }
+  .rail b::before { width: 18px; }
+  .step::before { left: -40px; top: calc(clamp(1.9rem, 3vw, 2.9rem) * 0.53 - 9px); width: 18px; height: 18px; border-width: 5px; border-radius: 5px; }
+}
+@media (max-width: 859px) and (prefers-reduced-motion: no-preference) {
+  .js .steps .rail b { animation: none; }
+  .js .cue::after { animation: nibble 1.5s 1.1s cubic-bezier(0.5, 0, 0.2, 1) 3; }
+  @keyframes nibble { 0%, 100% { translate: 0 0; } 45%, 60% { translate: 0 18px; } }
 }
 
 @media (max-width: 719px) {
@@ -139,6 +188,8 @@ a { color: inherit; }
   .menubar nav a { font-size: 1rem; padding: 10px 0; }
   .stage { top: 0; }
   .lead { padding-top: 26px; }
+  .lead .actions { gap: 4px 18px; }
+  .lead .btn { min-height: 54px; padding: 10px 20px; font-size: 1.3rem; }
   .step { scroll-margin-top: var(--stage, 420px); }
   .progress { top: 0; z-index: 21; }
 }
@@ -153,6 +204,8 @@ a { color: inherit; }
 @media (max-height: 599px), (max-width: 359px) {
   .lead, .step { min-height: 0; padding-block: 24px; }
   .stage { position: static; height: auto; }
+  .steps .rail, .step::before { display: none; }
+  .steps { padding-left: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
