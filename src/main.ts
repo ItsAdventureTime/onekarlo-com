@@ -25,3 +25,5 @@ function draw(): void {
   spare(draw);
 }
 addEventListener('load', () => spare(draw));
+// A tap on a menu link can come first, and it needs the real heights too
+addEventListener('click', () => document.documentElement.classList.remove('unread'), { capture: true, once: true });
