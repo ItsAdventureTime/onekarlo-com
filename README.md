@@ -22,7 +22,7 @@ npm run dev
 ```
 
 Then open <http://localhost:3000>. `npm run build` checks the types and writes the
-finished site to `dist/`, with the styles placed inside the page so it shows up sooner.
+finished site to `dist/`.
 
 ## Where things are
 
@@ -35,7 +35,6 @@ finished site to `dist/`, with the styles placed inside the page so it shows up 
 | `src/theme.ts`, `public/theme.js` | The light and dark versions, both navy |
 | `src/styles/` | Color tokens, layout and components |
 | `public/` | Fonts, share image, 404 page and security headers |
-| `vite.config.ts` | The build, including the step that puts the styles inside the page |
 
 ## Guides
 
