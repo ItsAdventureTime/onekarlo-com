@@ -34,11 +34,13 @@
   --gap: 20px;
   --edge: 24px;
   --radius: 12px;
-  /* Motion. Things that arrive slow down (ease), things that travel start and stop (move),
-     and lines draw at a steady speed (linear), one --beat per stop. */
+  /* Motion. Loose pieces settle into place (join), small things that appear slow down (ease),
+     things that travel start and stop (move), and lines draw at a steady speed (linear),
+     one --beat per stop. */
+  --join: cubic-bezier(0.55, 0, 0.15, 1);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --move: cubic-bezier(0.3, 0, 0.1, 1);
-  --beat: 0.12s;
+  --move: cubic-bezier(0.45, 0, 0.15, 1);
+  --beat: 0.2s;
 }
 
 :root[data-theme='light'] { color-scheme: light; }

@@ -101,27 +101,39 @@ export function startBlocks(): void {
   });
 }
 
-// The five small pictures play once when they come into view, and again when pointed at.
+// The five small pictures play when they come into view, and again when pointed at or tapped.
 export function startPictures(): void {
   if (calm.matches || !('IntersectionObserver' in window)) return;
+  // The timings in the stylesheet are the order of events. This slows them down enough to follow.
+  const play = (picture: Element, now = true) => {
+    picture.classList.add('play');
+    picture.getAnimations({ subtree: true }).forEach((a) => {
+      a.playbackRate = 0.6;
+      if (now) a.play();
+      else a.pause();
+    });
+  };
   const watch = new IntersectionObserver(
     (entries) =>
       entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('play');
-        watch.unobserve(entry.target);
+        // It waits on its first frame until enough of it is in view
+        const seen = entry.intersectionRatio >= 0.6;
+        if (!entry.isIntersecting) entry.target.classList.remove('play', 'seen');
+        else if (seen || !entry.target.classList.contains('seen')) play(entry.target, seen);
+        if (seen) entry.target.classList.add('seen');
       }),
-    { threshold: 0.6 },
+    { rootMargin: '100000px 0px 0px 0px', threshold: [0, 0.61] },
   );
   document.querySelectorAll<HTMLElement>('.pic').forEach((picture) => {
     watch.observe(picture);
-    picture.addEventListener('pointerenter', (event) => {
-      const running = picture.getAnimations({ subtree: true }).some((a) => a.playState === 'running');
-      if (event.pointerType !== 'mouse' || running) return;
+    const again = () => {
+      if (picture.getAnimations({ subtree: true }).some((a) => a.playState === 'running')) return;
       picture.classList.remove('play');
       void picture.offsetWidth; // Restarts the animations
-      picture.classList.add('play');
-    });
+      play(picture);
+    };
+    picture.addEventListener('pointerenter', (event) => event.pointerType === 'mouse' && again());
+    picture.addEventListener('click', again);
   });
 }
 
