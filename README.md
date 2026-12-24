@@ -49,6 +49,12 @@ Cloudflare builds and publishes every push to `main` as
 The "Workers Builds" check on each commit shows whether that worked.
 `wrangler.jsonc` has the settings.
 
+## Questions
+
+Found a mistake, or something that doesn't work with your browser or screen reader?
+[Open an issue](https://github.com/ItsAdventureTime/onekarlo-com/issues). For anything
+else, the contact links are at the end of [the site](https://onekarlo.com/#hello).
+
 ## License
 
 The code is under the [MIT License](LICENSE). The fonts are
