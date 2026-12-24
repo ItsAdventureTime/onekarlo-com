@@ -21,20 +21,22 @@ yarn-error.log*
 .env.*
 .npmrc
 
-# Privacy: Ignore ALL markdown files across root and all subdirectories by default
+# Markdown stays private unless it is named here
 *.md
-**/*.md
+!/README.md
+!/ARCHITECTURE.md
+!/docs/CONTENT-GUIDE.md
+!/docs/UI-UX-GUIDE.md
 
-# Whitelist Public GitHub Repository Documentation
-!README.md
-!ARCHITECTURE.md
-!CONTRIBUTING.md
-!docs/
-!docs/*.md
-
-# Track durable Serena project memories
-!.serena/memories/
-!.serena/memories/*.md
-
-# Design working files
+# Working files for editors, AI agents and design tools
+.agents/
+.claude/
 .impeccable/
+.serena/
+skills-lock.json
+
+# The old server setup, kept on one machine only
+/compose.yaml
+/deploy.sh
+/quadlet/
+/scripts/
