@@ -35,3 +35,6 @@ yarn-error.log*
 # Track durable Serena project memories
 !.serena/memories/
 !.serena/memories/*.md
+
+# Design working files
+.impeccable/

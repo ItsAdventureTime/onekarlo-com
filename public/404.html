@@ -3,26 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
-  <title>404 | onekarlo.com</title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex">
+  <title>Page not found | Juan Karlo de Guzman</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script src="/theme.js"></script>
   <style>
-    :root { color-scheme: dark; background: #070a12; color: #f8fafc; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-    * { box-sizing: border-box; }
-    body { min-height: 100dvh; margin: 0; display: grid; place-items: center; padding: 2rem; background: radial-gradient(circle at 80% 10%, rgba(16,185,129,.13), transparent 42%), #070a12; }
-    main { width: min(100%, 42rem); border: 1px solid rgba(255,255,255,.12); border-radius: 1rem; padding: clamp(1.5rem, 5vw, 3rem); background: #0d121f; box-shadow: 0 24px 70px rgba(0,0,0,.4); }
-    .mark { color: #10b981; letter-spacing: .08em; font-size: .8rem; }
-    h1 { margin: 1rem 0 .75rem; font-family: Arial, Helvetica, sans-serif; font-size: clamp(2.4rem, 8vw, 4.5rem); line-height: 1; }
-    p { max-width: 34rem; color: #94a3b8; line-height: 1.7; }
-    a { display: inline-flex; margin-top: 1rem; padding: .7rem 1rem; border-radius: .5rem; background: #10b981; color: #040812; font-weight: 700; text-decoration: none; }
-    a:focus-visible { outline: 2px solid #f8fafc; outline-offset: 3px; }
+    @font-face { font-family: "Red Hat Display"; font-weight: 700 900; font-display: swap; src: url("/fonts/red-hat-display-latin.woff2") format("woff2"); }
+    @font-face { font-family: "Red Hat Text"; font-weight: 400 700; font-display: swap; src: url("/fonts/red-hat-text-latin.woff2") format("woff2"); }
+    @font-face { font-family: "Red Hat Mono"; font-weight: 500; font-display: swap; src: url("/fonts/red-hat-mono-500-latin.woff2") format("woff2"); }
+    :root { color-scheme: light dark; --desk: light-dark(#14284b, #2b4675); --win: light-dark(#f5f6f8, #0d1930); --bar: light-dark(#dde3ec, #1a2b4b); --ink: light-dark(#0e1a30, #f1f4f9); --soft: light-dark(#445068, #b3bfd2); --act: light-dark(#14284b, #e8b04a); --on-act: light-dark(#ffffff, #0e1a30); --wire: light-dark(#e3aa3c, #f0bb58); }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    * { box-sizing: border-box; margin: 0; }
+    body { min-height: 100svh; display: grid; place-items: center; padding: 24px; background: var(--desk); color: var(--ink); font: 500 1.125rem/1.5 "Red Hat Text", "Avenir Next", "Segoe UI", sans-serif; }
+    main { width: min(100%, 44rem); background: var(--win); border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 3px var(--wire); }
+    .bar { display: flex; align-items: center; height: 40px; padding: 0 16px; background: var(--bar); font: 500 1rem/1 "Red Hat Mono", ui-monospace, Menlo, Consolas, monospace; }
+    .bar::before { content: ""; width: 53px; height: 13px; margin-right: 14px; background: var(--soft); mask: radial-gradient(circle at 6.5px 6.5px, transparent 3.7px, #000 4.2px 6px, transparent 6.5px) 0 0 / 20px 13px repeat-x; }
+    .pane { padding: clamp(28px, 6vw, 56px); }
+    h1 { font-family: "Red Hat Display", "Avenir Next", "Segoe UI", sans-serif; font-size: clamp(2.2rem, 7vw, 3.8rem); font-weight: 900; line-height: 1.04; letter-spacing: -0.025em; text-wrap: balance; }
+    p { margin: 20px 0 30px; max-width: 34em; color: var(--soft); }
+    a { display: inline-flex; align-items: center; min-height: 52px; padding: 10px 24px; border-radius: 9px; background: var(--act); color: var(--on-act); font-weight: 700; text-decoration: none; }
+    a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
   </style>
 </head>
 <body>
   <main>
-    <div class="mark">onekarlo.com / 404</div>
-    <h1>Route not found.</h1>
-    <p>That route is not available. Return to the home page to continue exploring the portfolio.</p>
-    <a href="/#hero">Return to the home page</a>
+    <div class="bar">~/not-found</div>
+    <div class="pane">
+      <h1>This page isn’t here.</h1>
+      <p>The link may be old, or the address may have a typo. Everything on this site is on the home page.</p>
+      <a href="/">Go to the home page</a>
+    </div>
   </main>
 </body>
 </html>

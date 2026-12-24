@@ -1,14 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
-  <title id="title">onekarlo.com | JK de Guzman</title>
-  <desc id="desc">Full-stack product engineering, AI infrastructure, and homelab operations.</desc>
-  <rect width="1200" height="630" fill="#070a12"/>
-  <circle cx="1010" cy="92" r="300" fill="#10b981" opacity=".09"/>
-  <circle cx="1120" cy="540" r="220" fill="#10b981" opacity=".06"/>
-  <path d="M72 540H1128" stroke="#10b981" stroke-opacity=".28"/>
-  <rect x="72" y="76" width="12" height="12" rx="6" fill="#10b981"/>
-  <text x="108" y="88" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="28" font-weight="700">onekarlo.com</text>
-  <text x="72" y="258" fill="#f8fafc" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="700">JK de Guzman</text>
-  <text x="72" y="330" fill="#10b981" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700">Full-stack product engineer</text>
-  <text x="72" y="412" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="24">Workflow software · AI infrastructure · Homelab systems</text>
-  <text x="72" y="580" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20">Build / operate / improve</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="t">
+  <title id="t">Juan Karlo de Guzman, full-stack product engineer. I build software around the way your team works.</title>
+  <rect width="1200" height="630" fill="#14284b"/>
+  <path d="M0 27h150" stroke="#e3aa3c" stroke-width="6"/><path d="M172 27H1200" stroke="#e3aa3c" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 28"/><rect x="142" y="15" width="24" height="24" rx="4" fill="#e3aa3c"/>
+  <g font-family="'Red Hat Display','Avenir Next','Segoe UI',Arial,sans-serif" font-weight="800">
+    <text fill="#fff" font-size="76" letter-spacing="-2.4" font-weight="900"><tspan x="60" y="190">I build software</tspan><tspan x="60" y="270">around the way</tspan><tspan x="60" y="350">your team works.</tspan></text>
+    <text x="62" y="530" font-size="36" fill="#fff">Juan Karlo de Guzman</text>
+    <text x="62" y="574" font-size="29" font-weight="700" fill="#c3cde0">Full-stack product engineer</text>
+    <rect x="690" y="95" width="450" height="480" rx="16" fill="#f5f6f8"/>
+    <path d="M690 143v-32a16 16 0 0 1 16-16h418a16 16 0 0 1 16 16v32z" fill="#dde3ec"/>
+    <g fill="none" stroke="#445068" stroke-width="3"><circle cx="718" cy="119" r="7"/><circle cx="742" cy="119" r="7"/><circle cx="766" cy="119" r="7"/></g>
+    <g fill="#0e1a30">
+      <text x="720" y="199" font-size="38">Kitchen tap</text>
+      <path d="M732 240H1072" stroke="#7d4600" stroke-width="7"/><g fill="#7d4600"><circle cx="734" cy="240" r="14"/><circle cx="850" cy="240" r="14"/><circle cx="966" cy="240" r="14"/><circle cx="1082" cy="240" r="14"/></g>
+      <g font-size="28"><text x="720" y="320">Kitchen tap is leaking</text><text x="720" y="383">Needs a new valve</text><text x="720" y="446">Tap valve ordered</text><text x="720" y="527" font-size="32">What did the job cost?</text></g>
+      <path d="M720 341h390M720 404h390" stroke="#c4ccd9" stroke-width="2"/><path d="M720 472h390" stroke="#0e1a30" stroke-width="5"/>
+    </g>
+  </g>
 </svg>

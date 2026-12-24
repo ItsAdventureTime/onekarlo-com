@@ -1,104 +1,42 @@
-/* ==========================================================================
-   Design Tokens - Modern Obsidian & Slate Architectural Design System
-   ========================================================================== */
+/* Colors, type and spacing. Every color has one meaning across the page:
+   path = where the job goes, ai = a suggestion nobody has decided on yet. */
 
 :root {
-  /* Color Palette - Deep Obsidian, Slate & Charcoal */
-  --bg-dark: #070a12;
-  --bg-surface-1: #0d121f;
-  --bg-surface-2: #131b2e;
-  --bg-surface-3: #1c273e;
-  --bg-surface-4: #253350;
+  color-scheme: light dark;
 
-  /* Glassmorphism Surface Overlays */
-  --glass-surface: rgba(13, 18, 31, 0.88);
-  --glass-surface-hover: rgba(19, 27, 46, 0.96);
-  --glass-border: rgba(148, 163, 184, 0.12);
-  --glass-border-hover: rgba(16, 185, 129, 0.4);
-  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  --glass-highlight-card: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 0 20px rgba(16, 185, 129, 0.02);
+  --desk: light-dark(#14284b, #2b4675);
+  --desk-ink: #ffffff;
+  --desk-soft: light-dark(#c9d4e8, #dce5f4);
+  --win: light-dark(#f5f6f8, #0d1930);
+  --bar: light-dark(#dde3ec, #1a2b4b);
+  --panel: light-dark(#e6ebf3, #14233f);
+  --ink: light-dark(#0e1a30, #f1f4f9);
+  --soft: light-dark(#445068, #b3bfd2);
+  --rule: light-dark(#76849a, #667899);
+  --hair: light-dark(#ccd4e0, #2b3c5e);
+  --path: light-dark(#8a5200, #e8b04a);
+  --path-wash: light-dark(#f3e6cd, #33301f);
+  --on-path: light-dark(#ffffff, #0e1a30);
+  --wire: light-dark(#e3aa3c, #f0bb58);
+  --ai: light-dark(#1a57b8, #94c2ff);
+  --on-ai: light-dark(#ffffff, #0e1a30);
+  --act: light-dark(#14284b, #e8b04a);
+  --on-act: light-dark(#ffffff, #0e1a30);
+  --act-over: light-dark(#23427a, #f6c668);
 
-  /* Primary Accent: Precision Emerald / Mint */
-  --accent-primary: #10b981;
-  --accent-primary-hover: #059669;
-  --accent-primary-glow: rgba(16, 185, 129, 0.25);
-  --accent-primary-subtle: rgba(16, 185, 129, 0.12);
-  --accent-primary-border: rgba(16, 185, 129, 0.28);
+  --display: 'Red Hat Display', 'Avenir Next', 'Segoe UI', sans-serif;
+  --text: 'Red Hat Text', 'Avenir Next', 'Segoe UI', sans-serif;
+  --mono: 'Red Hat Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
-  /* Secondary Accent: Precision Cyan / Teal */
-  --accent-secondary: #7dd3b0;
-  --accent-secondary-glow: rgba(125, 211, 176, 0.22);
-  --accent-secondary-subtle: rgba(125, 211, 176, 0.12);
+  --gap: 20px;
+  --edge: 24px;
+  --radius: 12px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
 
-  /* Telemetry / Status Accents */
-  --accent-amber: #f59e0b;
-  --accent-amber-subtle: rgba(245, 158, 11, 0.12);
-  --accent-amber-border: rgba(245, 158, 11, 0.3);
-  --accent-rose: #f43f5e;
-  --accent-rose-subtle: rgba(244, 63, 94, 0.12);
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
 
-  /* Legacy variable compatibility mappings */
-  --accent-emerald: var(--accent-primary);
-  --accent-emerald-glow: var(--accent-primary-glow);
-  --accent-cyan: var(--accent-secondary);
-  --accent-cyan-glow: var(--accent-secondary-glow);
-  --accent-indigo: #818cf8;
-  --accent-indigo-glow: rgba(129, 140, 248, 0.25);
-  --accent-violet: #a855f7;
-
-  /* Text & Hierarchy Colors (WCAG AA Compliant on dark background) */
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  --text-dim: #8da2be;
-  --text-terminal: #10b981;
-
-  /* Typography Fonts & Layout Stability */
-  --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
-  --font-size-adjust: from-font;
-
-  /* Proportional Spacing Scale */
-  --space-2xs: 0.375rem;
-  --space-xs: 0.5rem;
-  --space-sm: 0.75rem;
-  --space-md: 1.25rem;
-  --space-lg: 1.75rem;
-  --space-xl: 2.75rem;
-  --space-2xl: 5rem;
-
-  /* Responsive canvas */
-  --layout-max: 1760px;
-  --layout-gutter: clamp(1rem, 2.4vw, 2.75rem);
-  /* Section rhythm: keep endings breathable, tighten starts between neighbors. */
-  --section-space: clamp(2.75rem, 3.5vw, 4.5rem);
-  --section-space-tight-start: clamp(1.5rem, 2.2vw, 2.75rem);
-
-  /* Border Radii */
-  --radius-xs: 0.25rem;
-  --radius-sm: 0.5rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1.5rem;
-  --radius-full: 9999px;
-
-  /* Elevation & Ambient Shadows */
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.5);
-  --shadow-card: 0 20px 40px -15px rgba(0, 0, 0, 0.75);
-  --shadow-glow-emerald: 0 0 25px rgba(16, 185, 129, 0.2);
-  --shadow-glow-cyan: 0 0 25px rgba(6, 182, 212, 0.2);
-  --shadow-modal: 0 30px 60px -15px rgba(0, 0, 0, 0.9), 0 0 40px rgba(16, 185, 129, 0.15);
-
-  /* Motion Physics Tokens */
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out-smooth: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-spring: cubic-bezier(0.34, 1.3, 0.64, 1);
-  --ease-android-emphasized: cubic-bezier(0.2, 0.0, 0.0, 1.0);
-  --ease-android-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1.0);
-
-  --transition-fast: 150ms cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-normal: 250ms cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-slow: 400ms cubic-bezier(0.16, 1, 0.3, 1);
+@media (max-width: 719px) {
+  :root { --gap: 18px; --edge: 18px; }
 }
