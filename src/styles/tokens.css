@@ -34,7 +34,11 @@
   --gap: 20px;
   --edge: 24px;
   --radius: 12px;
+  /* Motion. Things that arrive slow down (ease), things that travel start and stop (move),
+     and lines draw at a steady speed (linear), one --beat per stop. */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --move: cubic-bezier(0.3, 0, 0.1, 1);
+  --beat: 0.12s;
 }
 
 :root[data-theme='light'] { color-scheme: light; }

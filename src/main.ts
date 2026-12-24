@@ -13,3 +13,15 @@ startBlocks();
 startPictures();
 startMail();
 startNav();
+
+// The sections below the opening are skipped at first, so it shows up sooner. Each is then
+// drawn in a spare moment, before anyone scrolls that far.
+const spare = window.requestIdleCallback ?? ((run: () => void) => setTimeout(run, 60));
+const rest = [...document.querySelectorAll<HTMLElement>('.band:not(#top)')];
+function draw(): void {
+  const band = rest.shift();
+  if (!band) return;
+  band.style.contentVisibility = 'visible';
+  spare(draw);
+}
+addEventListener('load', () => spare(draw));
