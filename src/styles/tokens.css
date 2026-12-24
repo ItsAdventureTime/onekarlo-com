@@ -1,34 +1,34 @@
 /* Colors, type and spacing. The two colors are one system:
    open (blue) = nobody has settled it yet, drawn as dots or dashes;
    wire (brass) = joined up and settled, drawn solid, and always on navy.
-   Pictures set color-scheme: dark, so brass has the same navy under it in both themes. */
+   Both themes are navy. Light is the brighter one, and dark is close to black. */
 
 :root {
   color-scheme: light dark;
 
-  --desk: light-dark(#14284b, #2b4675);
-  --desk-ink: #ffffff;
-  --desk-soft: light-dark(#c9d4e8, #dce5f4);
-  --win: light-dark(#f5f6f8, #0d1930);
-  --bar: light-dark(#dde3ec, #1a2b4b);
-  --panel: light-dark(#e6ebf3, #14233f);
-  --ink: light-dark(#0e1a30, #f1f4f9);
-  --soft: light-dark(#445068, #b3bfd2);
-  --rule: light-dark(#76849a, #667899);
-  --hair: light-dark(#ccd4e0, #2b3c5e);
-  --wire: light-dark(#e3aa3c, #f0bb58);
+  --desk: light-dark(#2b4675, #0b1833);
+  --desk-ink: light-dark(#ffffff, #eef2f9);
+  --desk-soft: light-dark(#dce5f4, #b6c3da);
+  --win: light-dark(#0d1930, #050b18);
+  --bar: light-dark(#1a2b4b, #14223e);
+  --panel: light-dark(#14233f, #0b162b);
+  --ink: light-dark(#f1f4f9, #e8edf6);
+  --soft: light-dark(#b3bfd2, #a4b1c7);
+  --rule: light-dark(#667899, #5f7194);
+  --hair: light-dark(#2b3c5e, #1f2d49);
+  --wire: light-dark(#f0bb58, #e8b04a);
   --on-wire: #0e1a30;
-  --wire-wash: #33301f;
-  --open: light-dark(#1a57b8, #94c2ff);
-  --on-open: light-dark(#ffffff, #0e1a30);
-  --open-desk: light-dark(#94c2ff, #b5d5ff);
-  --rail: light-dark(#0c1a34, #1b3055);
-  --act: light-dark(#14284b, #e8b04a);
-  --on-act: light-dark(#ffffff, #0e1a30);
-  --act-over: light-dark(#23427a, #f6c668);
+  --wire-wash: light-dark(#33301f, #251f10);
+  --open: light-dark(#94c2ff, #86b8f8);
+  --on-open: #0e1a30;
+  --open-desk: light-dark(#b5d5ff, #86b8f8);
+  --rail: light-dark(#1b3055, #1a2e56);
+  --act: light-dark(#e8b04a, #e0a63d);
+  --on-act: #0e1a30;
+  --act-over: #f6c668;
 
-  --display: 'Red Hat Display', 'Avenir Next', 'Segoe UI', sans-serif;
-  --text: 'Red Hat Text', 'Avenir Next', 'Segoe UI', sans-serif;
+  --display: 'Red Hat Display', 'Display Stand-in', 'Avenir Next', 'Segoe UI', sans-serif;
+  --text: 'Red Hat Text', 'Text Stand-in', 'Avenir Next', 'Segoe UI', sans-serif;
   --mono: 'Red Hat Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
   --gap: 20px;
@@ -42,4 +42,15 @@
 
 @media (max-width: 719px) {
   :root { --gap: 18px; --edge: 18px; }
+}
+
+/* On paper the navy is left out, so the text has to be dark. */
+@media print {
+  :root {
+    color-scheme: light;
+    --desk: #ffffff; --win: #ffffff; --bar: #e6ebf3; --panel: #ffffff; --rail: #ffffff;
+    --ink: #0e1a30; --desk-ink: #0e1a30; --soft: #445068; --desk-soft: #445068;
+    --rule: #76849a; --hair: #ccd4e0; --open: #1a57b8; --open-desk: #1a57b8; --on-open: #ffffff;
+    --wire: #b07a10; --wire-wash: #fbf3e0;
+  }
 }
