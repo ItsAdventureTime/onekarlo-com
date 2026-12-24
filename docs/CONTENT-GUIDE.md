@@ -21,9 +21,10 @@ only helps someone guess who the client was, take it out.
 - Write in English (US), in the first person, with short sentences and plain verbs.
 - Describe what people do first and the technology second.
 - Use sentence case for headings and buttons.
-- State only what is true and can be backed up. No results, numbers or quotes that
-  nobody measured or said.
+- State only what is true and can be backed up. Leave out any result, number or quote
+  that nobody measured or said.
 - Say so when an example is made up.
+- Use the full name, Juan Karlo de Guzman, or just Juan Karlo.
 - Read new text aloud before publishing it. If it sounds like a pitch, rewrite it.
 
 ## Projects
@@ -41,6 +42,8 @@ Each full project in `#work` has text on one side and a picture on the other.
 | Picture | A redrawn screen with made-up data |
 | Caption | One sentence about what the picture shows |
 
+A project can also say what the hard part was. Job costing does.
+
 The five shorter entries have a moving picture, a title, the "You'd want this if" line
 and one or two sentences. Screen readers skip that picture, so the sentences have to say
 what it shows.
@@ -48,8 +51,11 @@ what it shows.
 A "You'd want this if" line describes the visitor's problem. It isn't a claim about past
 results.
 
+The questions at the top of the section are the same problems, asked the way a visitor
+would ask them. When a project changes, check the question that links to it.
+
 ## AI
 
-Juan Karlo makes the decisions, and different AI models plan, build and review because
-each is good at different things. A person also tests the result by hand. Never write
-that AI does the work alone, or that Juan Karlo only checks it afterward.
+Juan Karlo makes the decisions. Different AI models plan, build and review, because each
+is good at different things, and a person tests the result by hand. Never write that AI
+does the work alone, or that Juan Karlo only checks it afterward.
