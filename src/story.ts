@@ -1,4 +1,6 @@
 // The guided opening: four scattered notes become one job record as the page is read.
+import { spot } from './reveal';
+
 const STATUS = ['New', 'New', 'Waiting for a part', 'Part ordered', 'Ready to bill', 'Done'];
 
 export function startStory(): void {
@@ -8,23 +10,45 @@ export function startStory(): void {
   const travel = document.querySelector<HTMLElement>('#travel');
   const ai = document.querySelector<HTMLElement>('#ai');
   const record = document.querySelector<HTMLElement>('.record');
-  const square = document.querySelector<HTMLElement>('.steps .rail b');
   const steps = [...document.querySelectorAll<HTMLElement>('.step')];
-  if (!stage || !status || !cost || !travel || !ai || !record || !square || !steps.length) return;
+  if (!stage || !status || !cost || !travel || !ai || !record || !steps.length) return;
 
   const rows = [...stage.querySelectorAll('.rows li')];
   const stops = [...stage.querySelectorAll('.track a')];
+  const notes = [...stage.querySelectorAll<HTMLElement>('.slip')];
+  const wide = matchMedia('(min-width: 860px)');
+  const short = matchMedia('(min-width: 860px) and (max-height: 599px)');
   let step = 0;
   let answer: 'add' | 'skip' | null = null;
 
   function costText(): string {
-    if (step < 4) return 'Nobody knows yet. The job isn’t finished.';
+    if (step < 4 || !answer) return 'Nobody knows yet. The job isn’t finished.';
     if (answer === 'add') return 'The visit, the valve and the travel, all on one record.';
-    if (answer === 'skip') return 'The visit and the valve. Someone decided the travel isn’t billable.';
-    return 'The visit and the valve. Travel time still needs a decision.';
+    return 'The visit and the valve. Someone decided the travel isn’t billable.';
+  }
+
+  // On wide screens the notes that are not joined up yet wait along the top edge of the record.
+  // Where the window is too short for that, they all go in with the first one.
+  let room = false;
+  let aimed = false;
+  function aim(): void {
+    aimed = true;
+    const page = spot(record!);
+    room = page.y - spot(stage!).y > 56;
+    stage!.toggleAttribute('data-queue', room);
+    notes.forEach((note, i) => {
+      const from = spot(note);
+      const middle = { x: from.x + note.offsetWidth / 2, y: from.y + note.offsetHeight / 2 };
+      const row = rows[i] as HTMLElement;
+      const goal = spot(row);
+      const to = (name: string, x: number, y: number) => note.style.setProperty(name, `${Math.round(x - middle.x)}px ${Math.round(y - middle.y)}px`);
+      to('--row', goal.x + row.offsetWidth * 0.5, goal.y + row.offsetHeight / 2);
+      to('--wait', page.x + record!.offsetWidth * (0.28 * i - 0.09), page.y - note.offsetHeight / 4 + 6);
+    });
   }
 
   function show(next: number): void {
+    if (next && !aimed && wide.matches) aim();
     step = next;
     stage!.dataset.step = String(step);
     // From step 4 the bill waits for a person, and nothing looks finished until they answer.
@@ -33,6 +57,11 @@ export function startStory(): void {
     status!.textContent = waiting ? 'Needs a decision' : STATUS[step];
     status!.toggleAttribute('data-open', step < 5 || waiting);
     rows.forEach((row, i) => row.classList.toggle('on', step > i));
+    notes.forEach((note, i) => {
+      const joined = wide.matches && step > (room ? i : 0);
+      note.classList.toggle('joined', joined);
+      note.classList.toggle('waits', wide.matches && step > 0 && !joined);
+    });
     stops.forEach((stop, i) => {
       stop.classList.toggle('on', step > i && !(waiting && i === 3));
       if (step === i + 1) stop.setAttribute('aria-current', 'step');
@@ -53,26 +82,45 @@ export function startStory(): void {
   document.querySelector('#ai-add')?.addEventListener('click', () => decide('add'));
   document.querySelector('#ai-skip')?.addEventListener('click', () => decide('skip'));
 
-  const wide = matchMedia('(min-width: 860px)');
-  const short = matchMedia('(min-width: 860px) and (max-height: 599px)');
   let watch: IntersectionObserver | undefined;
+  let below: IntersectionObserver | undefined;
 
-  // A step is reached when its heading passes the brass square. Wide screens keep the record
-  // beside the steps, so it changes with each one. On phones it comes after the fourth step
-  // and fills in once its top is well on the screen.
+  // A step is reached when its heading passes the brass square, 56% down the screen. Wide
+  // screens keep the record beside the steps, so it changes with each one. On phones it comes
+  // after the fourth step, fills in once its top passes the same line, and only empties again
+  // when it has left the screen at the bottom. The margin is a share of the screen because
+  // phones grow taller when the address bar hides.
   function listen(): void {
     watch?.disconnect();
+    below?.disconnect();
+    aimed = false;
     if (short.matches) return show(4); // The record isn’t pinned here, so show it filled in.
-    const line = Math.round(parseFloat(getComputedStyle(square!).top) + square!.offsetHeight / 2);
-    const passed = (el: HTMLElement) => el.getBoundingClientRect().top <= line;
+    const passed = new Set<Element>();
     const update = () => {
-      const met = steps.filter(passed).length;
+      const met = steps.filter((el) => passed.has(el)).length;
       steps.forEach((el, i) => el.classList.toggle('on', met > i));
-      const next = wide.matches ? met : passed(record!) ? Math.max(met, 4) : 0;
+      const next = wide.matches ? met : passed.has(record!) ? Math.max(met, 4) : 0;
       if (next !== step || !stage!.dataset.step) show(next);
     };
-    watch = new IntersectionObserver(update, { rootMargin: `-${line}px 0px -${innerHeight - line - 1}px 0px` });
+    watch = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          if (isIntersecting) passed.add(target);
+          else if (target !== record) passed.delete(target);
+        }
+        update();
+      },
+      { rootMargin: '100000px 0px -44% 0px' },
+    );
+    below = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting || !passed.delete(record!)) return;
+        update();
+      },
+      { rootMargin: '100000px 0px 0px 0px' },
+    );
     [...steps, record!].forEach((el) => watch!.observe(el));
+    below.observe(record!);
   }
 
   // Phones change height whenever the address bar hides, so only a new width counts.

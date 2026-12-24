@@ -14,7 +14,7 @@ export function startTheme(): void {
     if (root.dataset.theme) metas.forEach((meta) => (meta.content = theme === 'dark' ? '#0b1833' : '#2b4675'));
   };
 
-  button.addEventListener('click', () => {
+  const change = () => {
     root.dataset.theme = now() === 'dark' ? 'light' : 'dark';
     try {
       localStorage.setItem('theme', root.dataset.theme);
@@ -22,6 +22,13 @@ export function startTheme(): void {
       // The choice still holds for this visit.
     }
     show();
+  };
+  button.addEventListener('click', () => {
+    if (!('startViewTransition' in document) || matchMedia('(prefers-reduced-motion: reduce)').matches) return change();
+    // The new colors spread from the button. The stylesheet draws it.
+    const at = button.getBoundingClientRect();
+    root.style.setProperty('--from', `${at.top}px ${root.clientWidth - at.right}px ${innerHeight - at.bottom}px ${at.left}px`);
+    document.startViewTransition(change);
   });
   system.addEventListener('change', show);
   show();
