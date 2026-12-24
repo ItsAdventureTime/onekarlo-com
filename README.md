@@ -22,7 +22,7 @@ npm run dev
 ```
 
 Then open <http://localhost:3000>. `npm run build` checks the types and writes the
-finished site to `dist/`.
+finished site to `dist/`, with the styles placed inside the page so it shows up sooner.
 
 ## Where things are
 
@@ -32,9 +32,10 @@ finished site to `dist/`.
 | `src/story.ts` | The opening, where four notes become one record |
 | `src/small.ts` | The lot trace, the four AI decisions, the small pictures, the hidden email |
 | `src/reveal.ts` | What appears on scroll |
-| `src/theme.ts`, `public/theme.js` | Light and dark mode |
+| `src/theme.ts`, `public/theme.js` | The light and dark versions, both navy |
 | `src/styles/` | Color tokens, layout and components |
 | `public/` | Fonts, share image, 404 page and security headers |
+| `vite.config.ts` | The build, including the step that puts the styles inside the page |
 
 ## Guides
 
