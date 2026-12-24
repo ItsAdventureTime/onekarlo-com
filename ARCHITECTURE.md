@@ -62,7 +62,7 @@ index.html                all content and section anchors
 └── src/main.ts
     ├── src/story.ts      guided opening: job steps and AI decision
     ├── src/reveal.ts     sections and pictures that appear once on scroll
-    ├── src/small.ts      lot trace, payment rule, details, navigation highlight
+    ├── src/small.ts      lot trace, payment rule, small pictures, hidden email, navigation highlight
     ├── src/theme.ts      light and dark mode switch
     └── src/styles/
         ├── fonts.css       self-hosted font faces

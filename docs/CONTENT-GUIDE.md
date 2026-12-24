@@ -62,8 +62,9 @@ A full story has text on one side and a picture on the other:
 | Picture | A redrawn screen with made-up data, never a screenshot |
 | Caption | One sentence that says what the picture shows |
 
-A short entry is a `details` element with one paragraph, up to three points, and
-the tools. Keep the note above the stories that says the screens use made-up data.
+A short entry has a small moving picture, a title, and one or two sentences. Up to
+three points and the tools go in a `details` element below. The picture is hidden from
+screen readers, so the sentences must say what it shows. Keep the note above the stories that says the screens use made-up data.
 
 ## Writing pattern
 
@@ -93,6 +94,7 @@ The system for [named company] in [location] processes [identifying volume].
 When changing a project:
 
 - use native `details` elements for short entries and for How it works;
+- keep the work email behind the button in the contact section, never as plain text;
 - keep the lot buttons as real buttons with an accurate aria-pressed state;
 - give each illustration a text equivalent, or hide it when the copy says the same;
 - preserve readable contrast in light and dark mode;

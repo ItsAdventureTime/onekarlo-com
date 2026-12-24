@@ -1,5 +1,7 @@
-/* Colors, type and spacing. Every color has one meaning across the page:
-   path = where the job goes, ai = a suggestion nobody has decided on yet. */
+/* Colors, type and spacing. The two colors are one system:
+   open (blue) = nobody has settled it yet, drawn as dots or dashes;
+   wire (brass) = joined up and settled, drawn solid, and always on navy.
+   Pictures set color-scheme: dark, so brass has the same navy under it in both themes. */
 
 :root {
   color-scheme: light dark;
@@ -14,12 +16,13 @@
   --soft: light-dark(#445068, #b3bfd2);
   --rule: light-dark(#76849a, #667899);
   --hair: light-dark(#ccd4e0, #2b3c5e);
-  --path: light-dark(#8a5200, #e8b04a);
-  --path-wash: light-dark(#f3e6cd, #33301f);
-  --on-path: light-dark(#ffffff, #0e1a30);
   --wire: light-dark(#e3aa3c, #f0bb58);
-  --ai: light-dark(#1a57b8, #94c2ff);
-  --on-ai: light-dark(#ffffff, #0e1a30);
+  --on-wire: #0e1a30;
+  --wire-wash: #33301f;
+  --open: light-dark(#1a57b8, #94c2ff);
+  --on-open: light-dark(#ffffff, #0e1a30);
+  --open-desk: light-dark(#94c2ff, #b5d5ff);
+  --rail: light-dark(#0c1a34, #1b3055);
   --act: light-dark(#14284b, #e8b04a);
   --on-act: light-dark(#ffffff, #0e1a30);
   --act-over: light-dark(#23427a, #f6c668);

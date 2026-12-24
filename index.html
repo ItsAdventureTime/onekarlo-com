@@ -62,6 +62,7 @@
 
         <div class="stage" id="stage">
           <div class="slips" aria-hidden="true">
+            <div class="drops"><i></i><i></i><i></i><i></i></div>
             <p class="slips-title">One leaking tap. Four people, four places to look.</p>
             <div class="slip note"><p>Receptionist’s notebook</p><b>Tap leaking. Call back?</b></div>
             <div class="slip chat"><p>Technician’s phone</p><b>Need a valve for this one</b></div>
@@ -79,7 +80,7 @@
                 <li><span>Receptionist</span><b>Kitchen tap is leaking</b></li>
                 <li><span>Technician</span><b>Needs a new valve</b></li>
                 <li><span>Buyer</span><b>Tap valve ordered</b></li>
-                <li><span>Bookkeeper</span><b>Visit, valve<i id="travel" hidden>, travel</i></b></li>
+                <li><span>Bookkeeper</span><b>Visit, valve<i id="travel" hidden>, <mark>travel</mark></i></b></li>
               </ul>
               <div class="slot">
                 <div class="cost"><h3>What did the job cost?</h3><p id="cost" role="status">The repair visit and the valve, all on one record.</p></div>
@@ -96,7 +97,11 @@
           </div>
         </div>
 
+        <a class="cue" href="#s1"><span>Scroll to join these notes up</span></a>
+
         <div class="steps">
+          <div class="rail" aria-hidden="true"><b></b></div>
+          <p class="legend"><span class="is-open">Blue is still open</span> <span class="is-set">Brass is settled</span></p>
           <div class="step" id="s1"><h2>Someone calls about a leak.</h2><p>The receptionist writes it down once, and the job gets its own record. Everyone after that works from the same page.</p></div>
           <div class="step" id="s2"><h2>The technician finds the cause.</h2><p>The missing part goes on the record, not in a chat message that someone has to remember.</p></div>
           <div class="step" id="s3"><h2>The buyer orders the valve.</h2><p>The order already says which job it’s for, so nobody has to ask.</p></div>
@@ -230,48 +235,100 @@
           </figure>
         </article>
 
-        <div class="more rv" id="more">
-          <h3>Five more systems</h3>
-          <details name="more">
-            <summary>Self-hosted model evaluation</summary>
-            <div class="det">
-              <p>A private place to run open AI models and compare their answers side by side, with the routing and computing cost in view.</p>
-              <ul class="facts"><li>One gateway chooses the model and switches to another if the first one fails.</li><li>Answers stream in as they are written.</li><li>GPU servers are matched to the workload.</li></ul>
-              <p class="stack">PyTorch, vLLM, Go, Linux</p>
-            </div>
-          </details>
-          <details name="more">
-            <summary>Project controls and progress billing</summary>
-            <div class="det">
-              <p>Connects budgets, purchasing, billing and collections for project work, so commitments and cash can be compared in one place.</p>
-              <ul class="facts"><li>An approval table covers requests, orders and expenses.</li><li>Billing keeps track of retained amounts and changes to the contract.</li><li>Accounting exports keep a stable format.</li></ul>
-              <p class="stack">React, TypeScript, CSV and Excel exports</p>
-            </div>
-          </details>
-          <details name="more">
-            <summary>Field companion apps</summary>
-            <div class="det">
-              <p>Phone apps for people working away from a desk. They capture photos and notes, approve requests and update a job’s status.</p>
-              <ul class="facts"><li>Each screen follows the task, not the desktop menu.</li><li>Web and phone share the same records.</li><li>The app always shows whether a change has been saved.</li></ul>
-              <p class="stack">iOS, Android, shared APIs</p>
-            </div>
-          </details>
-          <details name="more">
-            <summary>Storefront and stock management</summary>
-            <div class="det">
-              <p>A full online store built as a teaching demo for an information systems course, with a shop in front and stock control behind it.</p>
-              <ul class="facts"><li>Checkout and stock counts change together, or not at all.</li><li>Payments are simulated.</li><li>Teachers can reset the demo to a clean state.</li></ul>
-              <p class="stack">React, TypeScript, Hono, Cloudflare Workers, D1</p>
-            </div>
-          </details>
-          <details name="more">
-            <summary>Repeatable application hosting</summary>
-            <div class="det">
-              <p>A Linux hosting setup that can be rebuilt from its own definition files and rolled back when an update goes wrong.</p>
-              <ul class="facts"><li>Each service runs in its own container with limited rights.</li><li>Updates replace the whole system image at once.</li><li>Every service is described in a file, not set up by hand.</li></ul>
-              <p class="stack">Linux, Podman, systemd, SELinux</p>
-            </div>
-          </details>
+        <div class="more" id="more">
+          <header class="more-head rv">
+            <h3>Five more systems</h3>
+            <p class="legend"><span class="is-open">Blue is still open</span> <span class="is-set">Brass is settled</span></p>
+          </header>
+
+          <div class="systems">
+            <article class="sys">
+              <div class="pic p-model" aria-hidden="true">
+                <p class="q">One question</p>
+                <svg class="fork" viewBox="0 0 40 100" preserveAspectRatio="none"><path class="lost" d="M0 50H20V25H40" /><path class="made" d="M0 50H20V75H40" /></svg>
+                <p class="m lost">Model A <span>No reply</span></p>
+                <p class="m made">Model B <span>Answers</span></p>
+                <div class="lines"><i></i><i></i><i></i></div>
+              </div>
+              <h4>Self-hosted model evaluation</h4>
+              <p>A private place to run open AI models and compare them. If one fails, the next one answers.</p>
+              <details>
+                <summary>What’s inside</summary>
+                <div class="det">
+                  <ul class="facts"><li>One gateway chooses the model for each question.</li><li>Answers from different models can be read side by side.</li><li>GPU servers are matched to the workload.</li></ul>
+                  <p class="stack">PyTorch, vLLM, Go, Linux</p>
+                </div>
+              </details>
+            </article>
+
+            <article class="sys">
+              <div class="pic p-shop" aria-hidden="true">
+                <div class="shelf"><p>In stock</p><div><i></i><i></i><i class="gone"></i></div><p class="count"><s>3</s><b>2</b></p></div>
+                <div class="cart"><p>Sold</p><div><i class="sold"></i></div><p class="count"><s>0</s><b>1</b></p></div>
+              </div>
+              <h4>Storefront and stock management</h4>
+              <p>A teaching demo of an online store. When something sells, the stock count changes with it.</p>
+              <details>
+                <summary>What’s inside</summary>
+                <div class="det">
+                  <ul class="facts"><li>The order and the stock count change together, or not at all.</li><li>Payments are simulated.</li><li>Teachers can reset the demo to a clean state.</li></ul>
+                  <p class="stack">React, TypeScript, Hono, Cloudflare Workers, D1</p>
+                </div>
+              </details>
+            </article>
+
+            <article class="sys">
+              <div class="pic p-money" aria-hidden="true">
+                <p>Budget</p><i class="b1"></i>
+                <p>Ordered</p><i class="b2"></i>
+                <p>Billed</p><div><i class="b3"></i><i class="b4"></i></div>
+                <p class="held">Held back</p>
+              </div>
+              <h4>Project controls and progress billing</h4>
+              <p>Budgets, orders and bills in one place, including the part of a bill that’s held back until later.</p>
+              <details>
+                <summary>What’s inside</summary>
+                <div class="det">
+                  <ul class="facts"><li>An approval table covers requests, orders and expenses.</li><li>Billing keeps track of changes to the contract.</li><li>Accounting exports keep a stable format.</li></ul>
+                  <p class="stack">React, TypeScript, CSV and Excel exports</p>
+                </div>
+              </details>
+            </article>
+
+            <article class="sys">
+              <div class="pic p-field" aria-hidden="true">
+                <div class="phone"><svg viewBox="0 0 60 44"><rect x="2" y="9" width="56" height="33" rx="5" /><path d="M20 9l4-6h12l4 6" /><circle cx="30" cy="25" r="9" /></svg><p class="save"><span>Saving</span><b>Saved</b></p></div>
+                <i class="link-up"></i>
+                <div class="desk"><p>Job record</p><span></span><span></span><b>Photo</b></div>
+              </div>
+              <h4>Field companion apps</h4>
+              <p>Phone apps for people away from a desk. A saved photo or note is on the office record too.</p>
+              <details>
+                <summary>What’s inside</summary>
+                <div class="det">
+                  <ul class="facts"><li>Each screen follows the task, not the desktop menu.</li><li>People can approve requests and update a job’s status.</li><li>The app always shows whether a change has been saved.</li></ul>
+                  <p class="stack">iOS, Android, shared APIs</p>
+                </div>
+              </details>
+            </article>
+
+            <article class="sys">
+              <div class="pic p-host" aria-hidden="true">
+                <p class="v2">New version <span>Failed</span></p>
+                <p class="v1">Last good version <span>Running</span></p>
+                <div class="parts"><i></i><i></i><i></i><i></i></div>
+              </div>
+              <h4>Repeatable application hosting</h4>
+              <p>A Linux setup rebuilt from its own files. If an update goes wrong, it goes back to the last good version.</p>
+              <details>
+                <summary>What’s inside</summary>
+                <div class="det">
+                  <ul class="facts"><li>Each service runs in its own container with limited rights.</li><li>Updates replace the whole system image at once.</li><li>Every service is described in a file, not set up by hand.</li></ul>
+                  <p class="stack">Linux, Podman, systemd, SELinux</p>
+                </div>
+              </details>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -315,16 +372,19 @@
           <h2 id="exp-title">I’ve worked on the other side of the screen</h2>
           <p>These roles showed me how much of a business can depend on spreadsheets, email and information that lives in someone’s head. The full timeline is on <a href="https://www.linkedin.com/in/juan-karlo-de-guzman-51b79517/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
         </header>
+        <div class="roles-line">
+        <div class="rail" aria-hidden="true"><b></b></div>
         <ol class="roles">
           <li class="role rv is-now"><div><h3>Product engineer and solutions consultant</h3><p class="now">What I do now</p><p>I design and build web applications for small businesses. I start by mapping how the team handles a job, then deploy and maintain what I build.</p></div><div class="mini" aria-hidden="true"><ol class="mini-flow"><li>Map</li><li>Build</li><li>Deploy</li><li>Maintain</li></ol></div></li>
           <li class="role rv"><div><h3>Project coordinator and executive assistant</h3><p>I helped founders plan weekly sprints, recorded decisions and followed up on open tasks.</p></div><div class="mini" aria-hidden="true"><div class="mini-week"><i>M</i><i>T</i><i>W</i><i>T</i><i>F</i><b style="grid-area:2/1/3/3">Plan</b><b style="grid-area:3/2/4/5" class="on">Follow up</b><b style="grid-area:4/4/5/6">Report</b></div></div></li>
           <li class="role rv"><div><h3>Business development</h3><p>I researched prospects, tracked outreach, and drafted proposals and service agreements.</p></div><div class="mini" aria-hidden="true"><ol class="mini-pipe"><li>Research</li><li>First contact</li><li>Proposal</li><li>Agreement</li></ol></div></li>
           <li class="role rv"><div><h3>Paralegal</h3><p>I kept case files and schedules current, proofread legal documents and processed invoices.</p></div><div class="mini" aria-hidden="true"><div class="mini-doc"><p>Engagement letter</p><span style="--w:92%"></span><span style="--w:78%" class="fix"></span><span style="--w:86%"></span></div></div></li>
-          <li class="role rv"><div><h3>Customer and technical support</h3><p>I found the cause of product and service problems, handled warranty claims and arranged repair visits.</p></div><div class="mini" aria-hidden="true"><div class="mini-chat"><p>It stopped working again.</p><p>What happened just before that?</p></div></div></li>
-          <li class="role rv"><div><h3>Teacher manager</h3><p>I reviewed online classes against each student’s goals, coached teachers and checked that the changes lasted.</p></div><div class="mini" aria-hidden="true"><ul class="checks plain"><li class="done">Matches the student’s goal</li><li class="done">Student speaks often</li><li>Mistakes picked up later</li></ul></div></li>
+          <li class="role rv"><div><h3>Customer and technical support</h3><p>I found the cause of product and service problems, handled warranty claims and arranged repair visits.</p></div><div class="mini" aria-hidden="true"><div class="mini-chat"><p>It stopped working again.</p><p>Repair visit booked.</p></div></div></li>
+          <li class="role rv"><div><h3>Teacher manager</h3><p>I reviewed online classes against each student’s goals, coached teachers and checked that the changes lasted.</p></div><div class="mini" aria-hidden="true"><ul class="checks"><li class="done">Matches the student’s goal</li><li class="done">Student speaks often</li><li>Mistakes picked up later</li></ul></div></li>
           <li class="role rv"><div><h3>English teacher</h3><p>I planned one-on-one and group lessons around each student’s goals and coached students for English exams.</p></div><div class="mini" aria-hidden="true"><ol class="mini-lesson"><li>Listen</li><li>Practice</li><li>Speak</li><li>Feedback</li></ol></div></li>
           <li class="role rv"><div><h3>Websites, servers and film</h3><p>I looked after websites and their servers. I also studied production design, and edited and color-corrected a short film.</p></div><div class="mini" aria-hidden="true"><div class="mini-film"><figure><div class="strip"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i></div><figcaption>Before color correction</figcaption></figure><figure><div class="strip graded"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i></div><figcaption>After</figcaption></figure></div></div></li>
         </ol>
+        </div>
       </div>
     </section>
 
@@ -352,8 +412,8 @@
           <p class="intro">Tell me how one job moves through your team. That’s where I start.</p>
           <div class="actions">
             <a class="btn big" href="https://www.linkedin.com/in/juan-karlo-de-guzman-51b79517/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
-            <a class="link" href="mailto:hello@example.com">hello@example.com</a>
             <a class="link" href="https://github.com/ItsAdventureTime" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <span class="mail needs-js" id="mail"><button class="link" type="button">Show my email</button></span>
           </div>
         </div>
       </div>
