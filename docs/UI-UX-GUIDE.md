@@ -1,8 +1,7 @@
 # UI and UX guide
 
-This guide covers the public portfolio layout, interaction patterns, and
-writing style. It keeps the page roomy on large screens without letting text
-lines become difficult to read.
+The rules for layout, color, motion and interaction. For the words, see the
+[content guide](CONTENT-GUIDE.md).
 
 ## Layout rules
 
@@ -15,6 +14,9 @@ lines become difficult to read.
 - Only the sample job sits in a window. Pictures elsewhere use a plain panel.
 - Each project says what the problem was, what was built, and what its picture shows.
   A visitor should not have to connect them.
+- Each project and each of the five systems has one line that starts "You'd want this if",
+  so a visitor can tell whether it fits their own work. The questions at the top of the
+  work section lead straight to the matching project.
 - Keep paragraphs near 65 characters per line.
 - Collapse columns before text or controls become cramped.
 - Leave more space between sections than between items in one section.
@@ -25,32 +27,18 @@ Tokens live in `src/styles/tokens.css`, and each has a light and a dark value.
 
 - Navy fills the opening, the method, and the contact bands. Neutral surfaces carry
   the rest.
-- Blue means still open: a loose note, a missing part, a cost over plan, an AI
+- Blue means still open: a question a visitor brings, a loose note, a missing part, a cost over plan, an AI
   suggestion waiting for a person. Draw it as dots or dashes where the shape allows.
 - Brass means settled and joined up. Draw it solid, and always on navy. The main button
   is brass because it is the next step along the line.
 - When something gets settled, its blue turns brass. The page says this rule twice in a
   short key, in the opening and beside the five systems.
+- In the picture of how AI is used, the dotted blue arches are AI models at work, and the
+  solid brass line is Juan Karlo deciding. Every arch comes back down to that line.
 - Pictures are navy in both themes (`color-scheme: dark` on the panel), so brass never
   sits on white.
 - The keyboard focus ring on neutral surfaces is the one other use of blue.
 - Do not use brass or blue as decoration, and never let color carry meaning alone.
-
-## Writing style
-
-Public copy uses English (US). Keep it professional, conversational, and easy
-to scan.
-
-- Prefer short sentences and concrete verbs.
-- Say what the system does before describing the technology behind it.
-- Use sentence case for headings and labels.
-- Keep project descriptions focused on the workflow, constraint, and design
-  choice.
-- Keep names, locations, hosts, private paths, credentials, and identifying
-  project details out of public copy.
-- Avoid inflated claims, vague authority, filler, and repeated qualifiers.
-- Proofread new copy aloud. Remove wording that sounds like a pitch or a
-  generated summary.
 
 ## Interaction rules
 
@@ -59,6 +47,8 @@ to scan.
 - The email address is never in the HTML or in readable form in a script. `startMail` in
   `src/small.ts` puts it together after a real click or key press. Without JavaScript,
   visitors still have the LinkedIn link.
+- In the four AI decisions, a poor choice explains itself and stays put. Only a sound one
+  moves on, and focus goes to the next heading.
 - Keep the job steps as ordinary text that reads in order. The live region announces
   only the cost line when it changes.
 - Keep visible focus styles in both themes.
@@ -79,8 +69,8 @@ interactive targets should meet the [minimum target-size guidance](https://www.w
 ## Motion
 
 One idea drives the motion: a dotted line turns solid as work gets done. It appears
-in the line beside the opening steps, the sample job, the method, the roles, and the
-strip under the menu.
+in the line beside the opening steps, the sample job, the method, the AI picture, the
+roles, and the strip under the menu.
 
 - Scrolling belongs to the visitor. Never change its speed, direction, or stops.
 - The sample job changes one thing per step, and scrolling up reverses it.
@@ -88,6 +78,8 @@ strip under the menu.
 - A picture may play once if the movement explains something, such as the van moving to
   Needs parts. The five small pictures also replay when they come back into view or a
   mouse points at them, and they rest on their last frame.
+- The AI picture draws one stage after another, in about five seconds. Its text is there
+  from the start.
 - Movement that starts by itself ends within about six seconds. The square on the opening
   line tugs down three times, then waits.
 - The squares beside the steps and the roles use `position: sticky`, so the lines need no
@@ -107,14 +99,12 @@ Content is hidden for a reveal only after the script has started.
 
 - [ ] Light and dark mode both work, with the system setting and with the switch.
 - [ ] Layout reflows at 320 pixels without horizontal scrolling.
-- [ ] The job steps, AI decision, lot trace, and payment rule work with a keyboard.
+- [ ] The job steps, AI question, lot trace, and four AI decisions work with a keyboard.
 - [ ] The sample job runs forward and backward, and its pinned record leaves room for
       the text on a small phone.
 - [ ] The first screen shows that the page continues, at phone and desktop sizes.
 - [ ] The built files contain no readable email address.
 - [ ] Reduced motion shows every state without animation.
 - [ ] The page is readable with JavaScript turned off.
-- [ ] New copy is English (US), short, concrete, and proofread.
-- [ ] Public copy contains no client, company, location, or private
-      infrastructure identifiers.
-- [ ] The Docker Sandbox production build passes before release.
+- [ ] New copy follows the content guide.
+- [ ] `npm run build` passes.

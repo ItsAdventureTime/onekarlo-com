@@ -12,7 +12,7 @@ export function startTrace(): void {
   );
 }
 
-// Try the payment rule from the code review.
+// The payment rule the visitor tests in the last decision.
 export function startRule(): void {
   const approved = document.querySelector<HTMLButtonElement>('#r-approved');
   const received = document.querySelector<HTMLButtonElement>('#r-received');
@@ -31,6 +31,49 @@ export function startRule(): void {
           : 'Payment blocked: nobody has approved the order.';
     });
   }
+}
+
+// The visitor makes the four decisions of one made-up build. A poor choice explains
+// itself and stays put; a sound one moves the work to the next stage.
+export function startSeat(): void {
+  const seat = document.querySelector<HTMLElement>('#seat');
+  const why = document.querySelector<HTMLElement>('#why-not');
+  if (!seat || !why) return;
+  const turns = [...seat.querySelectorAll<HTMLElement>('.turn')];
+
+  function show(turn: number): void {
+    seat!.dataset.turn = String(turn);
+    turns.forEach((el, i) => (el.hidden = i !== turn - 1));
+    why!.textContent = '';
+    if (turn === 1) {
+      const received = seat!.querySelector<HTMLElement>('#r-received')!;
+      if (received.getAttribute('aria-pressed') === 'true') received.click();
+      ship.dataset.why = untested;
+    }
+    const title = turns[turn - 1].querySelector('h4')!;
+    title.tabIndex = -1;
+    title.focus({ preventScroll: true });
+    title.scrollIntoView({ block: 'nearest' });
+  }
+
+  // The last decision only counts once the visitor has seen a payment go through.
+  const ship = seat.querySelector<HTMLElement>('#ship')!;
+  const untested = ship.dataset.why;
+  seat.querySelector('.rule')!.addEventListener('click', () => {
+    if (seat.querySelector<HTMLElement>('#result')!.dataset.ok !== 'true') return;
+    delete ship.dataset.why;
+    why.textContent = '';
+  });
+
+  turns.forEach((el, i) =>
+    el.querySelectorAll<HTMLButtonElement>('.choice').forEach((button) =>
+      button.addEventListener('click', () => {
+        if (!button.dataset.why) return show(i + 1 < turns.length ? i + 2 : 1);
+        why.textContent = button.dataset.why;
+        why.scrollIntoView({ block: 'nearest' });
+      }),
+    ),
+  );
 }
 
 // Opening a system’s details clears a wall of blocks off its text.
