@@ -1,6 +1,6 @@
 # How the site works
 
-The site is one HTML page. Scripts change the state of what is already there, and never
+The site is one HTML page. Scripts change the state of what is already there and never
 add the text.
 
 ```text
@@ -24,15 +24,15 @@ index.html                 all text and markup
 **No framework.** The page has a handful of small interactions, and browser APIs cover
 all of them. The built HTML, CSS and JavaScript come to about 26 kB compressed.
 
-**`theme.js` is a separate file.** The content security policy blocks inline scripts, and
-the saved theme has to apply before the first paint.
+**A separate `theme.js`.** The content security policy blocks inline scripts, and the
+saved theme has to apply before the first paint.
 
-**The lines on scroll need no script.** The brass squares beside the opening steps and
-the roles use `position: sticky`, and the line is drawn behind them. The strip under the
-menu uses a CSS scroll timeline where the browser has one.
+**Scroll lines without a script.** The brass squares beside the opening steps and the
+roles use `position: sticky`, and the line is drawn behind them. The strip under the menu
+uses a CSS scroll timeline where the browser has one.
 
-**The email address isn't in the page or the built files.** `startMail` puts it together
-after a real click or key press, so programs that collect addresses find nothing.
+**No email address in the page or the built files.** `startMail` puts it together after a
+real click or key press, so programs that collect addresses don't find it.
 
 ## Without scripts or motion
 
@@ -41,6 +41,10 @@ With reduced motion on, pictures show their last frame and nothing slides or fad
 
 ## Publishing
 
-`npm run build` writes `dist/`, and Cloudflare serves that folder at the edge. There is no
-Worker script, server or database behind it. `public/_headers` sets the security and cache
-headers. Paths that don't exist get `404.html`.
+Cloudflare runs the build on every push to `main` and serves `dist/` from its network.
+There is no Worker script, server or database behind the page.
+
+- `wrangler.jsonc` names the folder to serve and turns off the default `workers.dev`
+  address.
+- `public/_headers` sets the security and cache headers.
+- `public/404.html` answers any path that doesn't exist.
