@@ -5,7 +5,7 @@ add the text.
 
 ```text
 index.html                 all text and markup
-├── public/theme.js        runs before the first paint: script controls, saved theme
+├── public/theme.js        before the first paint: controls, saved theme, skipped sections
 └── src/main.ts            starts everything below
     ├── src/story.ts       the opening: job steps and the AI question
     ├── src/reveal.ts      pictures that play once when they are reached
@@ -49,8 +49,11 @@ grid rows, so the HTML is the same at every width.
 **Sections drawn after the first screen.** Everything below the opening starts with
 `content-visibility: auto`, so the browser can skip it while the page opens. `src/main.ts`
 then draws one section at a time in spare moments and turns the setting off. That way
-nothing changes height while someone scrolls. In seven simulated phone tests, the
-browser's typical work on opening fell from about 0.9 seconds to 0.6.
+nothing changes height while someone scrolls. Until a section is drawn, its height is a
+guess. A link to the middle of the page would land in the wrong place, so `theme.js` leaves
+the setting off for links and reloads, and the first click turns it off too. In seven
+simulated phone tests, the browser's typical work on opening fell from about 0.9 seconds
+to 0.6.
 
 **No email address in the page or the built files.** `startMail` puts it together after a
 real click or key press, so programs that collect addresses don't find it.
