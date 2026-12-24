@@ -12,8 +12,10 @@ The rules for layout, color, motion and interaction. For the words, see the
   screens the label waits at the bottom edge instead.
 - Each section is a full-width band with one idea. Navy bands open and close the page.
 - Only the sample job sits in a window. Pictures elsewhere use a plain panel.
-- A project puts the problem, what was built and the picture side by side, so a visitor
-  doesn't have to connect them.
+- A project puts the text on one side and the picture on the other, and the sides swap
+  from one project to the next. Never leave a heading alone beside an empty column.
+- The lot trace runs from top to bottom at every width. On phones, the stage names sit in
+  the gaps beside the line.
 - Every project and each of the five systems has a line that starts "You'd want this if".
   The questions at the top of the work section jump to the matching project.
 - Keep paragraphs near 65 characters per line.
@@ -22,7 +24,13 @@ The rules for layout, color, motion and interaction. For the words, see the
 
 ## Color
 
-Tokens live in `src/styles/tokens.css`, and each has a light and a dark value.
+Tokens live in `src/styles/tokens.css`. Both themes are navy:
+
+- **Light** has bright navy bands with deep navy between them.
+- **Dark** is close to black, with bands and panels just light enough to stand apart.
+
+A visitor should be able to tell them apart at a glance. Blue and brass keep their
+meaning in both, and they are slightly calmer in dark so they don't glare.
 
 | Color | What it means | How to draw it |
 | --- | --- | --- |
@@ -33,12 +41,15 @@ Tokens live in `src/styles/tokens.css`, and each has a light and a dark value.
   opening and again beside the five systems.
 - In the picture of how AI is used, the dotted blue arches are AI models at work and the
   solid brass line is Juan Karlo deciding. Every arch comes back down to that line.
-- Navy fills the opening, the method and the contact bands. Neutral surfaces carry the
-  rest.
-- Pictures are navy in both themes (`color-scheme: dark` on the panel), so brass never
-  sits on white.
+- The brighter navy fills the opening, the method and the contact bands. The deeper navy
+  carries the rest, and picture panels sit one step above it.
+- Brass never sits on white. Print is the one place with a white background, and its
+  colors are at the end of `tokens.css`.
+- Give every button its own background, or `none`. Otherwise the browser picks a gray.
+- A color change also goes into `public/404.html`, the two `theme-color` tags in
+  `index.html`, `src/theme.ts` and the share image.
 - The main button is brass where it is the next step along the line. The keyboard focus
-  ring on neutral surfaces is the one other use of blue.
+  ring outside the brighter navy bands is the one other use of blue.
 - Don't use brass or blue as decoration, and never let color carry meaning alone.
 
 ## Interaction
@@ -58,7 +69,8 @@ Tokens live in `src/styles/tokens.css`, and each has a light and a dark value.
 
 The baseline is [WCAG 2.2](https://www.w3.org/TR/WCAG22/) at level AA.
 
-- Contrast is at least 4.5:1 for body text and 3:1 for controls and large text.
+- Contrast is at least 4.5:1 for body text and 3:1 for controls and large text. Aim for
+  7:1 on small text, because every background is dark.
 - Touch targets are at least 44 by 44 pixels. That is larger than the
   [AA minimum](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum) of 24.
 - Focus is visible in both themes.
@@ -97,12 +109,17 @@ finished state and the strip is hidden. The sample job still changes with each s
 - Start steps and reveals with `IntersectionObserver`. The squares beside the steps and
   the roles use `position: sticky`, so those lines need no script. The strip under the
   menu uses a CSS scroll timeline inside `@supports`, and other browsers leave it out.
-- Serve fonts from this site, subset, as WOFF2.
+- Serve fonts from this site, subset, as WOFF2. Text outside plain English may load a
+  second font file, so check the network panel after adding any.
+- Keep the first screen free of late arrivals. Anything a script turns on needs its space
+  from the start, which the `needs-js` class does.
 - Add a runtime dependency only when native browser features can't do the job.
 
 ## Review checklist
 
-- [ ] Light and dark mode both work, with the system setting and with the switch.
+- [ ] Light and dark both work, with the system setting and with the switch, and look
+      clearly different.
+- [ ] A printed page has dark text on white.
 - [ ] The layout reflows at 320 pixels without horizontal scrolling.
 - [ ] The job steps, AI question, lot trace and four AI decisions work with a keyboard.
 - [ ] The sample job runs forward and backward, and its pinned record leaves room for

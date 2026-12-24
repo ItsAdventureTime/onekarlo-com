@@ -22,10 +22,22 @@ index.html                 all text and markup
 ## Choices
 
 **No framework.** The page has a handful of small interactions, and browser APIs cover
-all of them. The built HTML, CSS and JavaScript come to about 26 kB compressed.
+all of them. The built HTML, CSS and JavaScript come to about 27 kB compressed.
 
-**A separate `theme.js`.** The content security policy blocks inline scripts, and the
-saved theme has to apply before the first paint.
+**Styles inside the page.** A browser can't show anything until it has the styles and the
+saved theme. The build puts both inside the HTML, which saves a round trip on the first
+visit. The plugin for this is in `vite.config.ts`. During development they stay separate
+files.
+
+**One inline script, with a fingerprint.** The content security policy blocks inline
+scripts, so the build works out the SHA-256 hash of `theme.js` and writes it over
+`THEME_SCRIPT` in the built `_headers` file. The 404 page loads the same script as a
+file.
+
+**Fonts in three parts.** Each font has a `core` file with the characters English text
+needs. The `more` and `latin-ext` files hold the rest, and a browser fetches them only
+when a page uses one of their characters. Arial, resized to match, holds the space until
+the fonts arrive. Fonts are cached for a year, so a changed font needs a new file name.
 
 **Scroll lines without a script.** The brass squares beside the opening steps and the
 roles use `position: sticky`, and the line is drawn behind them. The strip under the menu
@@ -46,5 +58,5 @@ There is no Worker script, server or database behind the page.
 
 - `wrangler.jsonc` names the folder to serve and turns off the default `workers.dev`
   address.
-- `public/_headers` sets the security and cache headers.
+- `public/_headers` sets the security and cache headers. The build adds the script hash.
 - `public/404.html` answers any path that doesn't exist.
