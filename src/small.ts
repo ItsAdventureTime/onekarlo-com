@@ -103,27 +103,32 @@ export function startSeat(): void {
   );
 }
 
-// Opening a system’s details clears a wall of blocks off its text.
-export function startBlocks(): void {
-  document.querySelectorAll<HTMLDetailsElement>('.sys details').forEach((details) => {
-    details.addEventListener('toggle', () => {
-      const text = details.querySelector<HTMLElement>('.det');
-      if (!details.open || !text || calm.matches) return;
-      text.querySelector('.blocks')?.remove();
-      const columns = Math.max(8, Math.round(text.clientWidth / 64));
-      const rows = Math.max(3, Math.round(text.clientHeight / 34));
-      const wall = document.createElement('div');
-      wall.className = 'blocks';
-      wall.setAttribute('aria-hidden', 'true');
-      wall.style.gridTemplate = `repeat(${rows}, 1fr) / repeat(${columns}, 1fr)`;
-      for (let i = 0; i < columns * rows; i++) {
-        const block = document.createElement('i');
-        wall.append(block);
-        const delay = (i % columns) * 8 + Math.random() * 60;
-        block.animate([{ opacity: 1 }, { opacity: 0, transform: 'scale(0.4)' }], { duration: 130, delay, fill: 'both' });
-      }
-      text.append(wall);
-      setTimeout(() => wall.remove(), 8 * columns + 200);
+// The words under “What’s inside” and “How it works” come up one after another when someone
+// opens them. Each is wrapped only while it moves, so a screen reader finds whole sentences.
+export function startDetails(): void {
+  if (calm.matches) return;
+  document.querySelectorAll('details').forEach((details) => {
+    const summary = details.querySelector('summary')!;
+    summary.nextElementSibling!.classList.add('told');
+    const lines = [...details.querySelectorAll<HTMLElement>('li, .stack')];
+    lines.forEach((line, row) => line.style.setProperty('--i', String(row * 5)));
+    let landed = 0;
+    // A click also covers the keyboard, and comes just before the panel opens
+    summary.addEventListener('click', () => {
+      if (details.open) return;
+      lines.forEach((line, row) =>
+        line.replaceChildren(
+          ...line.textContent!.trim().split(/\s+/).flatMap((word, i) => {
+            const span = document.createElement('span');
+            span.className = 'w';
+            span.textContent = word;
+            span.style.setProperty('--i', String(row * 5 + i));
+            return i ? [' ', span] : [span];
+          }),
+        ),
+      );
+      clearTimeout(landed);
+      landed = window.setTimeout(() => lines.forEach((line) => (line.textContent = line.textContent)), 2400);
     });
   });
 }

@@ -18,7 +18,7 @@ html {
 body {
   position: relative;
   min-height: 100svh;
-  background: var(--win);
+  background: var(--page);
   color: var(--ink);
   font: 500 1.125rem/1.5 var(--text);
   overflow-x: clip;
@@ -91,7 +91,7 @@ main { overflow-x: clip; }
 .wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--edge); }
 .band { padding-block: clamp(72px, 6.6vw, 124px); }
 .navy { background: var(--desk); color: var(--desk-ink); }
-.tint { background: var(--panel); }
+.tint { background: var(--band); }
 .head { max-width: 62rem; margin-bottom: clamp(36px, 3.6vw, 60px); }
 .head h2, .lab-text h2 { font-size: clamp(2.1rem, 4.1vw, 3.9rem); font-weight: 900; letter-spacing: -0.025em; line-height: 1.03; }
 .head p { margin-top: 20px; color: var(--soft); font-size: clamp(1.15rem, 1.4vw, 1.35rem); }

@@ -1,7 +1,7 @@
 import { startTheme } from './theme';
 import { startReveal } from './reveal';
 import { startStory } from './story';
-import { startTrace, startMatch, startRule, startSeat, startBlocks, startPictures, startMail, startNav, startStrip } from './small';
+import { startTrace, startMatch, startRule, startSeat, startDetails, startPictures, startMail, startNav, startStrip } from './small';
 
 startTheme();
 startReveal();
@@ -10,7 +10,7 @@ startTrace();
 startMatch();
 startRule();
 startSeat();
-startBlocks();
+startDetails();
 startPictures();
 startMail();
 startNav();

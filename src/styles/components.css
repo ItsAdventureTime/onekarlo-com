@@ -1,5 +1,6 @@
 /* The one window on the page */
-.win { background: var(--win); color: var(--ink); border-radius: 14px; overflow: hidden; box-shadow: 0 22px 50px var(--shade); }
+.win, .demo { --rail: var(--rail-in); }
+.win { background: var(--win); color: var(--ink); border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 2px var(--frame), 0 22px 50px var(--shade); }
 .bar {
   display: flex; align-items: center; height: 40px; max-width: none; padding: 0 16px;
   background: var(--bar); color: var(--ink);
@@ -33,7 +34,7 @@ button.link { border: 0; background: none; color: inherit; text-decoration: unde
 /* --u is one pixel on a laptop and grows with the height of the window */
 .slips { --u: clamp(1px, 0.118svh, 1.4px); grid-area: 1 / 1; align-self: start; margin-top: var(--top); position: relative; z-index: 2; height: calc(540 * var(--u)); color: var(--ink); pointer-events: none; }
 .slips-title { position: absolute; inset: 0 0 auto; color: var(--desk-ink); font: 800 clamp(1.35rem, 1.85vw, 2.1rem)/1.15 var(--display); text-wrap: balance; transition: opacity 0.15s; }
-.slip { position: absolute; width: 50%; padding: 20px 22px 24px; background: var(--win); border-radius: 8px; box-shadow: 0 12px 26px var(--shade); rotate: var(--r); }
+.slip { --win: var(--note); --ink: var(--note-ink); --soft: var(--note-soft); --bar: var(--note-bar); --hair: var(--note-hair); --open: var(--note-open); position: absolute; width: 50%; padding: 20px 22px 24px; background: var(--win); color: var(--ink); border-radius: 8px; box-shadow: 0 12px 26px var(--shade); rotate: var(--r); }
 .slip p { color: var(--soft); font-size: clamp(1rem, 0.95vw, 1.25rem); line-height: 1.3; margin-bottom: 6px; }
 .slip b { display: block; font: 800 clamp(1.2rem, 1.75vw, 2.1rem)/1.15 var(--display); text-wrap: balance; }
 .note { left: 0; top: calc(84 * var(--u)); --r: -4deg; border-radius: 3px; padding-top: 30px; background: radial-gradient(circle, var(--open) 2.8px, transparent 3.3px) 50% 10px / 16px 8px repeat-x var(--win); }
@@ -156,19 +157,16 @@ html:not(.js) .rows li::after, .rows li.on::after { transform: scaleX(0); }
 .why dt { font-weight: 700; color: var(--soft); }
 .why dd { margin: 3px 0 0; font-size: 1.2rem; }
 .why > :nth-child(2) dd { font-weight: 600; }
-.shot, .mini, .route, .pic { background: var(--panel); color: var(--ink); }
+.shot, .mini, .route, .pic { --win: var(--tile); background: var(--panel); color: var(--ink); box-shadow: 0 0 0 2px var(--frame); }
 .shot { border-radius: 14px; padding: clamp(20px, 2.6vw, 38px); }
 .shot figcaption { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--rule); font-weight: 600; }
 .how { margin-top: 20px; border: 0; }
 .how summary { justify-content: flex-start; gap: 14px; min-height: 44px; padding: 8px 0; font: 700 1.125rem/1.3 var(--text); }
 .how .facts { margin-top: 2px; }
-.how::details-content { opacity: 0; transition: opacity 0.3s; }
-.how[open]::details-content { opacity: 1; }
-@starting-style { .how[open]::details-content { opacity: 0; } }
 
 /* Story 1: cost sheet */
 .chain { display: flex; gap: 14px; margin-bottom: 34px; }
-.chain li { position: relative; display: grid; place-items: center; padding: 7px 10px; border: 3px solid var(--wire); border-radius: 7px; font-size: 1.0625rem; font-weight: 700; line-height: 1.2; text-align: center; }
+.chain li { position: relative; flex: 1 1 auto; display: grid; place-items: center; padding: 7px 10px; border: 3px solid var(--wire); border-radius: 7px; font-size: 1.0625rem; font-weight: 700; line-height: 1.2; text-align: center; }
 .chain li:not(:last-child)::after { content: ''; position: absolute; left: calc(100% + 3px); top: calc(50% - 2px); width: 14px; height: 4px; background: var(--wire); }
 table { width: 100%; border-collapse: collapse; }
 caption { text-align: left; font: 800 1.4rem/1.2 var(--display); margin-bottom: 10px; }
@@ -237,17 +235,21 @@ caption { text-align: left; font: 800 1.4rem/1.2 var(--display); margin-bottom: 
 .job .checks li.done::after { top: 8px; }
 
 
-/* Story 4: scores become the next lesson */
-.levels { table-layout: fixed; border-collapse: separate; border-spacing: 6px; margin: 0 -6px; width: calc(100% + 12px); }
-.levels caption { margin: 0 6px 4px; }
-.levels thead th { color: var(--soft); font-weight: 600; }
-.levels thead th:first-child { text-align: left; width: 34%; }
-.levels tbody th { text-align: left; font-weight: 600; padding-right: 12px; }
-.levels td { height: 48px; border-radius: 5px; background: var(--win); }
-.levels .f { background: var(--rule); }
-.levels .low .f { outline: 2.5px dashed var(--open); outline-offset: -2.5px; background: color-mix(in srgb, var(--open) 22%, transparent); }
-.levels .low th { font-weight: 700; }
-.next { margin-top: 26px; padding: 18px 20px; border: 3px solid var(--wire); border-radius: 8px; }
+/* Story 4: a class transcript becomes a report. The line leaves the transcript and stops once
+   for each part of the report. */
+.said { padding: 18px 20px 20px; border: 3px dashed var(--open); border-radius: 14px 14px 14px 4px; background: var(--win); }
+.said .col { color: var(--soft); font-weight: 700; }
+.said blockquote { margin: 6px 0 0; font: 700 clamp(1.2rem, 1.6vw, 1.45rem)/1.45 var(--text); }
+.said mark { background: none; color: inherit; text-decoration: underline dashed var(--open) 3px; text-underline-offset: 6px; }
+.report { --stop: 20px; --in: 54px; }
+.report div { position: relative; display: grid; grid-template-columns: 9.6em minmax(0, 1fr); gap: 2px 16px; padding: 14px 0 14px var(--in); }
+.report div + div { background: linear-gradient(var(--hair), var(--hair)) 100% 0 / calc(100% - var(--in)) 1px no-repeat; }
+.report div::before { content: ''; position: absolute; left: 20px; top: 0; width: 6px; height: 100%; background: var(--wire); transform-origin: 0 0; }
+.report div:last-child::before { height: var(--stop); }
+.report div::after { content: ''; position: absolute; left: 14px; top: calc(var(--stop) - 1px); width: 18px; height: 18px; border-radius: 5px; background: var(--brass); }
+.report dt { color: var(--soft); font-weight: 600; }
+.report dd { margin: 0; font-weight: 700; }
+.report b { color: var(--wire-ink); }
 
 
 /* Five more systems: one small moving picture each. What you see without motion is the last frame. */
@@ -293,17 +295,17 @@ caption { text-align: left; font: 800 1.4rem/1.2 var(--display); margin-bottom: 
 .b3 { width: 44%; background: var(--brass); box-shadow: inset 0 0 0 3px var(--wire); } .b4 { width: 14%; border: 3px dashed var(--open); }
 .p-money .held { grid-column: 2; margin-left: calc(44% + 5px); color: var(--open); }
 
-.p-field { grid-template-columns: 96px minmax(20px, 1fr) minmax(0, 150px); align-items: center; }
-.phone { display: grid; align-content: space-between; justify-items: center; height: 172px; padding: 28px 10px 14px; border: 4px solid var(--rule); border-radius: 17px; background: var(--win); }
+.p-field { grid-template-columns: 112px minmax(16px, 1fr) minmax(0, 150px); align-items: center; }
+.phone { display: grid; align-content: space-between; justify-items: center; height: 172px; padding: 28px 8px 14px; border: 4px solid var(--rule); border-radius: 17px; background: var(--win); }
 .phone svg { width: 60px; fill: none; stroke: var(--ink); stroke-width: 3.5; stroke-linejoin: round; }
 .save { display: grid; justify-items: center; }
 .save > * { grid-area: 1 / 1; padding: 5px 10px; border-radius: 6px; }
 .save span { opacity: 0; outline: 2px dashed var(--open); outline-offset: -2px; }
 .save b { background: var(--brass); color: var(--on-brass); }
 .link-up { height: 6px; background: var(--wire); }
-.desk { display: grid; gap: 10px; padding: 15px 14px; border-radius: 9px; background: var(--win); }
+.desk { display: grid; gap: 10px; padding: 16px 14px; border-radius: 9px; background: var(--win); }
 .desk span { height: 8px; border-radius: 3px; background: var(--rule); } .desk span + span { width: 70%; }
-.desk b { padding: 6px 10px; border-radius: 6px; background: var(--brass); color: var(--on-brass); }
+.desk b { justify-self: start; margin-top: 4px; padding: 4px 9px 5px; border-radius: 5px; background: var(--brass); color: var(--on-brass); font-size: 0.9375rem; }
 
 .p-host { align-content: center; gap: 12px; }
 .p-host p { display: flex; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 9px; max-width: none; }
@@ -364,8 +366,17 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
 .det { position: relative; padding: 2px 0 6px; }
 .det .facts { margin-top: 0; }
 .det .stack { margin-top: 10px; }
-.blocks { position: absolute; inset: 0; display: grid; }
-.blocks i { background: var(--desk); box-shadow: inset 0 0 0 2px var(--win); border-radius: 5px; }
+/* The panel slides open, and its words slide up and grow into place one after another. Where a
+   browser can't slide to a natural height, the panel opens at once and the words still move. */
+.told .w { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  :root { interpolate-size: allow-keywords; }
+  details::details-content { height: 0; overflow-y: clip; transition: height 0.3s var(--ease), content-visibility 0.3s allow-discrete; }
+  details[open]::details-content { height: auto; transition-duration: 0.45s; }
+  [open] > .told .w { animation: word 0.45s calc(0.06s + var(--i) * 0.026s) var(--ease) backwards; }
+  [open] > .told li::before { animation: stamp-small 0.45s calc(0.06s + var(--i) * 0.026s) var(--ease) backwards; }
+  @keyframes word { from { opacity: 0; translate: 0 0.9em; scale: 0.7; } 45% { opacity: 1; } }
+}
 @media (max-width: 959px) {
   .sys, .sys:nth-child(1), .sys:nth-child(2) { grid-column: span 6; }
   .sys:nth-child(1) { grid-column: span 12; }
@@ -435,7 +446,7 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
 .choice:hover { background: color-mix(in srgb, var(--open) 84%, var(--ink)); }
 #again { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--soft); }
 #again:hover { box-shadow: inset 0 0 0 3px var(--ink); }
-.demo { --pad: clamp(18px, 2.2vw, 32px); background: var(--win); color: var(--ink); border-radius: 14px; padding: var(--pad); }
+.demo { --pad: clamp(18px, 2.2vw, 32px); background: var(--win); color: var(--ink); border-radius: 14px; padding: var(--pad); box-shadow: 0 0 0 2px var(--frame); }
 .navy :is(.win, .demo) :focus-visible { outline-color: var(--open); }
 .diff { overflow-x: auto; border-radius: 8px; background: var(--bar); padding: 16px 0; font: 500 clamp(1rem, 1.35vw, 1.25rem)/1.55 var(--mono); }
 .diff code { display: grid; font: inherit; min-width: max-content; }
@@ -549,7 +560,7 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
 .have[aria-pressed='true'] { border: 3px solid var(--wire); background: var(--win); }
 .have[aria-pressed='true']::before { background: var(--brass); border-color: var(--wire); }
 .have[aria-pressed='true']::after { opacity: 1; }
-.have:enabled:hover { background: var(--wire-wash); }
+.have:enabled:hover { background: light-dark(#264b8f, var(--wire-wash)); }
 .have:enabled:active { scale: 0.97; }
 .have:disabled { cursor: default; }
 .none { display: grid; align-items: center; padding: 12px 14px; color: var(--soft); font-weight: 600; }
@@ -618,14 +629,18 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
 .motion .bars.in .over { animation: warn 0.9s calc(0.45s + var(--n) * 14ms) 1; }
 @keyframes warn { 0%, 50%, 100% { background: color-mix(in srgb, var(--open) 22%, transparent); } 25%, 75% { background: color-mix(in srgb, var(--open) 62%, transparent); } }
 
-/* Scores fill square by square, and the lowest one sends out the next lesson */
-.motion .levels td { transition: background-color 0.2s var(--at), scale 0.5s var(--at) var(--ease), rotate 0.5s var(--at) var(--ease); --at: calc(var(--i, 0) * 0.11s + var(--r, 0) * 0.07s); }
-.motion .levels:not(.in) .f { background: var(--win); scale: 0.2; rotate: -30deg; }
-.motion .levels .low .f { transition: background-color 0.2s var(--at), scale 0.5s var(--at) var(--ease), rotate 0.5s var(--at) var(--ease), outline-color 0.2s 0.75s; }
-.motion .levels:not(.in) .low .f { outline-color: transparent; }
-.motion .levels.in .low .f { animation: pop 0.5s calc(0.8s + var(--i, 0) * 0.09s) var(--ease) 2; }
-.motion .next { transition: border-color 0.3s 0.3s, translate 0.6s 0.1s var(--ease), scale 0.6s 0.1s var(--ease); }
-.motion .next:not(.in) { border-color: var(--hair); translate: 0 -34px; scale: 0.9; }
+/* The line leaves the transcript and writes the report one part at a time */
+.motion .said mark { transition: text-decoration-color 0.2s 0.35s; }
+.motion .said:not(.in) mark { text-decoration-color: transparent; }
+.motion .report { --beat: 0.26s; }
+.motion .report div { --at: calc(0.5s + var(--i, 0) * var(--beat)); }
+.motion .report div::before { transition: transform var(--beat) var(--at) linear; }
+.motion .report:not(.in) div::before { transform: scaleY(0); }
+.motion .report div::after { transition: background-color 0.14s var(--at); }
+.motion .report:not(.in) div::after { background: var(--open); scale: 0.4; }
+.motion .report.in div::after { animation: stamp-small 0.5s var(--at) var(--ease) backwards; }
+.motion .report dd { transition: opacity 0.2s calc(var(--at) + 0.06s), translate 0.5s calc(var(--at) + 0.06s) var(--ease); }
+.motion .report:not(.in) dd { opacity: 0; translate: 26px 0; }
 
 /* The jobs are dealt onto the board */
 .motion .board section { --deal: calc(var(--s, 0) * 0.12s); }
@@ -793,7 +808,7 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
 }
 @media (max-width: 859px), (max-height: 599px) {
   .match { --step: 0s; --side: 24px; }
-  .slip.place { display: block; animation: none; background: color-mix(in srgb, var(--rail) 26%, transparent); } .sheet.place { display: grid; }
+  .slip.place { display: block; animation: none; --open: light-dark(#b3d5ff, #93c1ff); background: color-mix(in srgb, var(--rail) 26%, transparent); } .sheet.place { display: grid; }
   /* The mess: four big notes tossed onto the table as they come into view. They lie under the
      line, which pulls each one in. */
   /* A press stops with the first note still whole, just below where the line takes it */
@@ -851,19 +866,24 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
   .have::before { left: 12px; top: 12px; } .have::after { left: 21px; top: 16px; }
   .ask { padding: 10px 12px; } .none { padding: 10px 0; }
   .match :is(.have, .none, .ask b) { font-size: 1.0625rem; } .ask span { font-size: 1rem; }
-  /* The stage names move into the gaps, beside the line */
-  .trace-map { --drop: 42px; --x: 12px; --arm: 18px; gap: 10px; }
-  .trace-map li { grid-template: 22px / repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
-  .trace-map .col { grid-column: 1 / -1; }
-  .trace-map li + li .col { padding-left: 32px; }
+  /* The line runs down the left of each lot, and every box hangs off it in the same way, so all
+     of them share one width and one height. The stage names sit in the gaps. */
+  .trace-map { --drop: 42px; --arm: 16px; --box: 4rem; --side: radial-gradient(circle at 3px 50%, var(--open) 2.7px, transparent 3.2px); --across: var(--side) 0 100% / 8px 6px round no-repeat; gap: 10px; }
+  .trace-map li { grid-template: 22px / repeat(2, minmax(0, 1fr)); grid-auto-rows: var(--box); gap: 10px 14px; }
+  .trace-map .col { grid-column: 1 / -1; padding-left: calc(var(--arm) + 2px); }
   .trace-map .a { grid-column: 1; } .trace-map .b { grid-column: 2; grid-row: 2; }
-  .trace-map p { padding: 8px 12px; }
-  .levels { border-spacing: 4px; }
-  .levels thead th:first-child { width: 42%; }
-  .levels tbody th { padding-right: 6px; }
-  .levels td { height: 32px; }
-  .chain { --flat: scaleY(0); flex-direction: column; align-items: flex-start; gap: 18px; }
-  .chain li:not(:last-child)::after { left: 22px; top: calc(100% + 3px); width: 4px; height: 18px; }
+  .trace-map :is(p, .fork-to) { margin-left: var(--arm); padding: 6px 12px; transform-origin: calc(-1 * var(--arm)) 50%; }
+  .trace-map li + li :is(p, .fork-to)::before, .trace-map li + li :is(p, .fork-to)::after { left: calc(-2px - var(--arm)); bottom: calc(50% - 3px); width: var(--arm); height: calc(var(--drop) + var(--box) + 6px); }
+  .trace-map li + li :is(p, .fork-to)::before { background: var(--down), var(--across); }
+  .trace-map li:nth-child(2) :is(p, .fork-to)::before { background: var(--down), var(--across), var(--side) 0 0 / 8px 6px round no-repeat; }
+  .trace-map li + li :is(p, .fork-to)::after { border-bottom: 6px solid transparent; }
+  .trace-map li:nth-child(2) :is(p, .fork-to)::after { border-top: 6px solid transparent; }
+  .trace-map li + li .fork-to + .fork-to::before, .trace-map li + li .fork-to + .fork-to::after { height: calc(var(--box) + 16px); }
+  .report { --stop: 16px; --in: 44px; } .report div { grid-template-columns: minmax(0, 1fr); padding-block: 12px; }
+  .report div::before { left: 10px; } .report div::after { left: 4px; }
+  .chain { --flat: scaleY(0); flex-direction: column; gap: 20px; }
+  .chain li { min-height: 50px; font-size: 1.125rem; }
+  .chain li:not(:last-child)::after { left: calc(50% - 3px); top: calc(100% + 3px); width: 6px; height: 20px; }
   .bars th { width: 5.1em; } .bars td:last-child { width: 5.1em; white-space: nowrap; }
   .relay li, .relay .live { --shut: inset(-2px calc(100% + 2px) -2px -2px); grid-template-columns: minmax(0, 1fr); padding: 0 0 34px 14px; }
   .relay li::before { left: 10px; }
@@ -891,12 +911,11 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
   .job { padding: 11px; }
   .mini { padding: 18px 14px; }
   .bars { font-size: 1.0625rem; }
+  .trace-map :is(p, .fork-to) { padding-inline: 8px; font-size: 1rem; }
   .mini-flow { gap: 10px; grid-template-columns: repeat(4, auto); } .mini-flow li { padding-inline: 4px; font-size: 0.86rem; } .mini-flow li + li::before { width: 10px; }
 }
 @media (max-width: 359px) {
-  .trace-map { --x: 7px; --arm: 13px; }
-  .levels thead th:first-child { width: 52%; }
-  .trace-map p { padding-inline: 7px; font-size: 1.0625rem; }
+  .trace-map { --arm: 12px; --box: 5rem; }
   .pick { padding-inline: 13px; }
   .mini-flow { grid-template-columns: 1fr 1fr; }
   .mini-flow li + li::before { display: none; }
