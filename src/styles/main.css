@@ -96,12 +96,15 @@ main { overflow-x: clip; }
 .head { max-width: 62rem; margin-bottom: clamp(36px, 3.6vw, 60px); }
 .head h2, .lab-text h2 { font-size: clamp(2.1rem, 4.1vw, 3.9rem); font-weight: 900; letter-spacing: -0.025em; line-height: 1.03; }
 .head p { margin-top: 20px; color: var(--soft); font-size: clamp(1.15rem, 1.4vw, 1.35rem); }
+.head p + p { margin-top: 10px; }
 .navy .head p { color: var(--desk-soft); }
 .intro { font-size: clamp(1.2rem, 1.6vw, 1.75rem); font-weight: 400; line-height: 1.45; max-width: 31em; }
+.intro p + p { margin-top: 0.6em; }
 /* What I do sits right on top of the headline. The questions are blue, because nobody has
    answered them yet. */
 .trade { margin-bottom: -0.55em; color: var(--wire-ink); font: 800 clamp(1.3rem, 2vw, 2.1rem)/1.15 var(--display); letter-spacing: -0.01em; }
-.lead .intro b { color: var(--open-desk); font-weight: 700; }
+.asked { color: var(--open-desk); font-size: clamp(1.3rem, min(1.65vw, 2.9svh), 1.9rem); font-weight: 700; line-height: 1.38; }
+.lead .intro { font-size: clamp(1.2rem, 1.4vw, 1.6rem); line-height: 1.4; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
 .foot { background: var(--desk); color: var(--desk-soft); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 18px max(var(--edge), calc((100vw - var(--wrap)) / 2 + var(--edge))) 20px; font-size: 1rem; }
 
@@ -152,6 +155,7 @@ html:not(.js) .cue { display: none; }
 .step:last-child { min-height: 60svh; }
 .step h2 { font-size: clamp(1.9rem, 3vw, 3.2rem); font-weight: 900; letter-spacing: -0.02em; line-height: 1.06; }
 .step p { color: var(--desk-soft); font-size: clamp(1.15rem, 1.45vw, 1.4rem); max-width: 30em; }
+.step p + p { margin-top: -8px; }
 .step strong { color: var(--desk-ink); }
 
 .close { padding-block: clamp(64px, 5.6vw, 104px) clamp(40px, 3.4vw, 60px); }
@@ -163,8 +167,8 @@ html:not(.js) .cue { display: none; }
    browser has a free moment, so nothing is left to do while someone scrolls. */
 .unread .band:not(#top) { content-visibility: auto; contain-intrinsic-size: auto var(--tall); }
 /* About how tall each one turns out, so the scroll bar is right from the start */
-#work { --tall: 4300px; } #how { --tall: 1420px; } #experience { --tall: 2100px; } #homelab { --tall: 400px; } #next { --tall: 1080px; } #hello { --tall: 230px; }
-@media (max-width: 859px) { #work { --tall: 9750px; } #how { --tall: 2680px; } #experience { --tall: 3370px; } #homelab { --tall: 840px; } #next { --tall: 2270px; } #hello { --tall: 450px; } }
+#work { --tall: 4320px; } #how { --tall: 1490px; } #experience { --tall: 2290px; } #homelab { --tall: 480px; } #next { --tall: 1070px; } #hello { --tall: 300px; }
+@media (max-width: 859px) { #work { --tall: 9950px; } #how { --tall: 2820px; } #experience { --tall: 3890px; } #homelab { --tall: 850px; } #next { --tall: 2250px; } #hello { --tall: 450px; } }
 @media print { .unread .band:not(#top) { content-visibility: visible; } }
 
 @media (max-width: 959px) {
@@ -224,6 +228,7 @@ html:not(.js) .cue { display: none; }
   .lead { gap: 18px; padding-top: 22px; }
   .lead h1 { font-size: 1.95rem; }
   .trade { font-size: 1.15rem; }
+  .asked { font-size: 1.18rem; }
   .menubar .btn { padding-inline: 10px; font-size: 1rem; }
   .menubar nav { gap: 4px; }
   .menubar nav a { font-size: 0.86rem; padding: 12px 0; white-space: nowrap; }

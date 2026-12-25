@@ -11,8 +11,9 @@ The rules for layout, color, motion and interaction. For the words, see the
   the dotted line, its label and the next heading are already in view. On phones the line
   and the top of the next heading do that job.
 - On phones, give each screen one idea. The first holds the name, the menu, the title, the
-  headline, the introduction and one button. The notes get a screen of their own, and so does each step.
-  Don't shrink the wide layout to fit.
+  headline, the three questions, a short introduction and one button. The notes get a screen
+  of their own, and so does each step. Don't shrink the wide layout to fit.
+- Keep the opening short enough that its button still shows on a laptop screen of 1366 by 680.
 - Pin the job record only where it fits beside the steps, from 860 pixels wide and 600
   high. Any smaller window gets the phone layout, including a phone held sideways. Nothing
   is pinned there except the progress strip, so no picture can cover the words. The menu

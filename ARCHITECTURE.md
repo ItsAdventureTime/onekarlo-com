@@ -22,7 +22,7 @@ index.html                 all text and markup
 ## Choices
 
 **No framework.** The page has a handful of small interactions, and browser APIs cover
-all of them. The built HTML, CSS and JavaScript come to about 33 kB compressed.
+all of them. The built HTML, CSS and JavaScript come to about 36 kB compressed.
 
 **A separate `theme.js`.** The content security policy blocks inline scripts, and the
 saved theme has to apply before the first paint.
@@ -38,12 +38,12 @@ the fonts arrive. Fonts are cached for a year, so a changed font needs a new fil
 
 **Scroll lines without a script.** The brass squares beside the opening steps and the
 roles use `position: sticky`, and the line is drawn behind them. The strip under the menu
-and the notes on phones use CSS scroll timelines where the browser has them. Elsewhere a few
-lines of script move the strip, and the notes stay in place.
+uses a CSS scroll timeline where the browser has one, and a few lines of script elsewhere.
+It's the only thing tied to the scroll position.
 
 **One class for everything that moves.** `reveal.ts` adds `in` to a picture when it comes
-into view, and removes it once the picture is below the screen again. Text gets the class
-once and keeps it. The stylesheet holds both states and the timing between them. The
+into view, and removes it once the picture is below the screen again. A past role, or a note
+on a phone, gets `met` when the line reaches it. Text gets its class once and keeps it. The stylesheet holds both states and the timing between them. The
 headings below the opening are split into words by the script, so the HTML keeps them as
 plain sentences. The first heading is split in the HTML, because it has to be ready for the
 first paint.
