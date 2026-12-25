@@ -787,6 +787,9 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
 }
 @media (max-width: 859px), (max-height: 599px) {
   .match { --step: 0s; --side: 24px; }
+  /* The roles hang off the line that runs beside the whole page */
+  .role { padding-left: 0; }
+  .role::before, .roles-line .rail { left: calc(var(--to-rail) * -1); }
   /* The mess: four big notes tossed onto the table as they come into view. When the square on
      the line gets to one, the note straightens and is joined to the line, and its loose end is
      gone. It stays where it is, so there is always time to read it. */
@@ -891,7 +894,7 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
   .role { padding-bottom: 68px; }
   .asks { margin-bottom: 108px; }
   .why { gap: 28px; margin-top: 30px; }
-  .shot { margin-inline: calc(var(--edge) * -1 + 8px); }
+  .shot { margin-right: calc(var(--edge) * -1 + 8px); }
 }
 @media (max-width: 419px) {
   .turns { font-size: 0.95rem; }
@@ -908,7 +911,6 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
   .pick { padding-inline: 13px; }
   .mini-flow { grid-template-columns: 1fr 1fr; }
   .mini-flow li + li::before { display: none; }
-  .role { padding-left: 34px; }
   .record-head { flex-wrap: wrap; }
   .mini { padding-inline: 10px; }
   .mini-lesson { grid-template-columns: repeat(4, auto); gap: 3px; }
@@ -925,7 +927,8 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
   .entry { display: none !important; }
   .skip, .menubar nav, .menubar .btn, .theme, .cue, .rail b, #mail { display: none !important; }
   .menubar { position: static; }
-  .rail { background: linear-gradient(var(--brass), var(--brass)) 50% 0 / var(--line) 100% no-repeat !important; }
+  .thread { display: none !important; }
+  .steps .rail, .roles-line .rail { display: block !important; background: linear-gradient(var(--brass), var(--brass)) 50% 0 / var(--line) 100% no-repeat !important; }
   .step::before, .role::before { border-width: 4px !important; background: var(--brass) !important; }
   .role .now { padding-inline: 0; }
   .role .now, .status:not([data-open]), #travel, #travel mark { color: var(--wire-ink) !important; }
