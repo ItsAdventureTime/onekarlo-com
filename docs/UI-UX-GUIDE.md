@@ -31,7 +31,8 @@ The rules for layout, color, motion and interaction. For the words, see the
 - Collapse columns before text or controls become cramped.
 - Leave more space between sections than between items in one section. The top of the next
   section should show before the last one is finished.
-- The menu has room for five links from 1100 pixels wide. Below that, the last one is left out.
+- The menu has room for five links from 1100 pixels wide. Below that, the last one is left
+  out. The name takes two lines below 1200.
 
 ## Color
 
@@ -56,7 +57,8 @@ where it matters most.
 - Bright brass is too weak on a pale background, so there are three. `--brass` fills shapes
   and draws on the navy tracks. `--wire` is for lines and borders on a plain background, and
   `--wire-ink` is for words.
-- Print has its own colors at the end of `tokens.css`.
+- Print has its own colors at the end of `tokens.css`, and its own rules at the end of
+  `components.css`. The scripts finish the sample job and every picture just before printing.
 - Give every button its own background, or `none`. Otherwise the browser picks a gray.
 - A color change also goes into `public/404.html`, the two `theme-color` tags in
   `index.html`, `src/theme.ts` and the share image.
@@ -69,7 +71,7 @@ where it matters most.
 - Use real buttons and links for actions.
 - Keep `aria-pressed` accurate on the lot, payment rule and job match buttons.
 - In the job match, pressing something you can show answers one line of the job. It never
-  adds up to a score. The live region reads out only what is still worth asking about.
+  adds up to a score. The live region reads out the answer that just changed.
 - In the four AI decisions, a poor choice explains itself and stays put. Only a sound one
   moves on, and focus goes to the next heading. The last decision counts only after the
   visitor has seen a payment go through.
@@ -106,7 +108,7 @@ the joining. Four rules follow from it.
    the screen. It is never dim while it waits, and it doesn't replay.
 
 Effects follow causes. The stock count drops when the item leaves the shelf, and the sold
-count rises when it lands.
+count rises when it lands. An answer stays blue until the line that settles it arrives.
 
 The opening is the main event, and everything after it is quieter:
 
@@ -137,8 +139,8 @@ stops there and pulls forward twice, and the rest stays dots.
   for things that travel, and `linear` for lines.
 - Scrolling belongs to the visitor. Never change its speed, direction or stops.
 - A picture starts as soon as its top edge is on the screen, and on wide screens a little
-  after that. Each part of a tall picture starts on its own. Waiting for half of a picture to
-  show made everything look late on phones.
+  after that. Each part of a tall picture, and each row of the job match, starts on its
+  own. Waiting for half of a picture to show made everything look late on phones.
 - The five small pictures start at 10% on phones and 30% on wide screens. They replay when
   tapped or pointed at.
 - The square on the opening line pulls down to show it can move. It stops at the first
@@ -149,6 +151,8 @@ stops there and pulls forward twice, and the rest stays dots.
 - When a note leaves its place on a phone, a pale outline stays behind, so the page doesn't
   show an empty gap.
 - Reveal a box with `clip-path` when it holds words. Scaling it would stretch them.
+- `:is()` can't hold `::before` or `::after`. The browser drops them without a warning, so
+  write those selectors out.
 - Prefer `transform`, `opacity` and small `clip-path` areas. Never animate size or
   position properties that move other things.
 
@@ -187,7 +191,7 @@ scrolling, and the sample job still changes with each step.
 
 - [ ] Light and dark both work, with the system setting and with the switch, and look
       clearly different.
-- [ ] A printed page has dark text on white.
+- [ ] A printed page has dark text on white, and every picture on it is joined up.
 - [ ] The layout reflows at 320 pixels without horizontal scrolling.
 - [ ] The job steps, AI question, lot trace, four AI decisions and job match work with a
       keyboard.
