@@ -59,6 +59,7 @@ would ask them. When a project changes, check the question that links to it.
 The last section before contact is about a personal project that is on hold.
 
 - Say plainly that it isn't finished. Keep what exists apart from what is planned.
+- Nobody can use the check yet, so write "you'd get a reason", not "you get a reason".
 - Leave out its name, address, dates and the places where it was shared.
 - Don't claim users, results, partners or a launch date.
 - The example job is made up. An answer describes one line of the job, never the person, and
