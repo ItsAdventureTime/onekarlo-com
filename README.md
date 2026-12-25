@@ -42,6 +42,7 @@ finished site to `dist/`.
 - [How the site works](ARCHITECTURE.md), and why it's built this way
 - [UI and UX guide](docs/UI-UX-GUIDE.md): layout, color, motion and interaction
 - [Content guide](docs/CONTENT-GUIDE.md): what the words may say, and how
+- [Prompt for the next website](docs/WEBSITE-PROMPT.md): the same lessons, ready to paste into a coding chat
 
 ## Publishing
 
