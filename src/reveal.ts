@@ -101,13 +101,15 @@ export function startReveal(): void {
   );
 
   // The square on the opening line pulls to show it can move. Once someone scrolls, it is theirs.
-  const square = document.querySelector<HTMLElement>('.steps .rail b');
   const settle = () => {
-    const from = getComputedStyle(square!).translate;
-    square!.getAnimations().forEach((move) => move.cancel());
-    if (from !== 'none') square!.animate([{ translate: from }, { translate: '0 0' }], { duration: 250, easing: 'ease-out' });
+    document.querySelectorAll<HTMLElement>('.steps .rail b, .thread b').forEach((square) => {
+      const from = getComputedStyle(square).translate;
+      // The one tied to the scroll bar stays
+      square.getAnimations().forEach((move) => (move as CSSAnimation).animationName !== 'finish' && move.cancel());
+      if (from !== 'none') square.animate([{ translate: from }, { translate: '0 0' }], { duration: 250, easing: 'ease-out' });
+    });
   };
-  if (square) addEventListener('scroll', settle, { once: true, passive: true });
+  addEventListener('scroll', settle, { once: true, passive: true });
 
   // The van starts in the free place under Inspecting, wherever that is at this width.
   const van = document.querySelector<HTMLElement>('#van');

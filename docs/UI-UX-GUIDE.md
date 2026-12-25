@@ -7,9 +7,13 @@ The rules for layout, color, motion and interaction. For the words, see the
 
 - The page is one guided read from top to bottom: a sample job, the real systems, how
   the work gets done, past roles, the homelab, the unfinished project and contact.
-- The first screen must not look finished. The opening text stops short of the fold, so
-  the dotted line, its label and the next heading are already in view. On phones the line
-  and the top of the next heading do that job.
+- On wide screens the opening has the first screen to itself. The first step starts below it.
+  Pulling that heading up into view made the opening look cramped and gave no reason to scroll.
+- The first screen must still not look finished. "Scroll to connect the dots" sits at its
+  bottom edge, and the dotted lines run off the screen. On windows about 700 pixels high or
+  less, the lines do that alone. On phones the notes' heading shows below the button.
+- On phones the title starts about 40 pixels below the menu, whatever the screen height. A gap
+  that grew with the screen left an empty hole on tall phones.
 - On phones, give each screen one idea. The first holds the name, the menu, the title, the
   headline, the three questions, a short introduction and one button. The notes get a screen
   of their own, and so does each step. Don't shrink the wide layout to fit.
@@ -181,7 +185,11 @@ stops there and pulls forward twice, and the rest stays dots.
   tapped or pointed at.
 - The square on the opening line pulls down to show it can move. It stops at the first
   scroll. Nothing loops.
-- A line ends at its last marker, never partway down an empty screen.
+- On wide screens a line ends at its last marker, never partway down an empty screen.
+- On phones one line runs beside the whole page, from the menu to the last section. Past roles
+  hang off it too. When it stopped after the sample job, it looked like it had gone missing.
+- Over the last half screen its square moves down faster, so the line and the strip are both
+  complete at the end of the page.
 - Changing the theme spreads the new colors from the button in a growing square.
 - Loose pieces tilt a few degrees at most, and must stay readable while they wait.
 - On phones the first button stops with all the notes still loose, so a press never skips
@@ -206,7 +214,8 @@ scrolling, and the sample job still changes with each step.
 - Set a picture to its starting state only after the script has started.
 - Start steps and pictures with `IntersectionObserver`. The squares beside the steps and
   the roles use `position: sticky`, so those lines need no script. The strip uses a CSS
-  scroll timeline where there is one and `startStrip` where there isn't. Tie nothing else to
+  scroll timeline where there is one and `startStrip` where there isn't. The end of the phone
+  line, `.thread`, uses one too. Tie nothing else to
   the scroll position. Everything else gets a class when it is reached and plays on its own.
 - A new picture joins the motion through the lists at the top of `startReveal`. A new section
   also needs a height guess, `--tall`, in `src/styles/main.css`.
@@ -249,12 +258,15 @@ scrolling, and the sample job still changes with each step.
 - [ ] In Safari on an iPhone, upright and sideways, the dots are round, the line beside the
       past roles shows, and switching lots leaves nothing behind.
 - [ ] A link to a section, such as `/#how`, opens at that section.
-- [ ] The first screen shows that the page continues, at phone and desktop sizes.
+- [ ] The first screen shows that the page continues, at phone and desktop sizes. On a desktop
+      the next heading isn't on it.
+- [ ] On a phone, the line at the left is there on every screen and complete at the end.
 - [ ] On a phone and on a desktop, the notes and pictures visibly join up at normal scrolling
       speed, and do it again after scrolling back up. The words stay where they are.
 - [ ] Both yellow lines are easy to see, the left one shows from its very start, and nothing
       covers either of them at any point on the page.
-- [ ] Reduced motion shows every state, and nothing travels except the strip.
+- [ ] Reduced motion shows every state, and nothing travels except the strip and the
+      square on the line.
 - [ ] The page is readable with JavaScript turned off.
 - [ ] The built files contain no readable email address.
 - [ ] New copy follows the content guide.

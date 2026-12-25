@@ -27,7 +27,7 @@ body {
 ::selection { background: var(--brass); color: var(--on-brass); }
 
 h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1.12; text-wrap: balance; }
-h1 { font-weight: 900; font-size: clamp(2.5rem, min(4.9vw, 9.6svh), 100px); line-height: 1; letter-spacing: -0.03em; }
+h1 { font-weight: 900; font-size: clamp(2.5rem, min(4.9vw, 9.6svh, var(--wrap) * 0.053), 100px); line-height: 1; letter-spacing: -0.03em; }
 p { max-width: 68ch; }
 p, dd, li, figcaption { text-wrap: pretty; }
 ul, ol { list-style: none; padding: 0; }
@@ -88,7 +88,7 @@ a { color: inherit; }
 @keyframes run { from { transform: translateX(calc(var(--start) - 9px)); } to { transform: translateX(calc(100cqw - 18px)); } }
 
 /* Layout: full-width bands, one idea each. Nothing that flies in may widen the page. */
-main { overflow-x: clip; }
+main { position: relative; overflow-x: clip; }
 .wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--edge); }
 .band { padding-block: clamp(72px, 6.6vw, 124px); }
 .navy { background: var(--desk); color: var(--desk-ink); }
@@ -111,14 +111,15 @@ main { overflow-x: clip; }
 /* The guided opening: the words scroll, the record stays and changes */
 #top { --top: calc(18px + clamp(28px, 5svh, 60px)); padding-block: 0; }
 .scrolly { position: relative; display: grid; padding-left: calc(var(--edge) + var(--lane)); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(40px, 6vw, 100px); }
-/* The words start right under the menu, and the next heading is already in view below them */
-.lead { grid-column: 1; min-height: calc(100svh - 460px); display: flex; flex-direction: column; gap: clamp(20px, 3svh, 34px); padding-block: var(--top) 24px; }
+/* The opening has the first screen to itself. The cue and the two colors sit at the bottom of
+   it, and the first step waits below. */
+.lead { grid-column: 1; min-height: calc(100svh - 179px); display: flex; flex-direction: column; gap: clamp(20px, 3svh, 34px); padding-block: var(--top) 24px; }
 .stage { grid-column: 2; grid-row: 1 / span 3; position: sticky; top: 80px; align-self: start; height: calc(100svh - 80px); display: grid; grid-template-rows: minmax(0, 1fr); padding-bottom: 24px; }
 .cue { grid-column: 1; position: relative; z-index: 1; display: flex; align-items: center; height: 56px; font: 800 1.35rem/1.2 var(--display); text-decoration: none; }
 .cue:hover span { text-decoration: underline; text-decoration-color: var(--wire); text-decoration-thickness: 3px; text-underline-offset: 7px; }
 .steps { grid-column: 1; }
 /* What the two colors mean, said once in the opening and once by the five systems */
-.legend { display: flex; flex-wrap: wrap; gap: 4px 26px; padding-bottom: 34px; max-width: none; color: var(--desk-soft); font-size: 1.0625rem; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 26px; padding-bottom: calc(34px + 16svh); max-width: none; color: var(--desk-soft); font-size: 1.0625rem; }
 .legend span { display: inline-flex; align-items: center; gap: 11px; }
 .legend span::before { content: ''; flex: none; width: 46px; height: 16px; border-radius: 8px; background: var(--rail); }
 .legend .is-open::before { background: radial-gradient(circle, var(--open-rail) 2.9px, transparent 3.4px) 50% 50% / 12px 16px var(--rail); }
@@ -135,13 +136,20 @@ main { overflow-x: clip; }
 .step:last-child::after { content: ''; position: absolute; left: calc(var(--to-rail) * -1); top: calc(var(--mark) + var(--track)); bottom: 0; width: var(--track); background: var(--desk); }
 .step::before { content: ''; position: absolute; z-index: 1; left: calc(var(--to-rail) * -1); top: var(--mark); width: var(--track); height: var(--track); border-radius: 7px; border: 7px solid var(--rail); background: var(--open-rail); transition: background-color 0.14s; }
 .step.on::before { background: var(--brass); border-width: 4px; }
+/* On phones the line runs beside the whole page. Over the last half screen its square speeds
+   up, so both lines are complete at the end. */
+.thread { display: none; pointer-events: none; }
+@keyframes finish { from { top: calc(56svh - var(--track) / 2); } to { top: 100svh; } }
 html:not(.js) .rail { background: linear-gradient(var(--brass), var(--brass)) 50% 0 / var(--line) 100% no-repeat var(--rail); }
 html:not(.js) .step::before { background: var(--brass); }
 html:not(.js) .cue { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   /* It draws itself down from the strip and pulls twice to show it can move. The first scroll
      ends that, see reveal.ts. */
-  .js .steps .rail b { animation: draw-in 1s 0.1s var(--move) backwards, tug 1.1s 2.2s var(--move) 2; }
+  .js .steps .rail b, .js .thread b { animation: draw-in 1s 0.1s var(--move) backwards, tug 1.1s 2.2s var(--move) 2; }
+  @supports (animation-timeline: scroll()) {
+    .js .thread b { animation: draw-in 1s 0.1s var(--move) backwards, tug 1.1s 2.2s var(--move) 2, finish linear both; animation-timeline: auto, auto, scroll(root); animation-range: normal, normal, calc(100% - 50svh) 100%; }
+  }
   @keyframes draw-in { from { translate: 0 -56svh; } }
   @keyframes tug { 0%, 100% { translate: 0 0; } 45%, 60% { translate: 0 90px; } }
   .js .drops i { animation: drop 0.7s calc(0.8s + var(--i, 0) * 0.1s) linear backwards; }
@@ -167,8 +175,8 @@ html:not(.js) .cue { display: none; }
    browser has a free moment, so nothing is left to do while someone scrolls. */
 .unread .band:not(#top) { content-visibility: auto; contain-intrinsic-size: auto var(--tall); }
 /* About how tall each one turns out, so the scroll bar is right from the start */
-#work { --tall: 4320px; } #how { --tall: 1490px; } #experience { --tall: 2290px; } #homelab { --tall: 480px; } #next { --tall: 1070px; } #hello { --tall: 300px; }
-@media (max-width: 859px) { #work { --tall: 9950px; } #how { --tall: 2820px; } #experience { --tall: 3890px; } #homelab { --tall: 850px; } #next { --tall: 2250px; } #hello { --tall: 450px; } }
+#work { --tall: 4320px; } #how { --tall: 1620px; } #experience { --tall: 2290px; } #homelab { --tall: 480px; } #next { --tall: 1070px; } #hello { --tall: 300px; }
+@media (max-width: 859px) { #work { --tall: 10120px; } #how { --tall: 2880px; } #experience { --tall: 3780px; } #homelab { --tall: 900px; } #next { --tall: 2390px; } #hello { --tall: 450px; } }
 @media print { .unread .band:not(#top) { content-visibility: visible; } }
 
 @media (max-width: 959px) {
@@ -191,7 +199,7 @@ html:not(.js) .cue { display: none; }
   .scrolly { grid-template-columns: minmax(0, 1fr); }
   .stage, .steps { display: contents; }
   /* One idea to a screen: who this is, then the mess, then one step at a time */
-  .lead { grid-row: 1; min-height: 0; gap: 26px; padding-block: 48px 64px; }
+  .lead { grid-row: 1; min-height: 0; gap: 26px; padding-block: 36px 64px; }
   .lead h1 { font-size: clamp(1.95rem, 10.2vw, 4rem); }
   .lead .actions { margin-top: 10px; }
   .cue, .lead .link { display: none; }
@@ -204,8 +212,11 @@ html:not(.js) .cue { display: none; }
   /* The record sits beside the line and its shadow falls under it, so nothing covers the line */
   .record { grid-row: 9; position: relative; z-index: 0; margin: 40px calc(8px - var(--edge)) 36px 0; }
   #s5 { grid-row: 10; padding-bottom: 96px; }
-  /* It starts above the page, so it runs beside the menu too and is never missing its top */
-  .steps .rail { top: -240px; }
+  /* One line for the whole page. It starts above it, so it runs beside the menu too. The words
+     of every section stay clear of it. */
+  .thread { display: block; z-index: 0; left: calc(max(0px, (100% - var(--wrap)) / 2) + var(--rail-x)); top: -240px; }
+  .steps .rail, .roles-line .rail, .step:last-child::after { display: none; }
+  main .wrap { padding-left: calc(var(--edge) + var(--lane)); }
   .rail b { border-radius: 6px; }
   .steps { --mark: calc(52px + clamp(1.9rem, 3vw, 3.2rem) * 0.53 - var(--track) / 2); }
   .step::before { border-width: 5px; border-radius: 6px; }
@@ -217,15 +228,15 @@ html:not(.js) .cue { display: none; }
   .menubar { position: static; height: auto; flex-wrap: wrap; gap: 8px 10px; padding-block: 46px 4px; }
   .menubar nav { order: 5; width: 100%; justify-content: space-between; gap: 8px; }
   .menubar nav a { font-size: 1rem; padding: 10px 0; }
-  /* The opening fills the first screen, and the edge of the mess shows below it */
-  .lead { min-height: calc(100svh - 146px - 72px); padding-block: clamp(36px, 9svh, 84px) 40px; }
+  /* The title starts right under the menu, and the edge of the mess shows below the button */
+  .lead { min-height: min(100svh - 218px, 620px); padding-block: 26px 40px; }
   .band { padding-block: 92px; }
   .lead .btn { min-height: 54px; padding: 10px 20px; font-size: 1.3rem; }
 }
 
 @media (max-width: 359px) {
   .menubar { column-gap: 4px; }
-  .lead { gap: 18px; padding-top: 22px; }
+  .lead { gap: 18px; padding-top: 18px; }
   .lead h1 { font-size: 1.95rem; }
   .trade { font-size: 1.15rem; }
   .asked { font-size: 1.18rem; }
@@ -252,13 +263,17 @@ html:not(.js) .cue { display: none; }
    screen, as far from the edges as the line, and the shadow fills the space around it. */
 @media (max-width: 719px), (max-height: 599px) {
   .progress { --in: 8px; inset: var(--in) var(--in) auto; z-index: 21; height: 16px; border-radius: 8px 8px 8px 0; background-size: 22px 16px; box-shadow: 0 calc(var(--in) * -1) 0 var(--in) var(--desk); }
-  .menubar { padding-left: calc(max(0px, (100% - var(--wrap)) / 2) + var(--edge) + var(--lane)); }
+  .menubar, .foot { padding-left: calc(max(0px, (100% - var(--wrap)) / 2) + var(--edge) + var(--lane)); }
 }
 
 /* Fewer, gentler changes: colors and fades stay, and nothing travels */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: color 0.2s, background-color 0.2s, border-color 0.2s, outline-color 0.2s, opacity 0.2s !important; }
+  /* The visitor moves this one */
+  @supports (animation-timeline: scroll()) {
+    .thread b { animation: finish linear both !important; animation-timeline: scroll(root) !important; animation-range: calc(100% - 50svh) 100% !important; }
+  }
 }
 
 /* Changing the colors: the new ones spread from the button in a growing square */

@@ -39,7 +39,9 @@ the fonts arrive. Fonts are cached for a year, so a changed font needs a new fil
 **Scroll lines without a script.** The brass squares beside the opening steps and the
 roles use `position: sticky`, and the line is drawn behind them. The strip under the menu
 uses a CSS scroll timeline where the browser has one, and a few lines of script elsewhere.
-It's the only thing tied to the scroll position.
+Phones get one line for the whole page instead, `.thread`, placed last in `main`. A second
+scroll timeline moves its square to the end over the last half screen. Browsers without
+timelines leave the square where it is. Nothing else is tied to the scroll position.
 
 **One class for everything that moves.** `reveal.ts` adds `in` to a picture when it comes
 into view, and removes it once the picture is below the screen again. A past role, or a note
