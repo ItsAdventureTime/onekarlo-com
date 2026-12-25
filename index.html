@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#d3e3f9" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#36568f" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#172b52" media="(prefers-color-scheme: dark)" />
   <title>Juan Karlo de Guzman | Full-stack product engineer</title>
   <meta name="description" content="I learn how your team does the job, then build software that fits the way they work. Job costing, inventory tracking, work orders and the systems behind them." />
@@ -59,13 +59,13 @@
           <h1 id="hero-title"><span class="w" style="--i:0">I</span> <span class="w" style="--i:1">build</span> <span class="w" style="--i:2">software</span> <span class="w" style="--i:3">around</span> <span class="w" style="--i:4">the</span> <span class="w" style="--i:5">way</span> <span class="w" style="--i:6">your</span> <span class="w" style="--i:7">team</span> <span class="w" style="--i:8">works.</span></h1>
           <p class="intro">I’m Juan Karlo, a full-stack product engineer. I learn how the job really gets done, find where information goes missing, and build one app that holds it together.</p>
           <div class="actions">
-            <a class="btn big" href="#s1">Show me how</a>
+            <a class="btn big" id="show" href="#s1">Show me how</a>
             <a class="link" href="#work">Skip to the work</a>
           </div>
         </div>
 
         <div class="stage" id="stage">
-          <div class="slips" aria-hidden="true">
+          <div class="slips" id="notes" aria-hidden="true">
             <div class="drops"><i></i><i></i><i></i><i></i></div>
             <p class="slips-title">One leaking tap. Four people, four places to look.</p>
             <div class="slip note"><p>Receptionist’s notebook</p><b>Tap leaking. Call back?</b></div>
@@ -106,10 +106,10 @@
         <div class="steps">
           <div class="rail" aria-hidden="true"><b></b></div>
           <p class="legend"><span class="is-open">Blue is still open</span> <span class="is-set">Brass is settled</span></p>
-          <div class="step" id="s1"><h2>Someone calls about a leak.</h2><p>The receptionist writes it down once, and the job gets its own record. Everyone after that works from the same page.</p></div>
-          <div class="step" id="s2"><h2>The technician finds the cause.</h2><p>The missing part goes on the record, not in a chat message that someone has to remember.</p></div>
-          <div class="step" id="s3"><h2>The buyer orders the valve.</h2><p>The order already says which job it’s for, so nobody has to ask.</p></div>
-          <div class="step" id="s4"><h2>The bookkeeper checks the bill.</h2><p>The software spots a gap: nobody mentioned travel time. AI can suggest the fix, but a person decides. <strong class="needs-js">Try it on the record.</strong></p></div>
+          <div class="step" id="s1"><h2>Someone calls about a leak.</h2><p>The receptionist writes it down once, and the job gets its own record. Everyone after that works from the same page.</p><div class="entry" aria-hidden="true"><div><span>Receptionist</span><b>Kitchen tap is leaking</b></div></div></div>
+          <div class="step" id="s2"><h2>The technician finds the cause.</h2><p>The missing part goes on the record, not in a chat message that someone has to remember.</p><div class="entry" aria-hidden="true"><div><span>Technician</span><b>Needs a new valve</b></div></div></div>
+          <div class="step" id="s3"><h2>The buyer orders the valve.</h2><p>The order already says which job it’s for, so nobody has to ask.</p><div class="entry" aria-hidden="true"><div><span>Buyer</span><b>Tap valve ordered</b></div></div></div>
+          <div class="step" id="s4"><h2>The bookkeeper checks the bill.</h2><p>The software spots a gap: nobody mentioned travel time. AI can suggest the fix, but a person decides. <strong class="needs-js">Try it on the record.</strong></p><div class="entry" aria-hidden="true"><div><span>Bookkeeper</span><b>Visit, valve</b><i>Travel time?</i></div></div></div>
           <div class="step" id="s5"><h2>Now everyone can see what the job cost.</h2><p>Four people, one record, and no chasing. That’s the kind of software I build.</p><a class="link" href="#work">See the real systems</a></div>
         </div>
       </div>
