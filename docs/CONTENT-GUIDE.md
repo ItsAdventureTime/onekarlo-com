@@ -16,9 +16,29 @@ Leave these out of the site and out of this repository:
 A framework or platform may be named when it says something about the work. If a detail
 only helps someone guess who the client was, take it out.
 
+## The message
+
+Juan Karlo connects the dots, then builds what's missing. Software is one of the things they
+do, so don't open with a job title such as "full-stack engineer". Three ideas carry the page:
+
+- **Many roles.** Teaching, legal work, support, coordination and engineering all count. Name
+  the real roles instead of writing "multi-skilled" or "multi-talented".
+- **Adaptable.** Show it with something that happened, such as building a job costing system
+  without an accounting background.
+- **Asks why.** They take a process apart, work backward from what went wrong and look for
+  the reason behind the reason. The code comes after that.
+
+Say each idea once in a section. If a heading already says it, the text below adds something
+new.
+
 ## How it should sound
 
-- Write in English (US), in the first person, with short sentences and plain verbs.
+- Write in English (US), in the first person, the way Juan Karlo would explain it across a
+  table. Use contractions, and talk to the reader as "you".
+- Be encouraging. It's fine for a visitor's problem to be messy, and they don't need a plan
+  before getting in touch.
+- Convince with details, not adjectives. "Expiry dates were behind slow, separate screens" does
+  more than "a powerful solution".
 - Describe what people do first and the technology second.
 - Use sentence case for headings and buttons.
 - State only what is true and can be backed up. Leave out any result, number or quote
