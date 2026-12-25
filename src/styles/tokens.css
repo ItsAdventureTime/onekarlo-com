@@ -53,7 +53,6 @@
   --text: 'Red Hat Text', 'Text Stand-in', 'Avenir Next', 'Segoe UI', sans-serif;
   --mono: 'Red Hat Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
-  --gap: 20px;
   --edge: 24px;
   /* The page grows with the window, so a large monitor isn't mostly margin */
   --wrap: clamp(1400px, 78vw, 1800px);
@@ -64,7 +63,6 @@
   --rail-x: var(--edge);
   --lane: 66px;
   --to-rail: calc(var(--edge) + var(--lane) - var(--rail-x));
-  --radius: 12px;
   /* Motion. Loose pieces settle into place (join), small things that appear slow down (ease),
      things that travel start and stop (move), and lines draw at a steady speed (linear),
      one --beat per stop. */
@@ -78,7 +76,7 @@
 :root[data-theme='dark'] { color-scheme: dark; }
 
 @media (max-width: 719px) {
-  :root { --gap: 18px; --edge: 18px; }
+  :root { --edge: 18px; }
 }
 @media (max-width: 859px), (max-height: 599px) {
   :root { --track: 20px; --line: 10px; --rail-x: 8px; --lane: calc(38px - var(--edge)); }

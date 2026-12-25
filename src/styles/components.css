@@ -40,8 +40,8 @@ button.link { border: 0; background: none; color: inherit; text-decoration: unde
 .note { left: 0; top: calc(84 * var(--u)); --r: -4deg; border-radius: 3px; padding-top: 30px; background: radial-gradient(circle, var(--open) 2.8px, transparent 3.3px) 50% 10px / 16px 8px repeat-x var(--win); }
 .chat { right: 0; top: calc(158 * var(--u)); --r: 3deg; border-radius: 20px 20px 4px 20px; }
 .inbox { left: 4%; top: calc(276 * var(--u)); --r: 2.5deg; }
-.sheet { right: 2%; top: calc(380 * var(--u)); width: 44%; --r: -2.5deg; display: grid; grid-template-columns: 1fr 74px; padding: 0; overflow: hidden; }
-.sheet p { grid-column: 1 / -1; margin: 0; padding: 11px 14px; background: var(--bar); }
+.sheet { right: 2%; top: calc(380 * var(--u)); width: 44%; --r: -2.5deg; display: grid; grid-template-columns: 1fr 74px; padding: 0; }
+.sheet p { grid-column: 1 / -1; margin: 0; padding: 11px 14px; border-radius: 8px 8px 0 0; background: var(--bar); }
 .sheet b { padding: 13px 14px; font-size: clamp(1.1rem, 1.2vw, 1.5rem); border-right: 2px solid var(--hair); }
 .sheet b + b { border: 0; text-align: center; }
 /* On wide screens the notes wait on top of the record, and each one travels to its own row
@@ -55,9 +55,6 @@ button.link { border: 0; background: none; color: inherit; text-decoration: unde
 }
 html:not(.js) .slips { display: none; }
 .entry { display: none; }
-/* On phones each note leaves an empty place behind. reveal.ts makes them from the notes. */
-.slip.place { display: none; background: color-mix(in srgb, var(--rail) 9%, transparent); box-shadow: none; }
-.place > * { visibility: hidden; }
 /* Four loose ends run off the bottom of the first screen */
 .drops { position: absolute; inset: 0; z-index: -1; transition: opacity 0.15s; }
 .drops i { position: absolute; left: var(--x); top: var(--y); width: 8px; height: 80svh; background: radial-gradient(circle, var(--open-desk) 3.2px, transparent 3.7px) 0 0 / 8px 18px; }
@@ -432,7 +429,7 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
 .seat-text h3 { font-size: clamp(1.7rem, 2.6vw, 2.5rem); font-weight: 900; letter-spacing: -0.02em; line-height: 1.08; }
 .seat-text p { margin-top: 14px; color: var(--desk-soft); font-size: 1.2rem; }
 .turns { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); margin: calc(var(--pad) * -1) calc(var(--pad) * -1) var(--pad); padding: 14px var(--pad); border-radius: 14px 14px 0 0; background: linear-gradient(var(--brass), var(--brass)) var(--pad) 22px / calc((100% - 2 * var(--pad)) * var(--done)) 8px no-repeat, radial-gradient(circle, var(--open-rail) 2.4px, transparent 2.9px) 0 23px / 16px 6px repeat-x var(--rail); color: var(--rail-ink); font-weight: 700; transition: background-size 0.5s linear; }
-.turns li::before { content: ''; display: block; width: 24px; height: 24px; margin-bottom: 6px; border-radius: 6px; border: 6px solid var(--rail); background: var(--open-rail); transition: background-color 0.14s, border-width 0.14s; }
+.turns li::before { content: ''; display: block; width: 24px; height: 24px; margin-bottom: 6px; border-radius: 6px; border: 6px solid var(--rail); background: var(--open-rail); transition: background-color 0.14s; }
 .demo { --done: 0; }
 [data-turn='2'] { --done: 0.25; } [data-turn='3'] { --done: 0.5; } [data-turn='4'] { --done: 0.75; } [data-turn='5'] { --done: 1; }
 [data-turn='2'] .turns li:nth-child(-n + 1)::before, [data-turn='3'] .turns li:nth-child(-n + 2)::before, [data-turn='4'] .turns li:nth-child(-n + 3)::before, [data-turn='5'] .turns li::before { background: var(--brass); border-width: 0; }
@@ -472,7 +469,7 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
 /* Experience: one line, top to bottom */
 .roles { position: relative; }
 .role { position: relative; display: grid; grid-template-columns: 1fr minmax(0, 480px); gap: 24px clamp(36px, 6vw, 110px); align-items: center; padding: 0 0 64px 66px; }
-.role::before { content: ''; position: absolute; z-index: 1; left: 0; top: 2px; width: var(--track); height: var(--track); border-radius: 7px; border: 4px solid var(--rail); background: var(--brass); transition: background-color 0.14s, border-width 0.14s; }
+.role::before { content: ''; position: absolute; z-index: 1; left: 0; top: 2px; width: var(--track); height: var(--track); border-radius: 7px; border: 4px solid var(--rail); background: var(--brass); transition: background-color 0.14s; }
 .roles-line { position: relative; }
 /* It starts a little above the first marker and has round ends, so neither looks cut off */
 .roles-line .rail { left: 0; top: -16px; bottom: 80px; border-radius: 10px; }
@@ -744,25 +741,6 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
   .js .slip { animation: land 0.6s calc(0.15s + var(--i, 0) * 0.1s) var(--ease) backwards; }
   @keyframes land { from { opacity: 0; translate: 0 110px; rotate: calc(var(--r) * -4); } }
 }
-/* On phones the line passes the notes and takes in each one as its square gets there. The
-   square stays 56% down the screen, and --meet is how far down the pile the two meet.
-   Browsers without scroll timelines leave the notes where they are. */
-@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
-  @media (max-width: 859px) and (prefers-reduced-motion: no-preference), (max-height: 599px) and (prefers-reduced-motion: no-preference) {
-    .js .slips { view-timeline: --notes block; }
-    .js .slip:not(.place) { animation: pull linear both; animation-timeline: view(); animation-range: cover calc(44svh + 60px) cover calc(44svh + 180px); }
-    @keyframes pull { 80% { opacity: 1; } to { opacity: 0; transform: translate(calc(-20px - var(--x) - 50%), calc(180px - 50%)) scale(0.1); } }
-    .js .drops { animation: loose linear both; animation-timeline: --notes; animation-range: cover calc(44svh + 200px) cover calc(44svh + 600px); }
-    @keyframes loose { to { opacity: 0; } }
-  }
-  /* On a tablet the square starts below the notes, so they follow the scrolling itself */
-  @media (min-width: 720px) and (max-width: 859px) and (min-height: 900px) and (prefers-reduced-motion: no-preference) {
-    .js .slip:not(.place) { animation-timeline: scroll(root); animation-range: var(--go) calc(var(--go) + 140px); }
-    .note { --go: 30px; } .chat { --go: 120px; } .inbox { --go: 210px; } .sheet { --go: 300px; }
-    .js .drops { animation-timeline: scroll(root); animation-range: 60px 420px; }
-  }
-}
-
 @media (max-width: 1199px) {
   .trace-pick p { flex-basis: 100%; }
   .trace-map { --x: 14px; --arm: 16px; }
@@ -808,22 +786,32 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
 }
 @media (max-width: 859px), (max-height: 599px) {
   .match { --step: 0s; --side: 24px; }
-  .slip.place { display: block; animation: none; --open: light-dark(#b3d5ff, #93c1ff); background: color-mix(in srgb, var(--rail) 26%, transparent); } .sheet.place { display: grid; }
-  /* The mess: four big notes tossed onto the table as they come into view. They lie under the
-     line, which pulls each one in. */
-  /* A press stops with the first note still whole, just below where the line takes it */
+  /* The mess: four big notes tossed onto the table as they come into view. When the square on
+     the line gets to one, the note straightens and is joined to the line, and its loose end is
+     gone. It stays where it is, so there is always time to read it. */
+  /* A press stops with the first note just below where the line joins it */
   .slips { z-index: 0; height: 750px; margin-top: 0; container-type: inline-size; scroll-margin-top: max(0px, 56svh - 244px); }
   .slips-title { position: relative; z-index: 1; font-size: clamp(1.75rem, 8.2vw, 2.8rem); font-weight: 900; line-height: 1.06; letter-spacing: -0.02em; }
-  .drops { --y0: 60px; overflow: clip; }
+  .drops { overflow: clip; }
   .drops i:nth-child(1) { --x: 14%; --y: 230px; } .drops i:nth-child(2) { --x: 90%; --y: 350px; } .drops i:nth-child(3) { --x: 30%; --y: 480px; } .drops i:nth-child(4) { --x: 72%; --y: 610px; }
   .slip { --w: min(76cqw, 340px); left: var(--x); right: auto; width: var(--w); padding: 16px 18px 20px; } .sheet { padding: 0; } .note { padding-top: 30px; }
   .slip p { font-size: 1.0625rem; } .slip b { font-size: 1.45rem; }
   .note { --x: 8px; top: 136px; } .chat { --x: calc(100cqw - var(--w)); top: 276px; } .inbox { --x: 14px; top: 412px; } .sheet { --x: calc(98cqw - var(--w)); top: 546px; width: var(--w); grid-template-columns: 1fr 64px; }
   .sheet p { padding: 10px 16px; } .sheet b { padding: 13px 16px; font-size: 1.3rem; }
-  .motion .slip:not(.place) { transition: translate 0.65s var(--ease), rotate 0.65s var(--ease), scale 0.65s var(--ease), opacity 0.16s; }
-  .motion .slip:not(.place, .in) { translate: var(--from, 70px) 56px; rotate: calc(var(--r) * -6); scale: 1.4; opacity: 0; }
+  /* The narrowest phones wrap the first note onto another line */
+  @media (max-width: 359px) { .slips { height: 780px; } .chat { top: 296px; } .inbox { top: 432px; } .sheet { top: 566px; } }
+  .js .slip { animation: none; }
+  .slip::before { content: ''; position: absolute; z-index: -1; right: 100%; top: calc(50% - 4px); width: calc(var(--x) + var(--to-rail) - var(--track) / 2); height: 8px; background: var(--wire); transform: scaleX(0); transform-origin: 0 0; }
+  .slip.met { rotate: 0deg; box-shadow: 0 0 0 3px var(--wire), 0 12px 26px var(--shade); }
+  .slip.met::before { transform: none; }
+  /* The note is joined up, but its question stays open until the last step */
+  .sheet.met b + b { color: var(--open); }
+  .motion .slip { transition: translate 0.65s var(--ease), rotate 0.65s var(--ease), scale 0.65s var(--ease), opacity 0.16s, box-shadow 0.15s 0.2s; }
+  .motion .slip::before { transition: transform 0.25s var(--ease); }
+  .drops i { transition: opacity 0.3s; }
+  .slips:has(.note.met) .drops i:nth-child(1), .slips:has(.chat.met) .drops i:nth-child(2), .slips:has(.inbox.met) .drops i:nth-child(3), .slips:has(.sheet.met) .drops i:nth-child(4) { opacity: 0; }
+  .motion .slip:not(.in) { translate: var(--from, 70px) 56px; rotate: calc(var(--r) * -6); scale: 1.4; opacity: 0; }
   .chat, .sheet { --from: -70px; }
-  .motion .place:not(.in) { opacity: 0; }
   /* What went in as a loose note comes out of the line as a tidy entry, one to a step */
   .entry { display: block; position: relative; width: 100%; max-width: 420px; margin-top: 14px; border: 3px dashed transparent; border-radius: 11px; }
   .entry > div { position: relative; margin: -3px; padding: 14px 18px 16px; border: 3px solid var(--wire); border-radius: 11px; background: var(--win); transform-origin: -7px 50%; }

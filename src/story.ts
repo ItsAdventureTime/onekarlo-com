@@ -15,7 +15,7 @@ export function startStory(): void {
 
   const rows = [...stage.querySelectorAll('.rows li')];
   const stops = [...stage.querySelectorAll('.track a')];
-  const notes = [...stage.querySelectorAll<HTMLElement>('.slip:not(.place)')];
+  const notes = [...stage.querySelectorAll<HTMLElement>('.slip')];
   const go = document.querySelector<HTMLAnchorElement>('#show');
   const wide = matchMedia('(min-width: 860px) and (min-height: 600px)');
   const tablet = matchMedia('(min-width: 720px) and (min-height: 900px)');
