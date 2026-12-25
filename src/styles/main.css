@@ -98,6 +98,10 @@ main { overflow-x: clip; }
 .head p { margin-top: 20px; color: var(--soft); font-size: clamp(1.15rem, 1.4vw, 1.35rem); }
 .navy .head p { color: var(--desk-soft); }
 .intro { font-size: clamp(1.2rem, 1.6vw, 1.75rem); font-weight: 400; line-height: 1.45; max-width: 31em; }
+/* What I do sits right on top of the headline. The questions are blue, because nobody has
+   answered them yet. */
+.trade { margin-bottom: -0.55em; color: var(--wire-ink); font: 800 clamp(1.3rem, 2vw, 2.1rem)/1.15 var(--display); letter-spacing: -0.01em; }
+.lead .intro b { color: var(--open-desk); font-weight: 700; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
 .foot { background: var(--desk); color: var(--desk-soft); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 18px max(var(--edge), calc((100vw - var(--wrap)) / 2 + var(--edge))) 20px; font-size: 1rem; }
 
@@ -219,6 +223,7 @@ html:not(.js) .cue { display: none; }
   .menubar { column-gap: 4px; }
   .lead { gap: 18px; padding-top: 22px; }
   .lead h1 { font-size: 1.95rem; }
+  .trade { font-size: 1.15rem; }
   .menubar .btn { padding-inline: 10px; font-size: 1rem; }
   .menubar nav { gap: 4px; }
   .menubar nav a { font-size: 0.86rem; padding: 12px 0; white-space: nowrap; }
