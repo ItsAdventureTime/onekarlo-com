@@ -516,7 +516,7 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
 .route li:last-child::before { margin: 0 2px 2px 0; }
 
 /* While the theme changes, every color changes at once */
-.swap :is(*, *::before, *::after) { transition: none !important; }
+.swap *, .swap *::before, .swap *::after { transition: none !important; }
 
 /* The unfinished project. Its line is the page’s own track: brass as far as the work got, a
    square that waits there, and dots for what is still open. */
@@ -667,23 +667,30 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
 .motion .where:not(.in) li::after { transform: var(--flat, scaleX(0)); }
 .motion .where li::before { transition: background-color 0.14s var(--at); }
 .motion .where:not(.in) li::before { background: var(--open-rail); }
+.motion .where:not(.in) .here::before { scale: 0.4; }
 .motion .where.in li:nth-child(-n + 3)::before { animation: pop 0.45s var(--at) var(--ease); }
 .motion .where.in .here::before { animation: stamp-small 0.55s var(--at) var(--ease) backwards, pull-on 0.9s calc(var(--at) + 0.8s) var(--move) 2; }
 @keyframes pull-on { 0%, 100% { translate: 0 0; } 45%, 60% { translate: var(--on, 26px 0); } }
 
 /* Both halves of a line come in from their own side, and then the tie finds its way across.
-   Once a visitor presses something, the answers stop waiting for their turn. */
-.motion .match li { --turn: calc(var(--i, 0) * 0.18s); --go: calc(var(--turn) + 0.4s); }
-.motion .match[data-used] li { --turn: 0s; --go: 0s; }
-.motion .match :is(.have, .none, .ask) { transition: translate 0.6s var(--turn) var(--ease), rotate 0.6s var(--turn) var(--ease), background-color 0.14s, scale 0.1s; }
-.motion .match:not(.in) :is(.have, .none) { translate: -46px 0; rotate: -4deg; }
-.motion .match:not(.in) .ask { translate: 46px 0; rotate: 3deg; }
+   An answer stays blue until its tie arrives. A line the visitor presses doesn't wait for
+   its turn. */
+.motion .match li { --turn: calc(var(--i, 0) * var(--step, 0.06s)); --go: calc(var(--turn) + 0.4s); }
+.motion .match li[data-used] { --turn: 0s; --go: 0s; }
+.motion .match :is(.have, .ask) { transition: translate 0.6s var(--turn) var(--ease), rotate 0.6s var(--turn) var(--ease), background-color 0.14s, scale 0.1s; }
+.motion .match li:not(.in) .have { translate: calc(var(--side, 46px) * -1) 0; rotate: -4deg; }
+.motion .match li:not(.in) .ask { translate: var(--side, 46px) 0; rotate: 3deg; }
 .motion .tie { transition: opacity 0.2s var(--turn); }
-.motion .match:not(.in) .tie { opacity: 0; }
+.motion .match li:not(.in) .tie { opacity: 0; }
 .motion .tie::after { transition: transform 0.45s var(--go) linear; }
-.motion .match:not(.in) .tie::after { transform: scaleX(0); }
-.motion .match.in [data-is='yes'] > .ask { animation: pop 0.45s calc(var(--go) + 0.42s) var(--ease); }
-.motion .match[data-used] .have[aria-pressed='true']::before { animation: stamp-small 0.4s var(--ease); }
+.motion .match li:not(.in) .tie::after { transform: scaleX(0); }
+.motion .match .in[data-is='yes'] > .ask { animation: pop 0.45s calc(var(--go) + 0.42s) var(--ease), still-open calc(var(--go) + 0.42s); }
+.motion .match .in[data-is='yes'] .ask span { animation: still-blue calc(var(--go) + 0.42s); }
+.motion .match li:not(.in) .ask { border: 3px dashed var(--open); }
+.motion .match li:not(.in) .ask span { color: var(--open); }
+@keyframes still-open { from, to { border-color: var(--open); border-style: dashed; } }
+@keyframes still-blue { from, to { color: var(--open); } }
+.motion .match [data-used] .have[aria-pressed='true']::before { animation: stamp-small 0.4s var(--ease); }
 
 /* Each number is stamped as the line reaches it */
 .motion .method { --leg: 0.5s; }
@@ -745,8 +752,6 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
     .js .drops { animation-timeline: scroll(root); animation-range: 60px 420px; }
   }
 }
-/* On paper everything is joined up */
-@media print { .motion :is(.panel, .scene *) { translate: none !important; rotate: none !important; scale: none !important; clip-path: none !important; opacity: 1 !important; } }
 
 @media (max-width: 1199px) {
   .trace-pick p { flex-basis: 100%; }
@@ -792,6 +797,7 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
   .route li + li::before { right: auto; left: calc(50% - 3px); top: auto; bottom: calc(100% + 2px); width: 6px; height: 20px; }
 }
 @media (max-width: 859px), (max-height: 599px) {
+  .match { --step: 0s; --side: 24px; }
   .slip.place { display: block; animation: none; } .sheet.place { display: grid; }
   .motion .panel { --rise: 36px; }
   .slips { height: 440px; margin-top: 0; }
@@ -883,4 +889,18 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
   .mini-lesson li { font-size: 0.8rem; }
   .record-in { padding-inline: 14px; }
   .record h2 { font-size: 1.2rem; } .status { font-size: 0.9rem; }
+}
+
+/* On paper everything is joined up, and what only works on a screen is left out */
+@media print {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .motion :is(.panel, .scene *) { translate: none !important; rotate: none !important; scale: none !important; clip-path: none !important; opacity: 1 !important; }
+  .skip, .menubar nav, .menubar .btn, .theme, .cue, .rail b, #mail { display: none !important; }
+  .menubar { position: static; }
+  .rail { background: linear-gradient(var(--brass), var(--brass)) 50% 0 / var(--line) 100% no-repeat !important; }
+  .step::before, .role::before { border-width: 4px !important; background: var(--brass) !important; }
+  .role .now { padding-inline: 0; }
+  .role .now, .status:not([data-open]), #travel { color: var(--wire-ink) !important; }
+  h2, h3 { break-after: avoid; }
+  .record, .role, .where, .match li, .relay li, .sys, .slips { break-inside: avoid; }
 }

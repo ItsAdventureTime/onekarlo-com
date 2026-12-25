@@ -16,9 +16,10 @@ export function startTrace(): void {
 export function startMatch(): void {
   const list = document.querySelector<HTMLElement>('#match');
   const still = document.querySelector<HTMLElement>('#still');
-  if (!list || !still) return;
+  const said = document.querySelector<HTMLElement>('#said');
+  if (!list || !still || !said) return;
   const lines = [...list.children] as HTMLElement[];
-  const answers: Record<string, string> = { yes: 'Covered', part: 'Partly covered', no: 'Nothing shown yet' };
+  const answers: Record<string, string> = { yes: 'Covered', part: 'Partly: it’s a different tool', no: 'Nothing shown yet' };
   for (const line of lines) {
     const button = line.querySelector('button');
     if (!button) continue;
@@ -26,11 +27,13 @@ export function startMatch(): void {
     button.addEventListener('click', () => {
       const on = button.getAttribute('aria-pressed') !== 'true';
       button.setAttribute('aria-pressed', String(on));
-      list.dataset.used = '';
+      line.dataset.used = '';
       line.dataset.is = on ? line.dataset.on! : 'no';
       line.querySelector('.ask span')!.textContent = answers[line.dataset.is];
       const open = lines.filter((other) => other.dataset.is !== 'yes').map((other) => other.dataset.name!);
       const last = open.pop();
+      // Not every press changes the list below, so a screen reader hears the answer itself.
+      said.textContent = `${line.querySelector('.ask b')!.textContent}. ${answers[line.dataset.is]}.`;
       still.textContent = `${open.length ? `${open.join(', ')} and ` : ''}${last}.`;
     });
   }

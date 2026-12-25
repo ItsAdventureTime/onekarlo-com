@@ -35,7 +35,7 @@ export function startReveal(): void {
   all('.head p, .proj-text > :not(h3), .sys > :not(.pic), .method li > *, .review p, .seat-text p, .role > :first-child, .lab-text p, .close .intro').forEach((el) => el.classList.add('calm'));
   all('.shot, .pic, .mini, .demo, .route').forEach((el) => el.classList.add('panel'));
   // Every part of a picture is a scene of its own, so nothing plays before it can be seen.
-  all('.chain, .bars, .trace-map, .board section, .levels, .next, .mini, .mini-flow, .route, .method li, .where, .match').forEach((el) => el.classList.add('scene'));
+  all('.chain, .bars, .trace-map, .board section, .levels, .next, .mini, .mini-flow, .route, .method li, .where, .match li').forEach((el) => el.classList.add('scene'));
 
   // On phones, each note that joins the line leaves its empty place behind.
   const slips = all('.slip');
@@ -83,13 +83,29 @@ export function startReveal(): void {
   const enter = new IntersectionObserver((entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add('in')), {
     rootMargin: `100000px 0px ${phone ? '0px' : '-6%'} 0px`,
   });
-  const leave = new IntersectionObserver((entries) => entries.forEach((entry) => !entry.isIntersecting && entry.target.classList.remove('in')), {
-    rootMargin: '100000px 0px 80px 0px',
-  });
+  const leave = new IntersectionObserver(
+    (entries) =>
+      entries.forEach(({ isIntersecting, target }) => {
+        if (isIntersecting) return;
+        target.classList.remove('in');
+        // A line someone pressed plays in its normal order the next time.
+        delete (target as HTMLElement).dataset.used;
+      }),
+    { rootMargin: '100000px 0px 80px 0px' },
+  );
   parts.forEach((el) => {
     enter.observe(el);
     leave.observe(el);
   });
+
+  // Paper shows every picture joined up. Afterwards, what is below the screen comes loose again.
+  addEventListener('beforeprint', () => parts.forEach((el) => el.classList.add('in')));
+  addEventListener('afterprint', () =>
+    parts.forEach((el) => {
+      leave.unobserve(el);
+      leave.observe(el);
+    }),
+  );
 
   // The square on the opening line pulls to show it can move. Once someone scrolls, it is theirs.
   const square = document.querySelector<HTMLElement>('.steps .rail b');
