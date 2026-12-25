@@ -16,7 +16,9 @@ export function startStory(): void {
   const rows = [...stage.querySelectorAll('.rows li')];
   const stops = [...stage.querySelectorAll('.track a')];
   const notes = [...stage.querySelectorAll<HTMLElement>('.slip:not(.place)')];
+  const go = document.querySelector<HTMLAnchorElement>('#show');
   const wide = matchMedia('(min-width: 860px) and (min-height: 600px)');
+  const tablet = matchMedia('(min-width: 720px) and (min-height: 900px)');
   let step = 0;
   let answer: 'add' | 'skip' | null = null;
   let paper = false;
@@ -96,6 +98,9 @@ export function startStory(): void {
     early?.disconnect();
     below?.disconnect();
     aimed = false;
+    // On phones the notes have a screen of their own, so the button goes there first. A tablet
+    // already shows them.
+    if (go) go.hash = wide.matches || tablet.matches ? '#s1' : '#notes';
     const passed = new Set<Element>();
     const update = () => {
       const met = steps.filter((el) => passed.has(el)).length;

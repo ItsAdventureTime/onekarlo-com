@@ -1,38 +1,38 @@
 /* Colors, type and spacing. The two colors are one system:
    open (blue) = nobody has settled it yet, drawn as dots or dashes;
    brass = joined up and settled, drawn solid.
-   Light is pale blue with navy text. Dark is navy with pale text. The tracks that carry the
-   lines are navy in both, so brass looks the same everywhere it matters. */
+   Both themes are the same navy with pale text. Light is a clear step brighter, and dark is
+   close to black. The tracks that carry the lines are the deepest navy on a light page. */
 
 :root {
   color-scheme: light dark;
 
   /* Bands, the page between them, and what sits on it */
-  --desk: light-dark(#d3e3f9, #172b52);
-  --desk-ink: light-dark(#0f1e3c, #f1f5fb);
-  --desk-soft: light-dark(#34486c, #c0cce1);
-  --win: light-dark(#f8fbff, #0e1a32);
-  --bar: light-dark(#d9e5f6, #203358);
-  --panel: light-dark(#e4edfa, #182848);
-  --ink: light-dark(#0f1e3c, #edf1f8);
-  --soft: light-dark(#3f5378, #b3c0d7);
-  --rule: light-dark(#6a80a6, #7b8fb5);
-  --hair: light-dark(#c2d1e8, #314467);
+  --desk: light-dark(#36568f, #172b52);
+  --desk-ink: light-dark(#ffffff, #f1f5fb);
+  --desk-soft: light-dark(#dbe5f7, #c0cce1);
+  --win: light-dark(#27437a, #0e1a32);
+  --bar: light-dark(#3c5d99, #203358);
+  --panel: light-dark(#33528a, #182848);
+  --ink: light-dark(#f7faff, #edf1f8);
+  --soft: light-dark(#d2def3, #b3c0d7);
+  --rule: light-dark(#90a9d4, #7b8fb5);
+  --hair: light-dark(#5674ad, #314467);
   /* Brass fills shapes and draws on tracks. Wire is brass for lines and borders on a plain
-     background, and wire-ink is brass for words. Light mode needs both to be deeper. */
+     background, and wire-ink is brass for words, which light mode needs a little paler. */
   --brass: light-dark(#f7b83f, #f0b953);
-  --wire: light-dark(#ad6a00, #f0b953);
-  --wire-ink: light-dark(#854f00, #f0b953);
-  --wire-wash: light-dark(#fff1d0, #352f22);
+  --wire: light-dark(#f7b83f, #f0b953);
+  --wire-ink: light-dark(#ffcb66, #f0b953);
+  --wire-wash: light-dark(#4d5670, #352f22);
   --on-brass: #0e1a30;
-  --brass-over: light-dark(#ffc95f, #ffd07a);
-  --open: light-dark(#1d5bc9, #93c1ff);
-  --open-desk: light-dark(#1a53bb, #9cc7ff);
-  --on-open: light-dark(#ffffff, #0e1a30);
-  --rail: light-dark(#1b3666, #2d4a82);
+  --brass-over: light-dark(#ffcd6b, #ffd07a);
+  --open: light-dark(#b3d5ff, #93c1ff);
+  --open-desk: light-dark(#b3d5ff, #9cc7ff);
+  --on-open: light-dark(#0e1a30, #0e1a30);
+  --rail: light-dark(#142a55, #2d4a82);
   --rail-ink: #ffffff;
   --open-rail: light-dark(#a9cdff, #acd0ff);
-  --shade: light-dark(rgb(27 54 102 / 0.2), rgb(3 8 20 / 0.42));
+  --shade: light-dark(rgb(8 18 44 / 0.34), rgb(3 8 20 / 0.42));
 
   --display: 'Red Hat Display', 'Display Stand-in', 'Avenir Next', 'Segoe UI', sans-serif;
   --text: 'Red Hat Text', 'Text Stand-in', 'Avenir Next', 'Segoe UI', sans-serif;

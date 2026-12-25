@@ -53,6 +53,7 @@ button.link { border: 0; background: none; color: inherit; text-decoration: unde
   .stage:is([data-queue], [data-step='1']) :is(.rows li.on, .track a.on) { --late: 0.5s; --met: 0.5s; }
 }
 html:not(.js) .slips { display: none; }
+.entry { display: none; }
 /* On phones each note leaves an empty place behind. reveal.ts makes them from the notes. */
 .slip.place { display: none; background: color-mix(in srgb, var(--rail) 9%, transparent); box-shadow: none; }
 .place > * { visibility: hidden; }
@@ -370,7 +371,7 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
   .sys:nth-child(1) { grid-column: span 12; }
 }
 @media (max-width: 719px) {
-  .systems { gap: 40px 0; }
+  .systems { gap: 76px 0; }
   .sys, .sys:nth-child(2) { grid-column: span 12; }
 }
 @media (max-width: 519px) {
@@ -734,20 +735,14 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
 @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
   @media (max-width: 859px) and (prefers-reduced-motion: no-preference), (max-height: 599px) and (prefers-reduced-motion: no-preference) {
     .js .slips { view-timeline: --notes block; }
-    .js .slip:not(.place) {
-      --by: calc(44svh + var(--meet));
-      animation: land 0.6s calc(0.15s + var(--i, 0) * 0.1s) var(--ease) backwards, pull linear both;
-      animation-timeline: auto, --notes; animation-range: normal, cover calc(var(--by) - 130px) cover var(--by);
-    }
-    .note { --meet: 190px; --pull: calc(-50% - 20px), calc(116px - 50%); } .chat { --meet: 262px; --pull: calc(-150% - 20px), calc(124px - 50%); }
-    .inbox { --meet: 350px; --pull: calc(-58% - 20px), calc(124px - 50%); } .sheet { --meet: 434px; --pull: calc(-146% - 20px), calc(116px - 50%); }
-    @keyframes pull { 80% { opacity: 1; } to { opacity: 0; transform: translate(var(--pull)) scale(0.1); } }
-    .js .drops { animation: loose linear both; animation-timeline: --notes; animation-range: cover calc(44svh + 100px) cover calc(44svh + 400px); }
+    .js .slip:not(.place) { animation: pull linear both; animation-timeline: view(); animation-range: cover calc(44svh + 60px) cover calc(44svh + 180px); }
+    @keyframes pull { 80% { opacity: 1; } to { opacity: 0; transform: translate(calc(-20px - var(--x) - 50%), calc(180px - 50%)) scale(0.1); } }
+    .js .drops { animation: loose linear both; animation-timeline: --notes; animation-range: cover calc(44svh + 200px) cover calc(44svh + 600px); }
     @keyframes loose { to { opacity: 0; } }
   }
   /* On a tablet the square starts below the notes, so they follow the scrolling itself */
-  @media (min-width: 600px) and (max-width: 859px) and (min-height: 900px) and (prefers-reduced-motion: no-preference) {
-    .js .slip:not(.place) { animation-timeline: auto, scroll(root); animation-range: normal, var(--go) calc(var(--go) + 140px); }
+  @media (min-width: 720px) and (max-width: 859px) and (min-height: 900px) and (prefers-reduced-motion: no-preference) {
+    .js .slip:not(.place) { animation-timeline: scroll(root); animation-range: var(--go) calc(var(--go) + 140px); }
     .note { --go: 30px; } .chat { --go: 120px; } .inbox { --go: 210px; } .sheet { --go: 300px; }
     .js .drops { animation-timeline: scroll(root); animation-range: 60px 420px; }
   }
@@ -798,15 +793,35 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
 }
 @media (max-width: 859px), (max-height: 599px) {
   .match { --step: 0s; --side: 24px; }
-  .slip.place { display: block; animation: none; } .sheet.place { display: grid; }
-  .motion .panel { --rise: 36px; }
-  .slips { height: 440px; margin-top: 0; }
-  .drops { overflow: clip; }
-  .slip { padding: 10px 12px 12px; } .sheet { padding: 0; } .note { padding-top: 24px; }
-  .slip b { font-size: 1.1rem; }
-  .note { top: 74px; } .chat { top: 138px; } .inbox { top: 226px; } .sheet { top: 318px; width: 50%; grid-template-columns: 1fr 48px; }
-  .sheet p { padding: 8px 12px; } .sheet b { padding: 9px 12px; font-size: 1rem; }
-  .record-in { padding: 12px 18px 14px; }
+  .slip.place { display: block; animation: none; background: color-mix(in srgb, var(--rail) 26%, transparent); } .sheet.place { display: grid; }
+  /* The mess: four big notes tossed onto the table as they come into view. They lie under the
+     line, which pulls each one in. */
+  /* A press stops with the first note still whole, just below where the line takes it */
+  .slips { z-index: 0; height: 750px; margin-top: 0; container-type: inline-size; scroll-margin-top: max(0px, 56svh - 244px); }
+  .slips-title { position: relative; z-index: 1; font-size: clamp(1.75rem, 8.2vw, 2.8rem); font-weight: 900; line-height: 1.06; letter-spacing: -0.02em; }
+  .drops { --y0: 60px; overflow: clip; }
+  .drops i:nth-child(1) { --x: 14%; --y: 230px; } .drops i:nth-child(2) { --x: 90%; --y: 350px; } .drops i:nth-child(3) { --x: 30%; --y: 480px; } .drops i:nth-child(4) { --x: 72%; --y: 610px; }
+  .slip { --w: min(76cqw, 340px); left: var(--x); right: auto; width: var(--w); padding: 16px 18px 20px; } .sheet { padding: 0; } .note { padding-top: 30px; }
+  .slip p { font-size: 1.0625rem; } .slip b { font-size: 1.45rem; }
+  .note { --x: 8px; top: 136px; } .chat { --x: calc(100cqw - var(--w)); top: 276px; } .inbox { --x: 14px; top: 412px; } .sheet { --x: calc(98cqw - var(--w)); top: 546px; width: var(--w); grid-template-columns: 1fr 64px; }
+  .sheet p { padding: 10px 16px; } .sheet b { padding: 13px 16px; font-size: 1.3rem; }
+  .motion .slip:not(.place) { transition: translate 0.65s var(--ease), rotate 0.65s var(--ease), scale 0.65s var(--ease), opacity 0.16s; }
+  .motion .slip:not(.place, .in) { translate: var(--from, 70px) 56px; rotate: calc(var(--r) * -6); scale: 1.4; opacity: 0; }
+  .chat, .sheet { --from: -70px; }
+  .motion .place:not(.in) { opacity: 0; }
+  /* What went in as a loose note comes out of the line as a tidy entry, one to a step */
+  .entry { display: block; position: relative; width: 100%; max-width: 420px; margin-top: 14px; border: 3px dashed transparent; border-radius: 11px; }
+  .entry > div { position: relative; margin: -3px; padding: 14px 18px 16px; border: 3px solid var(--wire); border-radius: 11px; background: var(--win); transform-origin: -7px 50%; }
+  .entry > div::before { content: ''; position: absolute; right: calc(100% + 3px); top: calc(50% - 4px); width: 10px; height: 8px; background: var(--wire); }
+  .entry span, .entry b { display: block; }
+  .entry span { color: var(--soft); font-size: 1.0625rem; }
+  .entry b { margin-top: 2px; color: var(--ink); font: 800 1.35rem/1.2 var(--display); }
+  .entry i { display: inline-block; margin-top: 10px; padding: 3px 12px; border: 3px dashed var(--open); border-radius: 8px; color: var(--open); font-style: normal; font-weight: 700; }
+  .motion .entry { transition: border-color 0.2s; }
+  .motion .entry:not(.met) { border-color: var(--open-desk); }
+  .motion .entry > div { transition: transform 0.42s var(--ease), opacity 0.1s; }
+  .motion .entry:not(.met) > div { transform: scale(0.16); opacity: 0; transition-duration: 0.3s; }
+  .record-in { padding: 14px 14px 16px; }
   .track { margin-top: 10px; }
   .rows { margin-top: 2px; }
   .rows li { min-height: 40px; grid-template-columns: 6.3em 1fr; }
@@ -863,8 +878,10 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
   .live .mine { margin-top: 4px; } .live .mine::after { top: -36px; }
   .choice { width: 100%; }
   .asks ul { display: grid; gap: 10px; }
-  .proj + .proj, .proj + .more { margin-top: 72px; }
-  .role { padding-bottom: 40px; }
+  .proj + .proj, .proj + .more { margin-top: 104px; }
+  .role { padding-bottom: 68px; }
+  .asks { margin-bottom: 108px; }
+  .why { gap: 28px; margin-top: 30px; }
   .shot { margin-inline: calc(var(--edge) * -1 + 8px); }
 }
 @media (max-width: 419px) {
@@ -884,23 +901,26 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
   .mini-flow { grid-template-columns: 1fr 1fr; }
   .mini-flow li + li::before { display: none; }
   .role { padding-left: 34px; }
+  .record-head { flex-wrap: wrap; }
   .mini { padding-inline: 10px; }
   .mini-lesson { grid-template-columns: repeat(4, auto); gap: 3px; }
   .mini-lesson li { font-size: 0.8rem; }
   .record-in { padding-inline: 14px; }
   .record h2 { font-size: 1.2rem; } .status { font-size: 0.9rem; }
+  .rows li { grid-template-columns: 1fr; gap: 0; padding-block: 8px; } .rows li::after { left: 0; top: auto; bottom: 14px; }
 }
 
 /* On paper everything is joined up, and what only works on a screen is left out */
 @media print {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .motion :is(.panel, .scene *) { translate: none !important; rotate: none !important; scale: none !important; clip-path: none !important; opacity: 1 !important; }
+  .entry { display: none !important; }
   .skip, .menubar nav, .menubar .btn, .theme, .cue, .rail b, #mail { display: none !important; }
   .menubar { position: static; }
   .rail { background: linear-gradient(var(--brass), var(--brass)) 50% 0 / var(--line) 100% no-repeat !important; }
   .step::before, .role::before { border-width: 4px !important; background: var(--brass) !important; }
   .role .now { padding-inline: 0; }
-  .role .now, .status:not([data-open]), #travel { color: var(--wire-ink) !important; }
+  .role .now, .status:not([data-open]), #travel, #travel mark { color: var(--wire-ink) !important; }
   h2, h3 { break-after: avoid; }
   .record, .role, .where, .match li, .relay li, .sys, .slips { break-inside: avoid; }
 }

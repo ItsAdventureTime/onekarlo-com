@@ -11,7 +11,7 @@ export function startTheme(): void {
     const theme = now();
     button.dataset.now = theme;
     button.setAttribute('aria-label', theme === 'dark' ? 'Use light mode' : 'Use dark mode');
-    if (root.dataset.theme) metas.forEach((meta) => (meta.content = theme === 'dark' ? '#172b52' : '#d3e3f9'));
+    if (root.dataset.theme) metas.forEach((meta) => (meta.content = theme === 'dark' ? '#172b52' : '#36568f'));
   };
 
   const change = () => {
