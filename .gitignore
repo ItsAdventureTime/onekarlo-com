@@ -27,6 +27,7 @@ yarn-error.log*
 !/ARCHITECTURE.md
 !/docs/CONTENT-GUIDE.md
 !/docs/UI-UX-GUIDE.md
+!/docs/WEBSITE-PROMPT.md
 
 # Working files for editors, AI agents and design tools
 .agents/
