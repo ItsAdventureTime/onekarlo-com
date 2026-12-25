@@ -30,8 +30,13 @@ The rules for layout, color, motion and interaction. For the words, see the
 - Only the sample job sits in a window. Pictures elsewhere use a plain panel.
 - A project puts the text on one side and the picture on the other, and the sides swap
   from one project to the next. Never leave a heading alone beside an empty column.
-- The lot trace runs from top to bottom at every width. On phones, the stage names sit in
-  the gaps beside the line.
+- The lot trace runs from top to bottom at every width. On phones each lot has its line at
+  the left, and every box hangs off it at the same width and height. The stage names sit in
+  the gaps.
+- On phones, a chain of steps fills the width of its picture, with equal boxes and the line
+  through the middle.
+- A label inside a small picture, such as Saved or Photo, is only as wide as its word and
+  keeps clear of the edge around it. Check it at 1000 pixels, where the pictures are narrowest.
 - Every project and each of the five systems has a line that starts "You'd want this if".
   The questions at the top of the work section jump to the matching project.
 - Keep paragraphs near 65 characters per line.
@@ -49,10 +54,15 @@ Tokens live in `src/styles/tokens.css`:
 - **Dark** is the same navy, close to black, also with pale text. Its bands and panels are
   light enough to stand apart.
 
-A visitor should be able to tell them apart at a glance. Blue and brass keep their
+In light mode the pictures must not blend into the page. Windows and picture panels are the
+deepest navy (`--win`, `--panel`) with a pale frame (`--frame`). The boxes inside a picture
+are bright blue (`--tile`). The loose notes in the opening are pale blue with dark text
+(`--note`), because nobody has joined them up yet. Dark mode has no frame.
+
+A visitor should be able to tell the two themes apart at a glance. Blue and brass keep their
 meaning in both. Neither theme uses white or a pale color for the page. The tracks that carry
 the lines are darker than the page in light mode and brighter in dark mode, so they stand out
-in both.
+in both. Inside a window they use `--rail-in`.
 
 | Color | What it means | How to draw it |
 | --- | --- | --- |
@@ -114,7 +124,8 @@ the joining. Four rules follow from it.
 3. Anything that moves starts where it was and ends where it belongs. The van leaves a real
    gap under Inspecting, and each note travels to its own row in the record.
 4. Words don't move. A heading or paragraph lights up once, where it stands, as it comes onto
-   the screen. It is never dim while it waits, and it doesn't replay.
+   the screen. It is never dim while it waits, and it doesn't replay. The one exception is
+   text a visitor asks for by opening "What's inside" or "How it works".
 
 Effects follow causes. The stock count drops when the item leaves the shelf, and the sold
 count rises when it lands. An answer stays blue until the line that settles it arrives.
@@ -128,6 +139,10 @@ The opening is the main event, and everything after it is quieter:
   each one in as the visitor scrolls. Every step then has an empty dashed box. When the line
   reaches it, a tidy entry comes out and fills it. The record repeats all four at the end.
 - **Both:** the record stays unfinished until the visitor answers the AI suggestion.
+
+"What's inside" and "How it works" slide open. Each word then rises and grows into place, a
+fortieth of a second after the one before it, and every line starts a little after the line
+above. The longest list takes about 1.2 seconds. Closing only slides the panel shut.
 
 The unfinished project has a line of its own. It runs as far as the work got, the square
 stops there and pulls forward twice, and the rest stays dots.
@@ -167,11 +182,12 @@ stops there and pulls forward twice, and the rest stays dots.
 - Reveal a box with `clip-path` when it holds words. Scaling it would stretch them.
 - `:is()` can't hold `::before` or `::after`. The browser drops them without a warning, so
   write those selectors out.
-- Prefer `transform`, `opacity` and small `clip-path` areas. Never animate size or
-  position properties that move other things.
+- Prefer `transform`, `opacity` and small `clip-path` areas. Don't animate size or position
+  properties that move other things. The panels that slide open are the only exception.
+- When a box pops and carries a piece of line with it, put its `transform-origin` on the
+  line, so the line stays still.
 
-The dots, the square that runs along the line and the blocks that clear when a system's
-details open are small arcade touches. Don't add game characters, names, logos or mazes.
+The dots and the square that runs along the line are small arcade touches. Don't add game characters, names, logos or mazes.
 
 With `prefers-reduced-motion: reduce`, nothing travels. Colors and short fades stay,
 because they show what changed. Pictures are already joined up. The strip still follows the
@@ -187,6 +203,10 @@ scrolling, and the sample job still changes with each step.
   need the timeline, and stay in place without it.
 - A new picture joins the motion through the lists at the top of `startReveal`. A new section
   also needs a height guess, `--tall`, in `src/styles/main.css`.
+- Keep the browser's own `details` element. `::details-content` and `interpolate-size` slide it
+  open. A browser without them opens it at once, and the words still move. Once the words
+  have landed, `startDetails` turns them back into plain text, so a screen reader reads whole
+  sentences.
 - Give an observer's margin as a share of the screen, not in pixels. A phone's screen grows
   when the address bar hides, and a fixed margin then fires at the wrong moment.
 - `offsetLeft` and `offsetTop` ignore transforms. Use `spot` in `src/reveal.ts` to measure
@@ -205,6 +225,9 @@ scrolling, and the sample job still changes with each step.
 
 - [ ] Light and dark both work, with the system setting and with the switch, and look
       clearly different.
+- [ ] In light mode, every picture stands off the page at a glance.
+- [ ] Every "What's inside" and "How it works" opens and closes smoothly, with a mouse, a
+      finger and a keyboard.
 - [ ] A printed page has dark text on white, and every picture on it is joined up.
 - [ ] The layout reflows at 320 pixels without horizontal scrolling.
 - [ ] The job steps, AI question, lot trace, four AI decisions and job match work with a
