@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="t">
-  <title id="t">Juan Karlo de Guzman. I connect the dots, then build what’s missing.</title>
+  <title id="t">Juan Karlo de Guzman, full-stack product engineer. I connect the dots, then build what’s missing.</title>
   <rect width="1200" height="630" fill="#36568f"/>
   <path d="M0 27h150" stroke="#f7b83f" stroke-width="6"/><path d="M190 27H1200" stroke="#b3d5ff" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 28"/><rect x="142" y="15" width="24" height="24" rx="4" fill="#f7b83f"/>
   <g font-family="'Red Hat Display','Avenir Next','Segoe UI',Arial,sans-serif" font-weight="800">
     <text fill="#fff" font-size="76" letter-spacing="-2.4" font-weight="900"><tspan x="60" y="190">I connect the</tspan><tspan x="60" y="270">dots, then build</tspan><tspan x="60" y="350">what’s missing.</tspan></text>
     <text x="62" y="530" font-size="36" fill="#fff">Juan Karlo de Guzman</text>
-    <text x="62" y="574" font-size="29" font-weight="700" fill="#dbe5f7">Teacher, paralegal, coordinator, engineer</text>
+    <text x="62" y="574" font-size="29" font-weight="700" fill="#dbe5f7">Full-stack product engineer</text>
     <rect x="690" y="95" width="450" height="480" rx="16" fill="#12234a" stroke="#86a9e6" stroke-width="2"/>
     <path d="M690 143v-32a16 16 0 0 1 16-16h418a16 16 0 0 1 16 16v32z" fill="#3c5d99"/>
     <g fill="none" stroke="#b3bfd2" stroke-width="3"><circle cx="718" cy="119" r="7"/><circle cx="742" cy="119" r="7"/><circle cx="766" cy="119" r="7"/></g>
