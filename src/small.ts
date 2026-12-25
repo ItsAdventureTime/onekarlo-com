@@ -12,6 +12,30 @@ export function startTrace(): void {
   );
 }
 
+// Press what you can show, and each line of the made-up job answers for itself.
+export function startMatch(): void {
+  const list = document.querySelector<HTMLElement>('#match');
+  const still = document.querySelector<HTMLElement>('#still');
+  if (!list || !still) return;
+  const lines = [...list.children] as HTMLElement[];
+  const answers: Record<string, string> = { yes: 'Covered', part: 'Partly covered', no: 'Nothing shown yet' };
+  for (const line of lines) {
+    const button = line.querySelector('button');
+    if (!button) continue;
+    button.disabled = false;
+    button.addEventListener('click', () => {
+      const on = button.getAttribute('aria-pressed') !== 'true';
+      button.setAttribute('aria-pressed', String(on));
+      list.dataset.used = '';
+      line.dataset.is = on ? line.dataset.on! : 'no';
+      line.querySelector('.ask span')!.textContent = answers[line.dataset.is];
+      const open = lines.filter((other) => other.dataset.is !== 'yes').map((other) => other.dataset.name!);
+      const last = open.pop();
+      still.textContent = `${open.length ? `${open.join(', ')} and ` : ''}${last}.`;
+    });
+  }
+}
+
 // The payment rule the visitor tests in the last decision.
 export function startRule(): void {
   const approved = document.querySelector<HTMLButtonElement>('#r-approved');
@@ -104,11 +128,14 @@ export function startBlocks(): void {
 // The five small pictures play when they come into view, and again when pointed at or tapped.
 export function startPictures(): void {
   if (calm.matches || !('IntersectionObserver' in window)) return;
-  // The timings in the stylesheet are the order of events. This slows them down enough to follow.
+  // The timings in the stylesheet are the order of events. A large screen shows a picture for
+  // longer, so there it plays slower. On a phone it starts early and keeps up with the thumb.
+  const phone = matchMedia('(max-width: 859px), (max-height: 599px)').matches;
+  const enough = phone ? 0.1 : 0.3;
   const play = (picture: Element, now = true) => {
     picture.classList.add('play');
     picture.getAnimations({ subtree: true }).forEach((a) => {
-      a.playbackRate = 0.6;
+      a.playbackRate = phone ? 1 : 0.65;
       if (now) a.play();
       else a.pause();
     });
@@ -117,12 +144,12 @@ export function startPictures(): void {
     (entries) =>
       entries.forEach((entry) => {
         // It waits on its first frame until enough of it is in view
-        const seen = entry.intersectionRatio >= 0.6;
+        const seen = entry.intersectionRatio >= enough;
         if (!entry.isIntersecting) entry.target.classList.remove('play', 'seen');
         else if (seen || !entry.target.classList.contains('seen')) play(entry.target, seen);
         if (seen) entry.target.classList.add('seen');
       }),
-    { rootMargin: '100000px 0px 0px 0px', threshold: [0, 0.61] },
+    { rootMargin: '100000px 0px 0px 0px', threshold: [0, enough + 0.01] },
   );
   document.querySelectorAll<HTMLElement>('.pic').forEach((picture) => {
     watch.observe(picture);
@@ -135,6 +162,17 @@ export function startPictures(): void {
     picture.addEventListener('pointerenter', (event) => event.pointerType === 'mouse' && again());
     picture.addEventListener('click', again);
   });
+}
+
+// The strip along the top. Browsers with scroll timelines draw it without a script.
+export function startStrip(): void {
+  const strip = document.querySelector<HTMLElement>('.progress');
+  if (!strip || CSS.supports('animation-timeline: scroll()')) return;
+  const page = document.documentElement;
+  const draw = () => strip.style.setProperty('--read', String(Math.min(1, Math.max(0, scrollY / Math.max(1, page.scrollHeight - innerHeight)))));
+  addEventListener('scroll', draw, { passive: true });
+  addEventListener('resize', draw);
+  draw();
 }
 
 // The address is only put together after a real click or key press, so programs that

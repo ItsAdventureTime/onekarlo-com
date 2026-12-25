@@ -1,18 +1,20 @@
 import { startTheme } from './theme';
 import { startReveal } from './reveal';
 import { startStory } from './story';
-import { startTrace, startRule, startSeat, startBlocks, startPictures, startMail, startNav } from './small';
+import { startTrace, startMatch, startRule, startSeat, startBlocks, startPictures, startMail, startNav, startStrip } from './small';
 
 startTheme();
 startReveal();
 startStory();
 startTrace();
+startMatch();
 startRule();
 startSeat();
 startBlocks();
 startPictures();
 startMail();
 startNav();
+startStrip();
 
 // The sections below the opening are skipped at first, so it shows up sooner. Each is then
 // drawn in a spare moment, before anyone scrolls that far.

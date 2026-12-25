@@ -1,31 +1,38 @@
 /* Colors, type and spacing. The two colors are one system:
    open (blue) = nobody has settled it yet, drawn as dots or dashes;
-   wire (brass) = joined up and settled, drawn solid, and always on navy.
-   Both themes are navy. Light is the brighter one, and dark is close to black. */
+   brass = joined up and settled, drawn solid.
+   Light is pale blue with navy text. Dark is navy with pale text. The tracks that carry the
+   lines are navy in both, so brass looks the same everywhere it matters. */
 
 :root {
   color-scheme: light dark;
 
-  --desk: light-dark(#2b4675, #0b1833);
-  --desk-ink: light-dark(#ffffff, #eef2f9);
-  --desk-soft: light-dark(#dce5f4, #b6c3da);
-  --win: light-dark(#0d1930, #050b18);
-  --bar: light-dark(#1a2b4b, #14223e);
-  --panel: light-dark(#14233f, #0b162b);
-  --ink: light-dark(#f1f4f9, #e8edf6);
-  --soft: light-dark(#b3bfd2, #a4b1c7);
-  --rule: light-dark(#667899, #5f7194);
-  --hair: light-dark(#2b3c5e, #1f2d49);
-  --wire: light-dark(#f0bb58, #e8b04a);
-  --on-wire: #0e1a30;
-  --wire-wash: light-dark(#33301f, #251f10);
-  --open: light-dark(#94c2ff, #86b8f8);
-  --on-open: #0e1a30;
-  --open-desk: light-dark(#b5d5ff, #86b8f8);
-  --rail: light-dark(#1b3055, #1a2e56);
-  --act: light-dark(#e8b04a, #e0a63d);
-  --on-act: #0e1a30;
-  --act-over: #f6c668;
+  /* Bands, the page between them, and what sits on it */
+  --desk: light-dark(#d3e3f9, #172b52);
+  --desk-ink: light-dark(#0f1e3c, #f1f5fb);
+  --desk-soft: light-dark(#34486c, #c0cce1);
+  --win: light-dark(#f8fbff, #0e1a32);
+  --bar: light-dark(#d9e5f6, #203358);
+  --panel: light-dark(#e4edfa, #182848);
+  --ink: light-dark(#0f1e3c, #edf1f8);
+  --soft: light-dark(#3f5378, #b3c0d7);
+  --rule: light-dark(#6a80a6, #7b8fb5);
+  --hair: light-dark(#c2d1e8, #314467);
+  /* Brass fills shapes and draws on tracks. Wire is brass for lines and borders on a plain
+     background, and wire-ink is brass for words. Light mode needs both to be deeper. */
+  --brass: light-dark(#f7b83f, #f0b953);
+  --wire: light-dark(#ad6a00, #f0b953);
+  --wire-ink: light-dark(#854f00, #f0b953);
+  --wire-wash: light-dark(#fff1d0, #352f22);
+  --on-brass: #0e1a30;
+  --brass-over: light-dark(#ffc95f, #ffd07a);
+  --open: light-dark(#1d5bc9, #93c1ff);
+  --open-desk: light-dark(#1a53bb, #9cc7ff);
+  --on-open: light-dark(#ffffff, #0e1a30);
+  --rail: light-dark(#1b3666, #2d4a82);
+  --rail-ink: #ffffff;
+  --open-rail: light-dark(#a9cdff, #acd0ff);
+  --shade: light-dark(rgb(27 54 102 / 0.2), rgb(3 8 20 / 0.42));
 
   --display: 'Red Hat Display', 'Display Stand-in', 'Avenir Next', 'Segoe UI', sans-serif;
   --text: 'Red Hat Text', 'Text Stand-in', 'Avenir Next', 'Segoe UI', sans-serif;
@@ -33,6 +40,15 @@
 
   --gap: 20px;
   --edge: 24px;
+  /* The page grows with the window, so a large monitor isn't mostly margin */
+  --wrap: clamp(1400px, 78vw, 1800px);
+  /* The left track: how wide it is, how thick its line is, where it sits, and how far the
+     words of the opening stay clear of it. The strip along the top is the same track. */
+  --track: 28px;
+  --line: 12px;
+  --rail-x: var(--edge);
+  --lane: 66px;
+  --to-rail: calc(var(--edge) + var(--lane) - var(--rail-x));
   --radius: 12px;
   /* Motion. Loose pieces settle into place (join), small things that appear slow down (ease),
      things that travel start and stop (move), and lines draw at a steady speed (linear),
@@ -49,6 +65,9 @@
 @media (max-width: 719px) {
   :root { --gap: 18px; --edge: 18px; }
 }
+@media (max-width: 859px), (max-height: 599px) {
+  :root { --track: 20px; --line: 10px; --rail-x: 8px; --lane: calc(38px - var(--edge)); }
+}
 
 /* On paper the navy is left out, so the text has to be dark. */
 @media print {
@@ -57,6 +76,6 @@
     --desk: #ffffff; --win: #ffffff; --bar: #e6ebf3; --panel: #ffffff; --rail: #ffffff;
     --ink: #0e1a30; --desk-ink: #0e1a30; --soft: #445068; --desk-soft: #445068;
     --rule: #76849a; --hair: #ccd4e0; --open: #1a57b8; --open-desk: #1a57b8; --on-open: #ffffff;
-    --wire: #b07a10; --wire-wash: #fbf3e0;
+    --wire: #b07a10; --wire-ink: #7a5000; --wire-wash: #fbf3e0; --rail-ink: #0e1a30; --open-rail: #1a57b8;
   }
 }

@@ -15,9 +15,8 @@ export function startStory(): void {
 
   const rows = [...stage.querySelectorAll('.rows li')];
   const stops = [...stage.querySelectorAll('.track a')];
-  const notes = [...stage.querySelectorAll<HTMLElement>('.slip')];
-  const wide = matchMedia('(min-width: 860px)');
-  const short = matchMedia('(min-width: 860px) and (max-height: 599px)');
+  const notes = [...stage.querySelectorAll<HTMLElement>('.slip:not(.place)')];
+  const wide = matchMedia('(min-width: 860px) and (min-height: 600px)');
   let step = 0;
   let answer: 'add' | 'skip' | null = null;
 
@@ -83,18 +82,19 @@ export function startStory(): void {
   document.querySelector('#ai-skip')?.addEventListener('click', () => decide('skip'));
 
   let watch: IntersectionObserver | undefined;
+  let early: IntersectionObserver | undefined;
   let below: IntersectionObserver | undefined;
 
   // A step is reached when its heading passes the brass square, 56% down the screen. Wide
   // screens keep the record beside the steps, so it changes with each one. On phones it comes
-  // after the fourth step, fills in once its top passes the same line, and only empties again
-  // when it has left the screen at the bottom. The margin is a share of the screen because
-  // phones grow taller when the address bar hides.
+  // after the fourth step, fills in as soon as its top is clearly on the screen, and
+  // only empties again when it has left at the bottom. The margins are shares of the screen
+  // because phones grow taller when the address bar hides.
   function listen(): void {
     watch?.disconnect();
+    early?.disconnect();
     below?.disconnect();
     aimed = false;
-    if (short.matches) return show(4); // The record isn’t pinned here, so show it filled in.
     const passed = new Set<Element>();
     const update = () => {
       const met = steps.filter((el) => passed.has(el)).length;
@@ -102,16 +102,15 @@ export function startStory(): void {
       const next = wide.matches ? met : passed.has(record!) ? Math.max(met, 4) : 0;
       if (next !== step || !stage!.dataset.step) show(next);
     };
-    watch = new IntersectionObserver(
-      (entries) => {
-        for (const { target, isIntersecting } of entries) {
-          if (isIntersecting) passed.add(target);
-          else if (target !== record) passed.delete(target);
-        }
-        update();
-      },
-      { rootMargin: '100000px 0px -44% 0px' },
-    );
+    const reach = (entries: IntersectionObserverEntry[]) => {
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting) passed.add(target);
+        else if (target !== record) passed.delete(target);
+      }
+      update();
+    };
+    watch = new IntersectionObserver(reach, { rootMargin: '100000px 0px -44% 0px' });
+    early = new IntersectionObserver(reach, { rootMargin: '100000px 0px -12% 0px' });
     below = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting || !passed.delete(record!)) return;
@@ -119,15 +118,18 @@ export function startStory(): void {
       },
       { rootMargin: '100000px 0px 0px 0px' },
     );
-    [...steps, record!].forEach((el) => watch!.observe(el));
+    steps.forEach((el) => watch!.observe(el));
+    early.observe(record!);
     below.observe(record!);
   }
 
-  // Phones change height whenever the address bar hides, so only a new width counts.
+  // Phones change height whenever the address bar hides, so only a new width or layout counts.
   let width = innerWidth;
+  let pinned = wide.matches;
   addEventListener('resize', () => {
-    if (innerWidth === width && !short.matches) return;
+    if (innerWidth === width && wide.matches === pinned) return;
     width = innerWidth;
+    pinned = wide.matches;
     listen();
   });
   listen();
