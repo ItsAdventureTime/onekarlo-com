@@ -30,7 +30,7 @@ finished site to `dist/`.
 | --- | --- |
 | `index.html` | All the text and markup |
 | `src/story.ts` | The opening, where four notes become one record |
-| `src/small.ts` | The lot trace, the four AI decisions, the job match, the small pictures, the hidden email |
+| `src/small.ts` | The lot trace, the four AI decisions, the job match, the small pictures, the panels that slide open, the hidden email |
 | `src/reveal.ts` | Pictures that join up, and words that light up, when you reach them |
 | `src/theme.ts`, `public/theme.js` | The light and dark versions |
 | `src/styles/` | Color tokens, layout and components |

@@ -44,6 +44,9 @@ Each full project in `#work` has text on one side and a picture on the other.
 
 A project can also say what the hard part was. Job costing does.
 
+The class report project is one AI prompt that works like an agent. Call it a prompt, not an
+app or a program. The transcript in its picture is made up.
+
 The five shorter entries have a moving picture, a title, the "You'd want this if" line
 and one or two sentences. Screen readers skip that picture, so the sentences have to say
 what it shows.

@@ -10,7 +10,7 @@ index.html                 all text and markup
     ├── src/story.ts       the opening: job steps and the AI question
     ├── src/reveal.ts      pictures that join up and words that light up when reached
     ├── src/small.ts       lot trace, four AI decisions, payment rule, job match, small
-    │                      pictures, hidden email, menu highlight, top strip
+    │                      pictures, sliding panels, hidden email, menu highlight, top strip
     ├── src/theme.ts       light and dark switch
     └── src/styles/
         ├── fonts.css      fonts served from this site
