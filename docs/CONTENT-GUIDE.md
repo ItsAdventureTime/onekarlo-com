@@ -23,7 +23,8 @@ The first screen answers three things in this order:
 1. **What they do.** "Full-stack product engineer", right above the headline. The title, the
    search description, the share picture and the last role all use the same words.
 2. **What they solve.** Three questions a business owner would really ask, such as "Did that
-   job make money?" Keep them short and general, so they never point to one client.
+   job make money?" Give each one its own line, and keep it short enough to stay on that
+   line on a small phone. Keep them general, so they never point to one client.
 3. **Where they come from.** Virtual assistant work is the foundation. Say "foundation", not
    "first job", so it matches the full timeline.
 
@@ -39,6 +40,20 @@ of the page:
 
 Say each idea once in a section. If a heading already says it, the text below adds something
 new.
+
+## Easy to scan
+
+Most visitors scan a page before they read any of it, so no text should look like a wall.
+
+- Two sentences at most in a paragraph. If there's a third, start a new paragraph or cut it.
+- One idea per paragraph, about 25 words at most.
+- Aim for sentences of 8 to 15 words. Over 20, split it.
+- Never run questions together. One per line.
+- When something has parts, use a list or let the picture show them.
+- Extra detail goes under "How it works" or "What's inside", one rule per line.
+
+The limits come from Nielsen Norman Group's research on how people read online and GOV.UK's
+advice on sentence length.
 
 ## How it should sound
 
