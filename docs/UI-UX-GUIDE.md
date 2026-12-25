@@ -8,13 +8,20 @@ The rules for layout, color, motion and interaction. For the words, see the
 - The page is one guided read from top to bottom: a sample job, the real systems, how
   the work gets done, past roles, the homelab, the unfinished project and contact.
 - The first screen must not look finished. The opening text stops short of the fold, so
-  the dotted line, its label and the next heading are already in view. On phones the line,
-  its label and the first notes do that job.
+  the dotted line, its label and the next heading are already in view. On phones the line
+  and the top of the next heading do that job.
+- On phones, give each screen one idea. The first holds the name, the menu, the headline, the
+  introduction and one button. The notes get a screen of their own, and so does each step.
+  Don't shrink the wide layout to fit.
 - Pin the job record only where it fits beside the steps, from 860 pixels wide and 600
   high. Any smaller window gets the phone layout, including a phone held sideways. Nothing
   is pinned there except the progress strip, so no picture can cover the words. The menu
   bar is pinned from 720 pixels wide and 600 high.
 - On phones, leave at least 20 pixels between the progress strip and the name in the menu.
+- Nothing covers the strip or the line at the left, not even a shadow. On phones the job
+  record sits beside the line.
+- Projects, systems and past roles need clear space between them on phones: about 100, 76 and
+  68 pixels. Inside one project, a label stays close to its own paragraph.
 - Each section is a full-width band with one idea. The strongest band color opens and closes
   the page.
 - The page grows with the window, up to 1800 pixels, so a large monitor isn't mostly margin.
@@ -38,12 +45,14 @@ The rules for layout, color, motion and interaction. For the words, see the
 
 Tokens live in `src/styles/tokens.css`:
 
-- **Light** is pale blue with navy text. The bands are a stronger pale blue than the page.
-- **Dark** is navy with pale text. Its bands and panels are light enough to stand apart.
+- **Light** is a mid navy with pale text. Its bands are a step brighter than the page.
+- **Dark** is the same navy, close to black, also with pale text. Its bands and panels are
+  light enough to stand apart.
 
 A visitor should be able to tell them apart at a glance. Blue and brass keep their
-meaning in both. The tracks that carry the lines are navy in both, so brass looks the same
-where it matters most.
+meaning in both. Neither theme uses white or a pale color for the page. The tracks that carry
+the lines are darker than the page in light mode and brighter in dark mode, so they stand out
+in both.
 
 | Color | What it means | How to draw it |
 | --- | --- | --- |
@@ -54,9 +63,9 @@ where it matters most.
   opening and again beside the five systems.
 - In the picture of how AI is used, the dotted blue arches are AI models at work and the
   solid brass line is Juan Karlo deciding. Every arch comes back down to that line.
-- Bright brass is too weak on a pale background, so there are three. `--brass` fills shapes
-  and draws on the navy tracks. `--wire` is for lines and borders on a plain background, and
-  `--wire-ink` is for words.
+- There are three brass tokens. `--brass` fills shapes and draws on the tracks. `--wire` is for
+  lines and borders on a plain background. `--wire-ink` is for words, and is a little paler
+  in light mode. Print uses darker values for the last two.
 - Print has its own colors at the end of `tokens.css`, and its own rules at the end of
   `components.css`. The scripts finish the sample job and every picture just before printing.
 - Give every button its own background, or `none`. Otherwise the browser picks a gray.
@@ -115,8 +124,9 @@ The opening is the main event, and everything after it is quieter:
 - **Wide screens:** the first note goes into the record while the other three wait on its
   top edge. Each one leaves when its own step comes up. In a window too short for the
   queue, all four go in together.
-- **Phones:** the line pulls the notes in as the visitor scrolls. The record fills in one
-  row after another when it is reached.
+- **Phones:** four large notes land on the page as they come into view, and the line pulls
+  each one in as the visitor scrolls. Every step then has an empty dashed box. When the line
+  reaches it, a tidy entry comes out and fills it. The record repeats all four at the end.
 - **Both:** the record stays unfinished until the visitor answers the AI suggestion.
 
 The unfinished project has a line of its own. It runs as far as the work got, the square
@@ -127,7 +137,7 @@ stops there and pulls forward twice, and the rest stays dots.
 | A button or switch answering a press | 0.1 to 0.16 s |
 | A state change, or details opening | 0.2 to 0.5 s |
 | Words lighting up | 0.45 to 0.6 s |
-| A card or box settling | 0.45 to 0.7 s |
+| A card, box or phone entry settling | 0.4 to 0.7 s |
 | A note traveling to its row | 0.8 s |
 | One stop along a line | 0.2 s (`--beat`) |
 | A whole picture | 1 to 2.5 s |
@@ -141,6 +151,8 @@ stops there and pulls forward twice, and the rest stays dots.
 - A picture starts as soon as its top edge is on the screen, and on wide screens a little
   after that. Each part of a tall picture, and each row of the job match, starts on its
   own. Waiting for half of a picture to show made everything look late on phones.
+- Watch the place a piece will land on, not the piece itself. A loose piece is moved and
+  enlarged while it waits, so it would count as seen too early and land off screen.
 - The five small pictures start at 10% on phones and 30% on wide screens. They replay when
   tapped or pointed at.
 - The square on the opening line pulls down to show it can move. It stops at the first
@@ -148,8 +160,10 @@ stops there and pulls forward twice, and the rest stays dots.
 - A line ends at its last marker, never partway down an empty screen.
 - Changing the theme spreads the new colors from the button in a growing square.
 - Loose pieces tilt a few degrees at most, and must stay readable while they wait.
-- When a note leaves its place on a phone, a pale outline stays behind, so the page doesn't
-  show an empty gap.
+- When a note leaves its place on a phone, its solid shape stays behind, so the page doesn't
+  show an empty gap. It has no dashes, because the note is no longer open.
+- On phones the first button stops with all the notes still in place, so a press never skips
+  them.
 - Reveal a box with `clip-path` when it holds words. Scaling it would stretch them.
 - `:is()` can't hold `::before` or `::after`. The browser drops them without a warning, so
   write those selectors out.
@@ -204,7 +218,8 @@ scrolling, and the sample job still changes with each step.
 - [ ] The first screen shows that the page continues, at phone and desktop sizes.
 - [ ] On a phone and on a desktop, the notes and pictures visibly join up at normal scrolling
       speed, and do it again after scrolling back up. The words stay where they are.
-- [ ] Both yellow lines are easy to see, and the left one shows from its very start.
+- [ ] Both yellow lines are easy to see, the left one shows from its very start, and nothing
+      covers either of them at any point on the page.
 - [ ] Reduced motion shows every state, and nothing travels except the strip.
 - [ ] The page is readable with JavaScript turned off.
 - [ ] The built files contain no readable email address.
