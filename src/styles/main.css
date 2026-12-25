@@ -166,11 +166,13 @@ html:not(.js) .cue { display: none; }
   .close .wrap { grid-template-columns: minmax(0, 1fr); }
 }
 
+@media (max-width: 1199px) {
+  /* The full name stays, on two lines */
+  .menubar .brand { width: min-content; font-size: 1.3rem; line-height: 1; padding: 4px 0; }
+}
 @media (max-width: 1099px) {
   .wide { display: none; }
   .menubar, .menubar nav { gap: 15px; }
-  /* The full name stays, on two lines */
-  .menubar .brand { width: min-content; font-size: 1.3rem; line-height: 1; padding: 4px 0; }
 }
 
 /* Phones and small tablets. Nothing is pinned here, so a picture can never cover the words.

@@ -19,6 +19,7 @@ export function startStory(): void {
   const wide = matchMedia('(min-width: 860px) and (min-height: 600px)');
   let step = 0;
   let answer: 'add' | 'skip' | null = null;
+  let paper = false;
 
   function costText(): string {
     if (step < 4 || !answer) return 'Nobody knows yet. The job isn’t finished.';
@@ -57,9 +58,9 @@ export function startStory(): void {
     status!.toggleAttribute('data-open', step < 5 || waiting);
     rows.forEach((row, i) => row.classList.toggle('on', step > i));
     notes.forEach((note, i) => {
-      const joined = wide.matches && step > (room ? i : 0);
+      const joined = wide.matches && !paper && step > (room ? i : 0);
       note.classList.toggle('joined', joined);
-      note.classList.toggle('waits', wide.matches && step > 0 && !joined);
+      note.classList.toggle('waits', wide.matches && !paper && step > 0 && !joined);
     });
     stops.forEach((stop, i) => {
       stop.classList.toggle('on', step > i && !(waiting && i === 3));
@@ -133,4 +134,22 @@ export function startStory(): void {
     listen();
   });
   listen();
+
+  // Paper gets the whole story: the notes as they were, and the finished record.
+  addEventListener('beforeprint', () => {
+    const before = answer;
+    paper = true;
+    answer ??= 'add';
+    show(5);
+    addEventListener(
+      'afterprint',
+      () => {
+        paper = false;
+        answer = before;
+        show(step);
+        listen();
+      },
+      { once: true },
+    );
+  });
 }
