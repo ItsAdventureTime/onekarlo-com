@@ -1,7 +1,7 @@
 # onekarlo.com
 
-The portfolio of Juan Karlo de Guzman, a full-stack product engineer. Live at
-[onekarlo.com](https://onekarlo.com).
+The portfolio of Juan Karlo de Guzman, who connects the dots and then builds what's missing.
+Live at [onekarlo.com](https://onekarlo.com).
 
 It opens with one made-up repair job. As you scroll, four scattered notes join up into a
 single record, and the rest of the page follows from that: real projects, how the work gets

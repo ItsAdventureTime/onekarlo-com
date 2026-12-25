@@ -18,6 +18,8 @@ The rules for layout, color, motion and interaction. For the words, see the
   is pinned there except the progress strip, so no picture can cover the words. The menu
   bar is pinned from 720 pixels wide and 600 high.
 - On phones, leave at least 20 pixels between the progress strip and the name in the menu.
+- On phones the strip sits 8 pixels from the top and the sides, the same distance as the line
+  at the left. The space around it is filled in, so scrolling text never shows through.
 - Nothing covers the strip or the line at the left, not even a shadow. On phones the job
   record sits beside the line.
 - Projects, systems and past roles need clear space between them on phones: about 100, 76 and
@@ -135,9 +137,10 @@ The opening is the main event, and everything after it is quieter:
 - **Wide screens:** the first note goes into the record while the other three wait on its
   top edge. Each one leaves when its own step comes up. In a window too short for the
   queue, all four go in together.
-- **Phones:** four large notes land on the page as they come into view, and the line pulls
-  each one in as the visitor scrolls. Every step then has an empty dashed box. When the line
-  reaches it, a tidy entry comes out and fills it. The record repeats all four at the end.
+- **Phones:** four large notes land on the page as they come into view. When the square on
+  the line reaches one, the note straightens, gets a brass border and is joined to the line.
+  Its loose dots disappear. Every step then has an empty dashed box, and a tidy entry fills it
+  when the line gets there. The record repeats all four at the end.
 - **Both:** the record stays unfinished until the visitor answers the AI suggestion.
 
 "What's inside" and "How it works" slide open. Each word then rises and grows into place, a
@@ -166,8 +169,11 @@ stops there and pulls forward twice, and the rest stays dots.
 - A picture starts as soon as its top edge is on the screen, and on wide screens a little
   after that. Each part of a tall picture, and each row of the job match, starts on its
   own. Waiting for half of a picture to show made everything look late on phones.
-- Watch the place a piece will land on, not the piece itself. A loose piece is moved and
-  enlarged while it waits, so it would count as seen too early and land off screen.
+- Nothing with words on it may fade, shrink or leave while it can still be read. The notes
+  used to vanish halfway up a phone screen, right where people were reading. Now they only
+  leave by scrolling off the top.
+- A loose piece is moved and enlarged while it waits, so an observer sees it a little early.
+  Allow for that in the observer's margin, or it lands off screen.
 - The five small pictures start at 10% on phones and 30% on wide screens. They replay when
   tapped or pointed at.
 - The square on the opening line pulls down to show it can move. It stops at the first
@@ -175,9 +181,7 @@ stops there and pulls forward twice, and the rest stays dots.
 - A line ends at its last marker, never partway down an empty screen.
 - Changing the theme spreads the new colors from the button in a growing square.
 - Loose pieces tilt a few degrees at most, and must stay readable while they wait.
-- When a note leaves its place on a phone, its solid shape stays behind, so the page doesn't
-  show an empty gap. It has no dashes, because the note is no longer open.
-- On phones the first button stops with all the notes still in place, so a press never skips
+- On phones the first button stops with all the notes still loose, so a press never skips
   them.
 - Reveal a box with `clip-path` when it holds words. Scaling it would stretch them.
 - `:is()` can't hold `::before` or `::after`. The browser drops them without a warning, so
@@ -199,8 +203,8 @@ scrolling, and the sample job still changes with each step.
 - Set a picture to its starting state only after the script has started.
 - Start steps and pictures with `IntersectionObserver`. The squares beside the steps and
   the roles use `position: sticky`, so those lines need no script. The strip uses a CSS
-  scroll timeline where there is one and `startStrip` where there isn't. The notes on phones
-  need the timeline, and stay in place without it.
+  scroll timeline where there is one and `startStrip` where there isn't. Tie nothing else to
+  the scroll position. Everything else gets a class when it is reached and plays on its own.
 - A new picture joins the motion through the lists at the top of `startReveal`. A new section
   also needs a height guess, `--tall`, in `src/styles/main.css`.
 - Keep the browser's own `details` element. `::details-content` and `interpolate-size` slide it
@@ -215,6 +219,8 @@ scrolling, and the sample job still changes with each step.
   borders as squares.
 - To make a line give way to another, let the new one grow over it. Safari can skip the
   last frame of a `clip-path` transition and leave part of the old line on the screen.
+- Load the two main fonts early, with `preload` in the head. The first text then shows sooner
+  and doesn't shift when the fonts arrive.
 - Serve fonts from this site, subset, as WOFF2. Text outside plain English may load a
   second font file, so check the network panel after adding any.
 - Keep the first screen free of late arrivals. Anything a script turns on needs its space
@@ -235,6 +241,8 @@ scrolling, and the sample job still changes with each step.
 - [ ] The sample job runs forward and backward.
 - [ ] On a phone, scroll the whole page down and back up. Nothing covers the words, and
       every button in the record can be tapped.
+- [ ] On a phone, scroll slowly past the four notes. Each one can be read until it reaches the
+      top of the screen.
 - [ ] In Safari on an iPhone, upright and sideways, the dots are round, the line beside the
       past roles shows, and switching lots leaves nothing behind.
 - [ ] A link to a section, such as `/#how`, opens at that section.
