@@ -67,7 +67,8 @@ a { color: inherit; }
 .theme[data-now='dark'] .sun { display: block; }
 
 .progress {
-  --start: calc(max(0px, (100cqw - var(--wrap)) / 2) + var(--rail-x) + var(--track) / 2);
+  --in: 0px;
+  --start: calc(max(0px, (100cqw + 2 * var(--in) - var(--wrap)) / 2) + var(--rail-x) - var(--in) + var(--track) / 2);
   display: none; position: fixed; inset: 62px 0 auto; z-index: 19; height: 18px; overflow: hidden; pointer-events: none; container-type: inline-size;
   background: radial-gradient(circle, var(--open-rail) 3px, transparent 3.5px) 0 0 / 22px 18px var(--rail);
 }
@@ -125,7 +126,7 @@ main { overflow-x: clip; }
 /* The last marker is the end of the line. This covers what would be left over below it. */
 .steps { --mark: calc(clamp(1.9rem, 3vw, 3.2rem) * 0.53 - var(--track) / 2); }
 .step:last-child::after { content: ''; position: absolute; left: calc(var(--to-rail) * -1); top: calc(var(--mark) + var(--track)); bottom: 0; width: var(--track); background: var(--desk); }
-.step::before { content: ''; position: absolute; z-index: 1; left: calc(var(--to-rail) * -1); top: var(--mark); width: var(--track); height: var(--track); border-radius: 7px; border: 7px solid var(--rail); background: var(--open-rail); transition: background-color 0.14s, border-width 0.14s; }
+.step::before { content: ''; position: absolute; z-index: 1; left: calc(var(--to-rail) * -1); top: var(--mark); width: var(--track); height: var(--track); border-radius: 7px; border: 7px solid var(--rail); background: var(--open-rail); transition: background-color 0.14s; }
 .step.on::before { background: var(--brass); border-width: 4px; }
 html:not(.js) .rail { background: linear-gradient(var(--brass), var(--brass)) 50% 0 / var(--line) 100% no-repeat var(--rail); }
 html:not(.js) .step::before { background: var(--brass); }
@@ -203,16 +204,15 @@ html:not(.js) .cue { display: none; }
 }
 
 @media (max-width: 719px) {
-  html { scroll-padding-top: 48px; }
-  /* The strip takes the first 16px. The rest is room for the name to breathe. */
-  .menubar { position: static; height: auto; flex-wrap: wrap; gap: 8px 10px; padding-block: 38px 4px; }
+  html { scroll-padding-top: 56px; }
+  /* The strip takes the first 24px. The rest is room for the name to breathe. */
+  .menubar { position: static; height: auto; flex-wrap: wrap; gap: 8px 10px; padding-block: 46px 4px; }
   .menubar nav { order: 5; width: 100%; justify-content: space-between; gap: 8px; }
   .menubar nav a { font-size: 1rem; padding: 10px 0; }
   /* The opening fills the first screen, and the edge of the mess shows below it */
-  .lead { min-height: calc(100svh - 138px - 72px); padding-block: clamp(36px, 9svh, 84px) 40px; }
+  .lead { min-height: calc(100svh - 146px - 72px); padding-block: clamp(36px, 9svh, 84px) 40px; }
   .band { padding-block: 92px; }
   .lead .btn { min-height: 54px; padding: 10px 20px; font-size: 1.3rem; }
-  .progress { top: 0; z-index: 21; height: 16px; background-size: 22px 16px; }
 }
 
 @media (max-width: 359px) {
@@ -233,14 +233,15 @@ html:not(.js) .cue { display: none; }
 
 /* A phone on its side has no height to spare for a pinned menu */
 @media (max-height: 599px) {
-  html { scroll-padding-top: 40px; }
-  /* The strip takes the first 16px. The rest is room for the name to breathe. */
-  .menubar { position: static; height: auto; padding-block: 30px 4px; }
-  .progress { top: 0; z-index: 21; height: 16px; background-size: 22px 16px; }
+  html { scroll-padding-top: 48px; }
+  /* The strip takes the first 24px. The rest is room for the name to breathe. */
+  .menubar { position: static; height: auto; padding-block: 36px 4px; }
 }
 
-/* Where the menu scrolls away, the line runs beside it */
+/* Where the menu scrolls away, the line runs beside it. The strip moves to the top of the
+   screen, as far from the edges as the line, and the shadow fills the space around it. */
 @media (max-width: 719px), (max-height: 599px) {
+  .progress { --in: 8px; inset: var(--in) var(--in) auto; z-index: 21; height: 16px; border-radius: 8px 8px 8px 0; background-size: 22px 16px; box-shadow: 0 calc(var(--in) * -1) 0 var(--in) var(--desk); }
   .menubar { padding-left: calc(max(0px, (100% - var(--wrap)) / 2) + var(--edge) + var(--lane)); }
 }
 

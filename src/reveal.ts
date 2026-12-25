@@ -37,22 +37,10 @@ export function startReveal(): void {
   // Every part of a picture is a scene of its own, so nothing plays before it can be seen.
   all('.chain, .bars, .trace-map, .board section, .said, .report, .mini, .mini-flow, .route, .method li, .where, .match li').forEach((el) => el.classList.add('scene'));
 
-  // On phones, each note that joins the line leaves its empty place behind.
-  const slips = all('.slip');
-  const noteOf = new Map<Element, HTMLElement>();
-  slips[0]?.before(
-    ...slips.map((slip) => {
-      const place = slip.cloneNode(true) as HTMLElement;
-      place.classList.add('place');
-      noteOf.set(place, slip);
-      return place;
-    }),
-  );
-
   // Items in a group follow each other.
   const number = (el: Element, i: number, name = '--i') => (el as HTMLElement).style.setProperty(name, String(i));
   all('.drops, .chain, .asks ul, .mini-flow, .mini-chat, .mini-pipe, .mini-doc, .mini-lesson, .checks, .route, .method, .relay ol, .slips, .strip, .where, .match, .report').forEach((group) =>
-    [...group.children].filter((el) => !el.matches('.drops, .slips-title, .place')).forEach((el, i) => number(el, i)),
+    [...group.children].filter((el) => !el.matches('.drops, .slips-title')).forEach((el, i) => number(el, i)),
   );
   all('.board section').forEach((section, i) => {
     number(section, i, '--s');
@@ -79,12 +67,11 @@ export function startReveal(): void {
   // starts when its top edge is on the screen, however tall it is, and only comes loose again
   // once it has left. Waiting parts sit a little low, so on phones the edge itself is early
   // enough. The large top margin counts everything above as seen, for example after a jump.
-  // A waiting note is off its place, so its place is what gets watched. It lands once enough of
-  // the place shows for the landing to be seen.
+  // A note waits a little low and large, and lands once enough of it shows to be seen.
   const parts = all('.scene, .panel');
-  const places = [...noteOf.keys()];
-  const land = new IntersectionObserver((entries) => entries.forEach((entry) => entry.isIntersecting && [entry.target, noteOf.get(entry.target)!].forEach((el) => el.classList.add('in'))), {
-    rootMargin: '100000px 0px -84px 0px',
+  const slips = all('.slip');
+  const land = new IntersectionObserver((entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add('in')), {
+    rootMargin: '100000px 0px -54px 0px',
   });
   const phone = matchMedia('(max-width: 859px), (max-height: 599px)').matches;
   const enter = new IntersectionObserver((entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add('in')), {
@@ -95,20 +82,19 @@ export function startReveal(): void {
       entries.forEach(({ isIntersecting, target }) => {
         if (isIntersecting) return;
         target.classList.remove('in');
-        noteOf.get(target)?.classList.remove('in');
         // A line someone pressed plays in its normal order the next time.
         delete (target as HTMLElement).dataset.used;
       }),
     { rootMargin: '100000px 0px 80px 0px' },
   );
   parts.forEach((el) => enter.observe(el));
-  places.forEach((el) => land.observe(el));
-  [...parts, ...places].forEach((el) => leave.observe(el));
+  slips.forEach((el) => land.observe(el));
+  [...parts, ...slips].forEach((el) => leave.observe(el));
 
   // Paper shows every picture joined up. Afterwards, what is below the screen comes loose again.
   addEventListener('beforeprint', () => [...parts, ...slips].forEach((el) => el.classList.add('in')));
   addEventListener('afterprint', () =>
-    [...parts, ...places].forEach((el) => {
+    [...parts, ...slips].forEach((el) => {
       leave.unobserve(el);
       leave.observe(el);
     }),
@@ -141,11 +127,11 @@ export function startReveal(): void {
     near.observe(van.closest('.shot')!);
   }
 
-  // The brass square rides 56% down the screen. A role is met once its top passes that line. A
-  // step's entry on a phone is met at half its height, where it joins the line.
+  // The brass square rides 56% down the screen. A role is met once its top passes that line. On
+  // phones, a note and a step's entry are met at half their height, where they join the line.
   const met = new IntersectionObserver(
-    (entries) => entries.forEach(({ target, isIntersecting, intersectionRatio }) => target.classList.toggle('met', target.matches('.entry') ? intersectionRatio >= 0.5 : isIntersecting)),
+    (entries) => entries.forEach(({ target, isIntersecting, intersectionRatio }) => target.classList.toggle('met', target.matches('.entry, .slip') ? intersectionRatio >= 0.5 : isIntersecting)),
     { rootMargin: '100000px 0px -44% 0px', threshold: [0, 0.5] },
   );
-  document.querySelectorAll('.role, .entry').forEach((el) => met.observe(el));
+  document.querySelectorAll('.role, .entry, .slip').forEach((el) => met.observe(el));
 }
