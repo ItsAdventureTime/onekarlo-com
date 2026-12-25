@@ -15,45 +15,90 @@ export function spot(el: HTMLElement): { x: number; y: number } {
 export function startReveal(): void {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
 
-  // The large headings are taken apart into words. The first one is already split in the page.
-  const headings = document.querySelectorAll<HTMLElement>('.band:not(#top) h2, .review h3');
+  // Headings light up word by word where they stand. The first one is already split in the page.
+  const headings = document.querySelectorAll<HTMLElement>('.band:not(#top) h2, .review h3, .proj h3, .more-head h3, .seat h3');
   headings.forEach((heading) => {
     const words = heading.textContent!.trim().split(/\s+/);
     heading.replaceChildren(
-      ...words.flatMap((word) => {
+      ...words.flatMap((word, i) => {
         const span = document.createElement('span');
         span.className = 'w';
         span.textContent = word;
+        span.style.setProperty('--i', String(i));
         return [span, ' '];
       }),
     );
     heading.classList.add('words');
   });
 
-  // Items in a group follow each other.
-  const groups = '.words, .drops, .chain, .asks ul, .mini-flow, .mini-chat, .mini-pipe, .mini-doc, .mini-lesson, .mini .checks, .route, .method, .relay ol, .slips, .strip';
-  document.querySelectorAll(groups).forEach((group) =>
-    [...group.children].filter((el) => !el.matches('.drops, .slips-title')).forEach((child, i) => (child as HTMLElement).style.setProperty('--i', String(i))),
+  const all = (selector: string) => [...document.querySelectorAll<HTMLElement>(selector)];
+  all('.head p, .proj-text > :not(h3), .sys > :not(.pic), .method li > *, .review p, .seat-text p, .role > :first-child, .lab-text p, .close .intro').forEach((el) => el.classList.add('calm'));
+  all('.shot, .pic, .mini, .demo, .route').forEach((el) => el.classList.add('panel'));
+  // Every part of a picture is a scene of its own, so nothing plays before it can be seen.
+  all('.chain, .bars, .trace-map, .board section, .levels, .next, .mini, .mini-flow, .route, .method li, .where, .match').forEach((el) => el.classList.add('scene'));
+
+  // On phones, each note that joins the line leaves its empty place behind.
+  const slips = all('.slip');
+  slips[0]?.before(
+    ...slips.map((slip) => {
+      const place = slip.cloneNode(true) as HTMLElement;
+      place.classList.add('place');
+      return place;
+    }),
   );
-  document.querySelectorAll('.board .job').forEach((el, i) => (el as HTMLElement).style.setProperty('--i', String(i)));
-  document.querySelectorAll('.mini-week b, .trace-map li, .levels td').forEach((el) => {
-    const i = el instanceof HTMLTableCellElement ? el.cellIndex : [...el.parentElement!.children].filter((x) => x.tagName === el.tagName).indexOf(el);
-    (el as HTMLElement).style.setProperty('--i', String(i));
+
+  // Items in a group follow each other.
+  const number = (el: Element, i: number, name = '--i') => (el as HTMLElement).style.setProperty(name, String(i));
+  all('.drops, .chain, .asks ul, .mini-flow, .mini-chat, .mini-pipe, .mini-doc, .mini-lesson, .checks, .route, .method, .relay ol, .slips, .strip, .where, .match').forEach((group) =>
+    [...group.children].filter((el) => !el.matches('.drops, .slips-title, .place')).forEach((el, i) => number(el, i)),
+  );
+  all('.board section').forEach((section, i) => {
+    number(section, i, '--s');
+    section.querySelectorAll('.job').forEach((job, j) => number(job, j));
+  });
+  all('.levels tbody tr').forEach((row, i) => number(row, i, '--r'));
+  all('.mini-week b, .trace-map li, .levels td').forEach((el) => {
+    number(el, el instanceof HTMLTableCellElement ? el.cellIndex : [...el.parentElement!.children].filter((x) => x.tagName === el.tagName).indexOf(el));
   });
 
   document.documentElement.classList.add('motion');
-  // What is below the screen is loose, and what has been passed stays joined up. The large top
-  // margin counts everything above as seen, for example after a jump.
-  const watch = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) entry.target.classList.remove('in');
-        else if (entry.intersectionRatio >= 0.4) entry.target.classList.add('in');
-      }
-    },
-    { rootMargin: '100000px 0px -6% 0px', threshold: [0, 0.41] },
+  // Words light up once, as they come onto the screen.
+  const read = new IntersectionObserver(
+    (entries) =>
+      entries.forEach(({ isIntersecting, target }) => {
+        if (!isIntersecting) return;
+        target.classList.add('in');
+        read.unobserve(target);
+      }),
+    { rootMargin: '100000px 0px 0px 0px' },
   );
-  document.querySelectorAll('.scene, .words').forEach((el) => watch.observe(el));
+  all('.words, .calm').forEach((el) => read.observe(el));
+
+  // Pictures below the screen are loose, and what has been passed stays joined up. A part
+  // starts when its top edge is on the screen, however tall it is, and only comes loose again
+  // once it has left. Waiting parts sit a little low, so on phones the edge itself is early
+  // enough. The large top margin counts everything above as seen, for example after a jump.
+  const parts = all('.scene, .panel');
+  const phone = matchMedia('(max-width: 859px), (max-height: 599px)').matches;
+  const enter = new IntersectionObserver((entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add('in')), {
+    rootMargin: `100000px 0px ${phone ? '0px' : '-6%'} 0px`,
+  });
+  const leave = new IntersectionObserver((entries) => entries.forEach((entry) => !entry.isIntersecting && entry.target.classList.remove('in')), {
+    rootMargin: '100000px 0px 80px 0px',
+  });
+  parts.forEach((el) => {
+    enter.observe(el);
+    leave.observe(el);
+  });
+
+  // The square on the opening line pulls to show it can move. Once someone scrolls, it is theirs.
+  const square = document.querySelector<HTMLElement>('.steps .rail b');
+  const settle = () => {
+    const from = getComputedStyle(square!).translate;
+    square!.getAnimations().forEach((move) => move.cancel());
+    if (from !== 'none') square!.animate([{ translate: from }, { translate: '0 0' }], { duration: 250, easing: 'ease-out' });
+  };
+  if (square) addEventListener('scroll', settle, { once: true, passive: true });
 
   // The van starts in the free place under Inspecting, wherever that is at this width.
   const van = document.querySelector<HTMLElement>('#van');
