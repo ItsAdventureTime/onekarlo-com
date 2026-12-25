@@ -2,7 +2,8 @@
    open (blue) = nobody has settled it yet, drawn as dots or dashes;
    brass = joined up and settled, drawn solid.
    Both themes are the same navy with pale text. Light is a clear step brighter, and dark is
-   close to black. The tracks that carry the lines are the deepest navy on a light page. */
+   close to black. On a light page the pictures and windows go the other way: they are the
+   deepest navy, with a pale frame, so they stand off the page. */
 
 :root {
   color-scheme: light dark;
@@ -11,9 +12,21 @@
   --desk: light-dark(#36568f, #172b52);
   --desk-ink: light-dark(#ffffff, #f1f5fb);
   --desk-soft: light-dark(#dbe5f7, #c0cce1);
-  --win: light-dark(#27437a, #0e1a32);
+  --page: light-dark(#27437a, #0e1a32);
+  --band: light-dark(#33528a, #182848);
+  --win: light-dark(#12234a, #0e1a32);
   --bar: light-dark(#3c5d99, #203358);
-  --panel: light-dark(#33528a, #182848);
+  --panel: light-dark(#12234a, #182848);
+  /* Boxes inside a picture, and the frame around it */
+  --tile: light-dark(#3158a0, #0e1a32);
+  --frame: light-dark(#86a9e6, transparent);
+  /* A loose note is pale blue on a light page, because nobody has joined it up yet */
+  --note: light-dark(#cfe0fc, #0e1a32);
+  --note-ink: light-dark(#0e1a30, #edf1f8);
+  --note-soft: light-dark(#3a5078, #b3c0d7);
+  --note-bar: light-dark(#a9c6f6, #203358);
+  --note-hair: light-dark(#7f9bcb, #314467);
+  --note-open: light-dark(#2f66bd, #93c1ff);
   --ink: light-dark(#f7faff, #edf1f8);
   --soft: light-dark(#d2def3, #b3c0d7);
   --rule: light-dark(#90a9d4, #7b8fb5);
@@ -23,16 +36,18 @@
   --brass: light-dark(#f7b83f, #f0b953);
   --wire: light-dark(#f7b83f, #f0b953);
   --wire-ink: light-dark(#ffcb66, #f0b953);
-  --wire-wash: light-dark(#4d5670, #352f22);
+  --wire-wash: light-dark(#3158a0, #352f22);
   --on-brass: #0e1a30;
   --brass-over: light-dark(#ffcd6b, #ffd07a);
   --open: light-dark(#b3d5ff, #93c1ff);
   --open-desk: light-dark(#b3d5ff, #9cc7ff);
   --on-open: light-dark(#0e1a30, #0e1a30);
   --rail: light-dark(#142a55, #2d4a82);
+  /* The same track inside a window, which is dark itself */
+  --rail-in: light-dark(#274b8c, #2d4a82);
   --rail-ink: #ffffff;
   --open-rail: light-dark(#a9cdff, #acd0ff);
-  --shade: light-dark(rgb(8 18 44 / 0.34), rgb(3 8 20 / 0.42));
+  --shade: light-dark(rgb(8 18 44 / 0.42), rgb(3 8 20 / 0.42));
 
   --display: 'Red Hat Display', 'Display Stand-in', 'Avenir Next', 'Segoe UI', sans-serif;
   --text: 'Red Hat Text', 'Text Stand-in', 'Avenir Next', 'Segoe UI', sans-serif;
@@ -73,7 +88,8 @@
 @media print {
   :root {
     color-scheme: light;
-    --desk: #ffffff; --win: #ffffff; --bar: #e6ebf3; --panel: #ffffff; --rail: #ffffff;
+    --desk: #ffffff; --page: #ffffff; --band: #ffffff; --win: #ffffff; --bar: #e6ebf3; --panel: #ffffff; --tile: #ffffff; --rail: #ffffff; --rail-in: #ffffff;
+    --frame: #ccd4e0; --note: #ffffff; --note-ink: #0e1a30; --note-soft: #445068; --note-bar: #e6ebf3; --note-hair: #ccd4e0; --note-open: #1a57b8;
     --ink: #0e1a30; --desk-ink: #0e1a30; --soft: #445068; --desk-soft: #445068;
     --rule: #76849a; --hair: #ccd4e0; --open: #1a57b8; --open-desk: #1a57b8; --on-open: #ffffff;
     --wire: #b07a10; --wire-ink: #7a5000; --wire-wash: #fbf3e0; --rail-ink: #0e1a30; --open-rail: #1a57b8;

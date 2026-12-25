@@ -35,7 +35,7 @@ export function startReveal(): void {
   all('.head p, .proj-text > :not(h3), .sys > :not(.pic), .method li > *, .review p, .seat-text p, .role > :first-child, .lab-text p, .close .intro').forEach((el) => el.classList.add('calm'));
   all('.shot, .pic, .mini, .demo, .route').forEach((el) => el.classList.add('panel'));
   // Every part of a picture is a scene of its own, so nothing plays before it can be seen.
-  all('.chain, .bars, .trace-map, .board section, .levels, .next, .mini, .mini-flow, .route, .method li, .where, .match li').forEach((el) => el.classList.add('scene'));
+  all('.chain, .bars, .trace-map, .board section, .said, .report, .mini, .mini-flow, .route, .method li, .where, .match li').forEach((el) => el.classList.add('scene'));
 
   // On phones, each note that joins the line leaves its empty place behind.
   const slips = all('.slip');
@@ -51,16 +51,15 @@ export function startReveal(): void {
 
   // Items in a group follow each other.
   const number = (el: Element, i: number, name = '--i') => (el as HTMLElement).style.setProperty(name, String(i));
-  all('.drops, .chain, .asks ul, .mini-flow, .mini-chat, .mini-pipe, .mini-doc, .mini-lesson, .checks, .route, .method, .relay ol, .slips, .strip, .where, .match').forEach((group) =>
+  all('.drops, .chain, .asks ul, .mini-flow, .mini-chat, .mini-pipe, .mini-doc, .mini-lesson, .checks, .route, .method, .relay ol, .slips, .strip, .where, .match, .report').forEach((group) =>
     [...group.children].filter((el) => !el.matches('.drops, .slips-title, .place')).forEach((el, i) => number(el, i)),
   );
   all('.board section').forEach((section, i) => {
     number(section, i, '--s');
     section.querySelectorAll('.job').forEach((job, j) => number(job, j));
   });
-  all('.levels tbody tr').forEach((row, i) => number(row, i, '--r'));
-  all('.mini-week b, .trace-map li, .levels td').forEach((el) => {
-    number(el, el instanceof HTMLTableCellElement ? el.cellIndex : [...el.parentElement!.children].filter((x) => x.tagName === el.tagName).indexOf(el));
+  all('.mini-week b, .trace-map li').forEach((el) => {
+    number(el, [...el.parentElement!.children].filter((x) => x.tagName === el.tagName).indexOf(el));
   });
 
   document.documentElement.classList.add('motion');

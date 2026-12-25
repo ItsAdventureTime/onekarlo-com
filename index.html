@@ -128,7 +128,7 @@
             <li><a href="#p1">What did that job cost?</a></li>
             <li><a href="#p2">Who got that batch?</a></li>
             <li><a href="#p3">Is my car ready yet?</a></li>
-            <li><a href="#p4">Is the training working?</a></li>
+            <li><a href="#p4">What should we teach next?</a></li>
             <li><a href="#more">Something else</a></li>
           </ul>
         </nav>
@@ -225,31 +225,31 @@
 
         <article class="proj flip" aria-labelledby="p4">
           <div class="proj-text">
-            <h3 id="p4">A language program that uses its own feedback</h3>
-            <p class="fit"><span>You’d want this if</span> your team goes to class every week and nobody can say what got better.</p>
+            <h3 id="p4">A class report written from the transcript</h3>
+            <p class="fit"><span>You’d want this if</span> every class leaves you with feedback, homework and the next lesson still to write.</p>
             <dl class="why">
-            <div><dt>The problem</dt><dd>Learners and teachers had no consistent way to connect feedback, practice and progress.</dd></div>
-            <div><dt>What I built</dt><dd>A program where a speaking or writing assessment decides the next practice activity. Teachers follow the same steps, even when they work remotely.</dd></div>
+            <div><dt>The problem</dt><dd>Good feedback takes time. Someone has to go back through the class, find the mistakes and work out what comes next.</dd></div>
+            <div><dt>What I built</dt><dd>One detailed AI prompt that works like an agent. I tell it about the student and upload the class transcripts, and it writes the whole report. It even writes the prompt for the next lesson’s slides.</dd></div>
             </dl>
             <details class="how">
               <summary>How it works</summary>
-              <ul class="facts"><li>Skills are scored against CEFR, a common scale for language levels.</li><li>New teachers start with written procedures.</li><li>Progress is tracked across learning cycles.</li></ul>
+              <ul class="facts"><li>It starts with the student: age, location, school level, English level, goal and the weak spots from our first lesson.</li><li>The report covers how the class went, mispronounced words, words to practice and sentences with grammar mistakes.</li><li>It adds practice for the days between classes, plus what to teach and prepare next.</li><li>The slide prompt goes into Gamma, which makes the slides.</li><li>It follows US or UK English, whichever the student prefers. Most references come from Oxford, Cambridge and online institutions.</li></ul>
             </details>
-            <p class="stack">Curriculum, scoring guides, teacher onboarding, progress reviews</p>
+            <p class="stack">Prompt design, AI agents, class transcripts, Gamma</p>
           </div>
           <figure class="shot">
-            <table class="levels">
-              <caption>Speaking assessment</caption>
-              <thead><tr><th scope="col">Skill</th><th scope="col">A1</th><th scope="col">A2</th><th scope="col">B1</th><th scope="col">B2</th><th scope="col">C1</th><th scope="col">C2</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Vocabulary</th><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"><span class="sr">Current level</span></td><td></td><td></td></tr>
-                <tr><th scope="row">Fluency</th><td class="f"></td><td class="f"></td><td class="f"><span class="sr">Current level</span></td><td></td><td></td><td></td></tr>
-                <tr class="low"><th scope="row">Grammar</th><td class="f"></td><td class="f"><span class="sr">Current level, the lowest skill</span></td><td></td><td></td><td></td><td></td></tr>
-                <tr><th scope="row">Pronunciation</th><td class="f"></td><td class="f"></td><td class="f"><span class="sr">Current level</span></td><td></td><td></td><td></td></tr>
-              </tbody>
-            </table>
-            <p class="next"><strong>Next lesson:</strong> tell a story about last weekend, using the past tense.</p>
-            <figcaption>Grammar has the lowest score, so the next lesson practices grammar.</figcaption>
+            <div class="said">
+              <p class="col">Class transcript</p>
+              <blockquote>Last weekend I <mark>go</mark> to the beach. The hotel was very <mark>comfortable</mark>.</blockquote>
+            </div>
+            <dl class="report">
+              <div><dt>How it went</dt><dd>Good detail. The past tense needs work.</dd></div>
+              <div><dt>Sentence to fix</dt><dd>Last weekend I <b>went</b> to the beach.</dd></div>
+              <div><dt>Pronunciation</dt><dd>comfortable</dd></div>
+              <div><dt>Before next class</dt><dd>Write five sentences about last weekend.</dd></div>
+              <div><dt>Next lesson</dt><dd>Tell a story in the past tense. Slide prompt included.</dd></div>
+            </dl>
+            <figcaption>One wrong verb turns into a correction, some practice and a plan for the next lesson.</figcaption>
           </figure>
         </article>
 
