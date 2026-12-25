@@ -34,7 +34,9 @@ Otherwise choose a sensible default and tell me.
 - Answer in this order: who or what this is, what problem it solves, what to do next.
 - Use the visitor's own questions, three at most, one per line.
 - One main button, visible without scrolling at 1366x680 and 360x800.
-- Let the next section peek in, so it's clear the page continues.
+- Give the opening the whole first screen on desktop. Show that the page continues with a
+  scroll cue or a line that runs off the edge, not by squeezing in the next heading.
+- On phones, start the title right under the menu. No gap that grows with the screen.
 
 ## Words
 - Write like a person talking across a table: natural, encouraging, specific.
