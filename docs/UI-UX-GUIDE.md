@@ -6,15 +6,20 @@ The rules for layout, color, motion and interaction. For the words, see the
 ## Layout
 
 - The page is one guided read from top to bottom: a sample job, the real systems, how
-  the work gets done, past roles, the homelab and contact.
+  the work gets done, past roles, the homelab, the unfinished project and contact.
 - The first screen must not look finished. The opening text stops short of the fold, so
-  the dotted line, its label and the next heading are already in view. On phones the
-  title of the scattered notes does that job.
+  the dotted line, its label and the next heading are already in view. On phones the line,
+  its label and the first notes do that job.
 - Pin the job record only where it fits beside the steps, from 860 pixels wide and 600
-  high. On phones nothing is pinned except the thin progress strip, so no picture can
-  cover the words. The menu bar is pinned from 720 pixels wide and 600 high.
+  high. Any smaller window gets the phone layout, including a phone held sideways. Nothing
+  is pinned there except the progress strip, so no picture can cover the words. The menu
+  bar is pinned from 720 pixels wide and 600 high.
 - On phones, leave at least 20 pixels between the progress strip and the name in the menu.
-- Each section is a full-width band with one idea. Navy bands open and close the page.
+- Each section is a full-width band with one idea. The strongest band color opens and closes
+  the page.
+- The page grows with the window, up to 1800 pixels, so a large monitor isn't mostly margin.
+- The strip along the top and the line at the left are the same track: 28 pixels wide, or 20
+  on phones, with a thick brass line inside. Use `--track` and `--line` for any new one.
 - Only the sample job sits in a window. Pictures elsewhere use a plain panel.
 - A project puts the text on one side and the picture on the other, and the sides swap
   from one project to the next. Never leave a heading alone beside an empty column.
@@ -24,42 +29,47 @@ The rules for layout, color, motion and interaction. For the words, see the
   The questions at the top of the work section jump to the matching project.
 - Keep paragraphs near 65 characters per line.
 - Collapse columns before text or controls become cramped.
-- Leave more space between sections than between items in one section.
+- Leave more space between sections than between items in one section. The top of the next
+  section should show before the last one is finished.
+- The menu has room for five links from 1100 pixels wide. Below that, the last one is left out.
 
 ## Color
 
-Tokens live in `src/styles/tokens.css`. Both themes are navy:
+Tokens live in `src/styles/tokens.css`:
 
-- **Light** has bright navy bands with deep navy between them.
-- **Dark** is close to black, with bands and panels just light enough to stand apart.
+- **Light** is pale blue with navy text. The bands are a stronger pale blue than the page.
+- **Dark** is navy with pale text. Its bands and panels are light enough to stand apart.
 
 A visitor should be able to tell them apart at a glance. Blue and brass keep their
-meaning in both, and they are slightly calmer in dark so they don't glare.
+meaning in both. The tracks that carry the lines are navy in both, so brass looks the same
+where it matters most.
 
 | Color | What it means | How to draw it |
 | --- | --- | --- |
 | Blue | Still open: a visitor's question, a loose note, a missing part, a cost over plan, an AI suggestion waiting for a person | Dots or dashes where the shape allows |
-| Brass | Settled and joined up | Solid, and always on navy |
+| Brass | Settled and joined up | Solid |
 
 - When something gets settled, its blue turns brass. A short key explains this in the
   opening and again beside the five systems.
 - In the picture of how AI is used, the dotted blue arches are AI models at work and the
   solid brass line is Juan Karlo deciding. Every arch comes back down to that line.
-- The brighter navy fills the opening, the method and the contact bands. The deeper navy
-  carries the rest, and picture panels sit one step above it.
-- Brass never sits on white. Print is the one place with a white background, and its
-  colors are at the end of `tokens.css`.
+- Bright brass is too weak on a pale background, so there are three. `--brass` fills shapes
+  and draws on the navy tracks. `--wire` is for lines and borders on a plain background, and
+  `--wire-ink` is for words.
+- Print has its own colors at the end of `tokens.css`.
 - Give every button its own background, or `none`. Otherwise the browser picks a gray.
 - A color change also goes into `public/404.html`, the two `theme-color` tags in
   `index.html`, `src/theme.ts` and the share image.
 - The main button is brass where it is the next step along the line. The keyboard focus
-  ring outside the brighter navy bands is the one other use of blue.
+  ring is the one other use of blue.
 - Don't use brass or blue as decoration, and never let color carry meaning alone.
 
 ## Interaction
 
 - Use real buttons and links for actions.
-- Keep `aria-pressed` accurate on the lot and payment rule buttons.
+- Keep `aria-pressed` accurate on the lot, payment rule and job match buttons.
+- In the job match, pressing something you can show answers one line of the job. It never
+  adds up to a score. The live region reads out only what is still worth asking about.
 - In the four AI decisions, a poor choice explains itself and stays put. Only a sound one
   moves on, and focus goes to the next heading. The last decision counts only after the
   visitor has seen a payment go through.
@@ -74,7 +84,7 @@ meaning in both, and they are slightly calmer in dark so they don't glare.
 The baseline is [WCAG 2.2](https://www.w3.org/TR/WCAG22/) at level AA.
 
 - Contrast is at least 4.5:1 for body text and 3:1 for controls and large text. Aim for
-  7:1 on small text, because every background is dark.
+  7:1 on small text.
 - Touch targets are at least 44 by 44 pixels. That is larger than the
   [AA minimum](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum) of 24.
 - Focus is visible in both themes.
@@ -92,7 +102,8 @@ the joining. Four rules follow from it.
 2. A line draws at a steady speed, and each thing lights up as the line reaches it.
 3. Anything that moves starts where it was and ends where it belongs. The van leaves a real
    gap under Inspecting, and each note travels to its own row in the record.
-4. The reading text stays still. Large headings are the only words that move.
+4. Words don't move. A heading or paragraph lights up once, where it stands, as it comes onto
+   the screen. It is never dim while it waits, and it doesn't replay.
 
 Effects follow causes. The stock count drops when the item leaves the shelf, and the sold
 count rises when it lands.
@@ -106,14 +117,15 @@ The opening is the main event, and everything after it is quieter:
   row after another when it is reached.
 - **Both:** the record stays unfinished until the visitor answers the AI suggestion.
 
-Large headings start as loose blue words and settle into a sentence. The closing question
-asks about a mess, so its words start further apart.
+The unfinished project has a line of its own. It runs as far as the work got, the square
+stops there and pulls forward twice, and the rest stays dots.
 
 | What moves | How long |
 | --- | --- |
 | A button or switch answering a press | 0.1 to 0.16 s |
 | A state change, or details opening | 0.2 to 0.5 s |
-| A word, card or box settling | 0.6 to 0.9 s |
+| Words lighting up | 0.45 to 0.6 s |
+| A card or box settling | 0.45 to 0.7 s |
 | A note traveling to its row | 0.8 s |
 | One stop along a line | 0.2 s (`--beat`) |
 | A whole picture | 1 to 2.5 s |
@@ -124,14 +136,18 @@ asks about a mess, so its words start further apart.
 - `--join` is for loose pieces settling, `--ease` for small things that appear, `--move`
   for things that travel, and `linear` for lines.
 - Scrolling belongs to the visitor. Never change its speed, direction or stops.
-- A picture starts when about 40% of it is in view. The five small pictures wait on their
-  first frame until 60%, and replay when tapped or pointed at.
-- The square on the opening line tugs down twice, then waits. Nothing loops or bounces.
-- A line ends at its last marker, never partway down an empty screen. It fades out where it
-  goes under the strip.
+- A picture starts as soon as its top edge is on the screen, and on wide screens a little
+  after that. Each part of a tall picture starts on its own. Waiting for half of a picture to
+  show made everything look late on phones.
+- The five small pictures start at 10% on phones and 30% on wide screens. They replay when
+  tapped or pointed at.
+- The square on the opening line pulls down to show it can move. It stops at the first
+  scroll. Nothing loops.
+- A line ends at its last marker, never partway down an empty screen.
 - Changing the theme spreads the new colors from the button in a growing square.
-- Loose pieces tilt a few degrees at most, and full-width boxes less than one. They must
-  stay readable while they wait.
+- Loose pieces tilt a few degrees at most, and must stay readable while they wait.
+- When a note leaves its place on a phone, a pale outline stays behind, so the page doesn't
+  show an empty gap.
 - Reveal a box with `clip-path` when it holds words. Scaling it would stretch them.
 - Prefer `transform`, `opacity` and small `clip-path` areas. Never animate size or
   position properties that move other things.
@@ -140,16 +156,19 @@ The dots, the square that runs along the line and the blocks that clear when a s
 details open are small arcade touches. Don't add game characters, names, logos or mazes.
 
 With `prefers-reduced-motion: reduce`, nothing travels. Colors and short fades stay,
-because they show what changed. Headings and pictures are already in place, and the strip
-is hidden. The sample job still changes with each step.
+because they show what changed. Pictures are already joined up. The strip still follows the
+scrolling, and the sample job still changes with each step.
 
 ## Building it
 
 - Keep the first screen static so it doesn't wait for a script.
 - Set a picture to its starting state only after the script has started.
 - Start steps and pictures with `IntersectionObserver`. The squares beside the steps and
-  the roles use `position: sticky`, so those lines need no script. The strip and the notes on
-  phones use CSS scroll timelines inside `@supports`, and other browsers leave them out.
+  the roles use `position: sticky`, so those lines need no script. The strip uses a CSS
+  scroll timeline where there is one and `startStrip` where there isn't. The notes on phones
+  need the timeline, and stay in place without it.
+- A new picture joins the motion through the lists at the top of `startReveal`. A new section
+  also needs a height guess, `--tall`, in `src/styles/main.css`.
 - Give an observer's margin as a share of the screen, not in pixels. A phone's screen grows
   when the address bar hides, and a fixed margin then fires at the wrong moment.
 - `offsetLeft` and `offsetTop` ignore transforms. Use `spot` in `src/reveal.ts` to measure
@@ -170,7 +189,8 @@ is hidden. The sample job still changes with each step.
       clearly different.
 - [ ] A printed page has dark text on white.
 - [ ] The layout reflows at 320 pixels without horizontal scrolling.
-- [ ] The job steps, AI question, lot trace and four AI decisions work with a keyboard.
+- [ ] The job steps, AI question, lot trace, four AI decisions and job match work with a
+      keyboard.
 - [ ] The sample job runs forward and backward.
 - [ ] On a phone, scroll the whole page down and back up. Nothing covers the words, and
       every button in the record can be tapped.
@@ -178,9 +198,10 @@ is hidden. The sample job still changes with each step.
       past roles shows, and switching lots leaves nothing behind.
 - [ ] A link to a section, such as `/#how`, opens at that section.
 - [ ] The first screen shows that the page continues, at phone and desktop sizes.
-- [ ] On a phone and on a desktop, the headings, notes and pictures visibly settle at normal
-      scrolling speed, and do it again after scrolling back up.
-- [ ] Reduced motion shows every state, and nothing travels.
+- [ ] On a phone and on a desktop, the notes and pictures visibly join up at normal scrolling
+      speed, and do it again after scrolling back up. The words stay where they are.
+- [ ] Both yellow lines are easy to see, and the left one shows from its very start.
+- [ ] Reduced motion shows every state, and nothing travels except the strip.
 - [ ] The page is readable with JavaScript turned off.
 - [ ] The built files contain no readable email address.
 - [ ] New copy follows the content guide.

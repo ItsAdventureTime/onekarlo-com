@@ -3,10 +3,10 @@
 The portfolio of Juan Karlo de Guzman, a full-stack product engineer. Live at
 [onekarlo.com](https://onekarlo.com).
 
-It opens with one made-up repair job. As you scroll, four scattered notes join up into
-a single record, and the rest of the page follows from that: real projects, how the
-work gets done, past roles and the homelab. Client names stay off the site, so every
-screen on the page is redrawn with made-up data.
+It opens with one made-up repair job. As you scroll, four scattered notes join up into a
+single record, and the rest of the page follows from that: real projects, how the work gets
+done, past roles, the homelab and a personal project that is still on hold. Client names
+stay off the site, so every screen on the page is redrawn with made-up data.
 
 It's one static page in HTML, TypeScript and CSS, built with Vite. There is no
 framework, and nothing loads from other sites. All the text is in `index.html`, so the
@@ -30,9 +30,9 @@ finished site to `dist/`.
 | --- | --- |
 | `index.html` | All the text and markup |
 | `src/story.ts` | The opening, where four notes become one record |
-| `src/small.ts` | The lot trace, the four AI decisions, the small pictures, the hidden email |
-| `src/reveal.ts` | Headings and pictures that settle into place when you reach them |
-| `src/theme.ts`, `public/theme.js` | The light and dark versions, both navy |
+| `src/small.ts` | The lot trace, the four AI decisions, the job match, the small pictures, the hidden email |
+| `src/reveal.ts` | Pictures that join up, and words that light up, when you reach them |
+| `src/theme.ts`, `public/theme.js` | The light and dark versions |
 | `src/styles/` | Color tokens, layout and components |
 | `public/` | Fonts, share image, 404 page and security headers |
 
