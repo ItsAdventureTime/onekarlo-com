@@ -10,8 +10,8 @@ The rules for layout, color, motion and interaction. For the words, see the
 - The first screen must not look finished. The opening text stops short of the fold, so
   the dotted line, its label and the next heading are already in view. On phones the line
   and the top of the next heading do that job.
-- On phones, give each screen one idea. The first holds the name, the menu, the headline, the
-  introduction and one button. The notes get a screen of their own, and so does each step.
+- On phones, give each screen one idea. The first holds the name, the menu, the title, the
+  headline, the introduction and one button. The notes get a screen of their own, and so does each step.
   Don't shrink the wide layout to fit.
 - Pin the job record only where it fits beside the steps, from 860 pixels wide and 600
   high. Any smaller window gets the phone layout, including a phone held sideways. Nothing
@@ -73,6 +73,8 @@ in both. Inside a window they use `--rail-in`.
 
 - When something gets settled, its blue turns brass. A short key explains this in the
   opening and again beside the five systems.
+- On the first screen the title is brass, because that part is settled. The three questions
+  under the headline are blue, because nobody has answered them yet.
 - In the picture of how AI is used, the dotted blue arches are AI models at work and the
   solid brass line is Juan Karlo deciding. Every arch comes back down to that line.
 - There are three brass tokens. `--brass` fills shapes and draws on the tracks. `--wire` is for

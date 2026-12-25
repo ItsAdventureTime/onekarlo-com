@@ -1,6 +1,7 @@
 # onekarlo.com
 
-The portfolio of Juan Karlo de Guzman, who connects the dots and then builds what's missing.
+The portfolio of Juan Karlo de Guzman, a full-stack product engineer who connects the dots,
+then builds what's missing.
 Live at [onekarlo.com](https://onekarlo.com).
 
 It opens with one made-up repair job. As you scroll, four scattered notes join up into a

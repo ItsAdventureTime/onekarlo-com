@@ -18,8 +18,17 @@ only helps someone guess who the client was, take it out.
 
 ## The message
 
-Juan Karlo connects the dots, then builds what's missing. Software is one of the things they
-do, so don't open with a job title such as "full-stack engineer". Three ideas carry the page:
+The first screen answers three things in this order:
+
+1. **What they do.** "Full-stack product engineer", right above the headline. The title, the
+   search description, the share picture and the last role all use the same words.
+2. **What they solve.** Three questions a business owner would really ask, such as "Did that
+   job make money?" Keep them short and general, so they never point to one client.
+3. **Where they come from.** Virtual assistant work is the foundation. Say "foundation", not
+   "first job", so it matches the full timeline.
+
+The headline stays "I connect the dots, then build what's missing." Three ideas carry the rest
+of the page:
 
 - **Many roles.** Teaching, legal work, support, coordination and engineering all count. Name
   the real roles instead of writing "multi-skilled" or "multi-talented".
@@ -46,6 +55,16 @@ new.
 - Say so when an example is made up.
 - Use the full name, Juan Karlo de Guzman, or just Juan Karlo.
 - Read new text aloud before publishing it. If it sounds like a pitch, rewrite it.
+
+## Past roles
+
+- The list opens with virtual assistant, marked "My foundation", and ends with full-stack
+  product engineer, marked "What I do now". The roles between them run forward in time, and
+  a new one goes just before the last.
+- Use the titles from LinkedIn. Virtual assistant and executive assistant are two different
+  roles, years apart, so keep both.
+- One or two sentences each: what they did, for whom, and nothing about results.
+- Leave out dates and employers. The link to LinkedIn covers those.
 
 ## Projects
 
