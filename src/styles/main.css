@@ -60,6 +60,12 @@ a { color: inherit; }
 .menubar nav { display: flex; gap: 30px; }
 .menubar nav a { font-weight: 600; white-space: nowrap; text-decoration: none; padding: 10px 0; }
 .menubar nav a:hover, .menubar nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--wire); text-decoration-thickness: 3px; text-underline-offset: 7px; }
+/* The way to the end of the page, and back once you're there */
+.jump { display: flex; align-items: center; gap: 7px; min-height: 44px; font-weight: 600; white-space: nowrap; text-decoration: none; }
+.jump span { min-width: 7.1em; }
+.jump:hover span { text-decoration: underline; text-decoration-color: var(--wire); text-decoration-thickness: 3px; text-underline-offset: 7px; }
+.jump svg { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: rotate 0.25s var(--move); }
+.jump[href='#top'] svg { rotate: 180deg; }
 .theme { display: grid; place-items: center; width: 44px; height: 44px; background: none; border: 0; border-radius: 8px; color: var(--desk-ink); }
 .theme:hover { background: color-mix(in srgb, var(--desk-ink) 16%, transparent); }
 .theme svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -108,8 +114,11 @@ main { position: relative; overflow-x: clip; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
 .foot { background: var(--desk); color: var(--desk-soft); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 18px max(var(--edge), calc((100vw - var(--wrap)) / 2 + var(--edge))) 20px; font-size: 1rem; }
 
+.foot .up { display: none; }
+
 /* The guided opening: the words scroll, the record stays and changes */
-#top { --top: calc(18px + clamp(28px, 5svh, 60px)); padding-block: 0; }
+/* A link to it goes all the way up, past the menu */
+#top { scroll-margin-top: 100svh; --top: calc(18px + clamp(28px, 5svh, 60px)); padding-block: 0; }
 .scrolly { position: relative; display: grid; padding-left: calc(var(--edge) + var(--lane)); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(40px, 6vw, 100px); }
 /* The opening has the first screen to itself. The cue and the two colors sit at the bottom of
    it, and the first step waits below. */
@@ -167,9 +176,9 @@ html:not(.js) .cue { display: none; }
 .step strong { color: var(--desk-ink); }
 
 .close { padding-block: clamp(64px, 5.6vw, 104px) clamp(40px, 3.4vw, 60px); }
-.close .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 34px 70px; align-items: end; }
+.close .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 44px 70px; align-items: end; }
 .close h2 { font-size: clamp(2.6rem, 6vw, 5.8rem); font-weight: 900; letter-spacing: -0.03em; line-height: 0.98; }
-.close .actions { margin-top: 28px; }
+.close .actions { grid-column: 1 / -1; gap: 14px; }
 
 /* Sections below the opening are drawn after it. main.ts turns this off as soon as the
    browser has a free moment, so nothing is left to do while someone scrolls. */
@@ -190,6 +199,12 @@ html:not(.js) .cue { display: none; }
 @media (max-width: 1099px) {
   .wide { display: none; }
   .menubar, .menubar nav { gap: 15px; }
+}
+@media (max-width: 1279px) {
+  /* Only the arrow is left. Screen readers still get the words. */
+  .jump { justify-content: center; width: 44px; border-radius: 8px; }
+  .jump:hover { background: color-mix(in srgb, var(--desk-ink) 16%, transparent); }
+  .jump span { position: absolute; width: 1px; min-width: 0; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 
 /* Phones and small tablets. Nothing is pinned here, so a picture can never cover the words.
@@ -218,6 +233,9 @@ html:not(.js) .cue { display: none; }
   .steps .rail, .roles-line .rail, .step:last-child::after { display: none; }
   main .wrap { padding-left: calc(var(--edge) + var(--lane)); }
   .rail b { border-radius: 6px; }
+  .close .actions { gap: 12px 10px; }
+  .github { width: 103px; height: 24px; }
+  .close .btn { min-height: 56px; padding: 10px 12px; font-size: 1.2rem; }
   .steps { --mark: calc(52px + clamp(1.9rem, 3vw, 3.2rem) * 0.53 - var(--track) / 2); }
   .step::before { border-width: 5px; border-radius: 6px; }
 }
@@ -225,7 +243,8 @@ html:not(.js) .cue { display: none; }
 @media (max-width: 719px) {
   html { scroll-padding-top: 56px; }
   /* The strip takes the first 24px. The rest is room for the name to breathe. */
-  .menubar { position: static; height: auto; flex-wrap: wrap; gap: 8px 10px; padding-block: 46px 4px; }
+  .menubar { position: static; height: auto; flex-wrap: wrap; gap: 8px 0; padding-block: 46px 4px; }
+  .menubar .btn { padding-inline: 10px; }
   .menubar nav { order: 5; width: 100%; justify-content: space-between; gap: 8px; }
   .menubar nav a { font-size: 1rem; padding: 10px 0; }
   /* The title starts right under the menu, and the edge of the mess shows below the button */
@@ -235,12 +254,14 @@ html:not(.js) .cue { display: none; }
 }
 
 @media (max-width: 359px) {
-  .menubar { column-gap: 4px; }
   .lead { gap: 18px; padding-top: 18px; }
   .lead h1 { font-size: 1.95rem; }
   .trade { font-size: 1.15rem; }
   .asked { font-size: 1.18rem; }
-  .menubar .btn { padding-inline: 10px; font-size: 1rem; }
+  .menubar .brand { font-size: 1.05rem; }
+  .menubar .btn { padding-inline: 6px; font-size: 1rem; }
+  .close .btn { padding-inline: 8px; font-size: 1.05rem; }
+  .github { width: 90px; height: 21px; }
   .menubar nav { gap: 4px; }
   .menubar nav a { font-size: 0.86rem; padding: 12px 0; white-space: nowrap; }
 }
@@ -263,6 +284,11 @@ html:not(.js) .cue { display: none; }
    screen, as far from the edges as the line, and the shadow fills the space around it. */
 @media (max-width: 719px), (max-height: 599px) {
   .progress { --in: 8px; inset: var(--in) var(--in) auto; z-index: 21; height: 16px; border-radius: 8px 8px 8px 0; background-size: 22px 16px; box-shadow: 0 calc(var(--in) * -1) 0 var(--in) var(--desk); }
+  /* LinkedIn takes a line, and the other two share the next one */
+  .close .btn { flex: 1 1 auto; }
+  .close .btn:first-child, .gate { flex-basis: 100%; }
+  /* The menu is out of sight down here, so the way back sits in the footer */
+  .foot .up { display: inline-flex; align-items: center; min-height: 44px; }
   .menubar, .foot { padding-left: calc(max(0px, (100% - var(--wrap)) / 2) + var(--edge) + var(--lane)); }
 }
 

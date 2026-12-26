@@ -41,3 +41,6 @@ skills-lock.json
 /deploy.sh
 /quadlet/
 /scripts/
+
+# Local keys for the email check
+.dev.vars*
