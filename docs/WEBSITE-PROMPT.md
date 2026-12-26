@@ -74,6 +74,9 @@ Otherwise choose a sensible default and tell me.
 - Meet WCAG 2.2 AA: contrast of 4.5:1 for text and 3:1 for large text and controls, full
   keyboard use, and visible focus that a sticky bar never hides.
 - Aim for LCP under 2.5 s, INP under 200 ms and CLS under 0.1 on phones.
+- Keep the email address on the server. Show it only after a bot check that the server
+  confirms, and load that check only when someone presses the button.
+- On a long page, add a link to the bottom that turns into "Back to top" once you're there.
 - Host fonts yourself, trimmed, as WOFF2. Give images a size. No third-party scripts unless
   I ask.
 - Include a title, description, share picture, icon, 404 page and security headers.

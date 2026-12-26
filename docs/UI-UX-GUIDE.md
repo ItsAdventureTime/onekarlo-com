@@ -105,9 +105,21 @@ in both. Inside a window they use `--rail-in`.
   visitor has seen a payment go through.
 - Keep the job steps as ordinary text that reads in order. The live region announces
   only the cost line when it changes.
-- The email address is never in the HTML, or in readable form in a script. `startMail` in
-  `src/small.ts` puts it together after a real click or key press. Without JavaScript,
-  visitors still have the LinkedIn link.
+- The email address is never in the HTML or in a script. "Show my email" starts a Cloudflare
+  Turnstile check in place, with no pop-up, and the Worker sends the address once it passes.
+  Without JavaScript, visitors still have the LinkedIn link.
+- While the check runs, the button has blue dots around it. The address that replaces it has
+  a brass edge, because it's settled.
+- A failed check says what happened and what to do, and the button works again.
+- The three ways to get in touch sit on one line, all the same height. LinkedIn is the main
+  one, in brass. On phones it takes the first line, and GitHub and the email share the next.
+- GitHub is shown with its own logo and name, white on navy. Its
+  [brand rules](https://brand.github.com/foundations/logo) don't allow other colors, effects
+  or changes to the shape.
+- The link beside the menu goes to the bottom of the page. At the bottom it turns into "Back
+  to top". Where the menu scrolls away, as on phones, the footer has that link instead.
+- Below 1280 pixels wide the menu has room for its arrow only. Screen readers still get the
+  words.
 
 ## Accessibility
 
@@ -268,6 +280,11 @@ scrolling, and the sample job still changes with each step.
 - [ ] Reduced motion shows every state, and nothing travels except the strip and the
       square on the line.
 - [ ] The page is readable with JavaScript turned off.
-- [ ] The built files contain no readable email address.
+- [ ] The built files contain no email address, readable or scrambled.
+- [ ] "Show my email" shows the address after the check, and Copy copies it. With the check
+      blocked, it explains what to do.
+- [ ] The menu link reaches the very bottom, changes there, and leads back to the very top.
+      On phones the footer link does the second half.
+- [ ] Nothing loads from another site before "Show my email" is pressed.
 - [ ] New copy follows the content guide.
 - [ ] `npm run build` passes.

@@ -10,8 +10,9 @@ done, past roles, the homelab and a personal project that is still on hold. Clie
 stay off the site, so every screen on the page is redrawn with made-up data.
 
 It's one static page in HTML, TypeScript and CSS, built with Vite. There is no
-framework, and nothing loads from other sites. All the text is in `index.html`, so the
-page still reads properly with JavaScript turned off.
+framework, and nothing loads from other sites until someone asks for the email address.
+All the text is in `index.html`, so the page still reads properly with JavaScript turned
+off.
 
 ## Run it
 
@@ -31,7 +32,8 @@ finished site to `dist/`.
 | --- | --- |
 | `index.html` | All the text and markup |
 | `src/story.ts` | The opening, where four notes become one record |
-| `src/small.ts` | The lot trace, the four AI decisions, the job match, the small pictures, the panels that slide open, the hidden email |
+| `src/small.ts` | The lot trace, the four AI decisions, the job match, the small pictures, the panels that slide open, the bottom and top link |
+| `src/mail.ts`, `worker/index.ts` | The email button, and the check that has to pass before the address is sent |
 | `src/reveal.ts` | Pictures that join up, and words that light up, when you reach them |
 | `src/theme.ts`, `public/theme.js` | The light and dark versions |
 | `src/styles/` | Color tokens, layout and components |
@@ -49,7 +51,8 @@ finished site to `dist/`.
 Cloudflare builds and publishes every push to `main` as
 [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/).
 The "Workers Builds" check on each commit shows whether that worked.
-`wrangler.jsonc` has the settings.
+`wrangler.jsonc` has the settings. The email button also needs
+[three secrets](ARCHITECTURE.md#turning-on-the-email-check) in the Cloudflare dashboard.
 
 ## Questions
 
