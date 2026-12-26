@@ -1,11 +1,17 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "onekarlo-com",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-08-31",
   "workers_dev": false,
   "preview_urls": true,
+  // Keeps what was added in the dashboard. The email check needs three secrets, see ARCHITECTURE.md
+  "keep_vars": true,
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Files are served without the script. Only the email check needs it.
+    "run_worker_first": ["/api/*"]
   }
 }

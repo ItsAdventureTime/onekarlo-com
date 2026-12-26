@@ -183,33 +183,32 @@ export function startStrip(): void {
   draw();
 }
 
-// The address is only put together after a real click or key press, so programs that
-// collect addresses from pages find nothing.
-const ADDRESS = [94, 65, 65, 83, 125, 45, 41, 41, 58, 55, 41, 12, 10, 68, 12, 27, 20];
-export function startMail(): void {
-  const holder = document.querySelector<HTMLElement>('#mail');
-  holder?.querySelector('button')?.addEventListener('click', (event) => {
-    if (!event.isTrusted) return;
-    const address = String.fromCharCode(...ADDRESS.map((code, i) => code ^ (41 + i * 5)));
-    const link = document.createElement('a');
-    link.className = 'link';
-    link.href = `mailto:${address}`;
-    link.textContent = address;
-    const copy = document.createElement('button');
-    copy.type = 'button';
-    copy.className = 'link';
-    copy.textContent = 'Copy';
-    copy.addEventListener('click', () =>
-      navigator.clipboard.writeText(address).then(
-        () => (copy.textContent = 'Copied'),
-        () => (copy.textContent = 'Select it to copy'),
-      ),
+// The link in the menu goes to the end of the page. Once there, it leads back to the top.
+export function startJump(): void {
+  const jump = document.querySelector<HTMLAnchorElement>('#jump');
+  const end = document.querySelector('#end');
+  if (!jump || !end || !('IntersectionObserver' in window)) return;
+  const label = jump.querySelector('span')!;
+  new IntersectionObserver(
+    ([entry]) => {
+      const there = entry.intersectionRatio > 0.5;
+      jump.setAttribute('href', there ? '#top' : '#end');
+      label.textContent = there ? 'Back to top' : 'To the bottom';
+    },
+    { threshold: [0, 0.51] },
+  ).observe(end);
+  // Text that changes on the way down can make the page a line longer, so it finishes the job.
+  // Someone who stops the scrolling earlier is left alone.
+  jump.addEventListener('click', () => {
+    if (jump.hash !== '#end') return;
+    addEventListener(
+      'scrollend',
+      () => {
+        const left = document.documentElement.scrollHeight - innerHeight - scrollY;
+        if (left > 1 && left < 120) scrollBy(0, left);
+      },
+      { once: true },
     );
-    const status = document.createElement('span');
-    status.setAttribute('role', 'status');
-    status.append(copy);
-    holder.replaceChildren(link, status);
-    link.focus();
   });
 }
 
