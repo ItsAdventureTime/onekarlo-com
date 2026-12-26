@@ -37,7 +37,7 @@ finished site to `dist/`.
 | `src/reveal.ts` | Pictures that join up, and words that light up, when you reach them |
 | `src/theme.ts`, `public/theme.js` | The light and dark versions |
 | `src/styles/` | Color tokens, layout and components |
-| `public/` | Fonts, share image, 404 page and security headers |
+| `public/` | Fonts, share image, sitemap, 404 page and security headers |
 
 ## Guides
 

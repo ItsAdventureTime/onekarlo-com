@@ -104,6 +104,11 @@ exist, and there is no database.
   default `workers.dev` address.
 - `public/_headers` sets the security and cache headers.
 - `public/404.html` answers any path that doesn't exist.
+- `public/sitemap.xml` lists the one page for search engines. Its date changes only when the
+  page's text or layout really does, because Google ignores dates it can't trust.
+- `public/robots.txt` points to the sitemap. Cloudflare adds its own rules above it, set in
+  the dashboard: search engines and AI search are welcome, crawlers that train AI models
+  are not.
 
 ### Turning on the email check
 
@@ -112,7 +117,8 @@ points to LinkedIn, and the rest of the site works as usual.
 
 1. In the Cloudflare dashboard, open Turnstile and add a widget for `onekarlo.com` in
    Managed mode. It gives you a site key and a secret key.
-2. Open the Worker, then Settings, then Variables and Secrets. Add these with the type
+2. Open the Worker, then Settings, then Variables and Secrets near the top. The list with
+   almost the same name under Build never reaches the site. Add these with the type
    Secret, and deploy:
 
 | Name | Value |

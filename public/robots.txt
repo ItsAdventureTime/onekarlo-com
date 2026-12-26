@@ -1,0 +1,5 @@
+# Cloudflare adds its own rules for AI crawlers above these lines
+User-agent: *
+Allow: /
+
+Sitemap: https://onekarlo.com/sitemap.xml

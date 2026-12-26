@@ -287,4 +287,5 @@ scrolling, and the sample job still changes with each step.
       On phones the footer link does the second half.
 - [ ] Nothing loads from another site before "Show my email" is pressed.
 - [ ] New copy follows the content guide.
+- [ ] The date in `public/sitemap.xml` matches the last real change to the page.
 - [ ] `npm run build` passes.
