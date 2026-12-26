@@ -1,7 +1,8 @@
 # How the site works
 
 The site is one HTML page. Scripts change the state of what is already there and never
-add the text.
+add the text. One small Worker sits beside it and does a single job: giving out the email
+address after a check.
 
 ```text
 index.html                 all text and markup
@@ -10,19 +11,22 @@ index.html                 all text and markup
     ├── src/story.ts       the opening: job steps and the AI question
     ├── src/reveal.ts      pictures that join up and words that light up when reached
     ├── src/small.ts       lot trace, four AI decisions, payment rule, job match, small
-    │                      pictures, sliding panels, hidden email, menu highlight, top strip
+    │                      pictures, sliding panels, menu highlight, bottom/top link, top strip
+    ├── src/mail.ts        "Show my email": the check, the address, every error message
     ├── src/theme.ts       light and dark switch
     └── src/styles/
         ├── fonts.css      fonts served from this site
         ├── tokens.css     colors for light and dark
         ├── main.css       base, menu, layout, opening
         └── components.css job record, pictures, projects, method, roles, motion
+
+worker/index.ts            /api/email: checks the visitor with Cloudflare, sends the address
 ```
 
 ## Choices
 
 **No framework.** The page has a handful of small interactions, and browser APIs cover
-all of them. The built HTML, CSS and JavaScript come to about 36 kB compressed.
+all of them. The built HTML, CSS and JavaScript come to about 38 kB compressed.
 
 **A separate `theme.js`.** The content security policy blocks inline scripts, and the
 saved theme has to apply before the first paint.
@@ -65,8 +69,24 @@ the setting off for links and reloads, and the first click turns it off too. In 
 simulated phone tests, the browser's typical work on opening fell from about 0.9 seconds
 to 0.6.
 
-**No email address in the page or the built files.** `startMail` puts it together after a
-real click or key press, so programs that collect addresses don't find it.
+**The email address stays on the server.** It isn't in the page, the scripts or this
+repository. Anyone who reads a script can work out an address that the script puts together,
+so hiding it there isn't enough.
+
+1. A visitor presses "Show my email". Only then does the page load
+   [Turnstile](https://developers.cloudflare.com/turnstile/) from Cloudflare, so everyone
+   else downloads nothing extra.
+2. Turnstile hands the browser a token, and `src/mail.ts` sends it to `/api/email`.
+3. The Worker asks Cloudflare whether the token is real, unused, made on this site and made
+   for this button. Only then does it answer with the address.
+
+Every failure ends in a sentence that says what to do next, and the button works again.
+The answers are never cached. The security policy allows scripts and frames from
+`challenges.cloudflare.com`, and from no other outside address.
+
+**One start-up file is kept for a day.** `theme.js` has to run before the first paint, and it
+used to be checked with the server on every visit. A returning visitor now has everything
+the page needs to draw itself, apart from the HTML.
 
 ## Without scripts or motion
 
@@ -77,9 +97,29 @@ remain, and the strip follows the scrolling.
 ## Publishing
 
 Cloudflare runs the build on every push to `main` and serves `dist/` from its network.
-There is no Worker script, server or database behind the page.
+Files are served directly. The Worker script runs for `/api/*` and for addresses that don't
+exist, and there is no database.
 
-- `wrangler.jsonc` names the folder to serve and turns off the default `workers.dev`
-  address.
+- `wrangler.jsonc` names the folder to serve and the Worker script, and turns off the
+  default `workers.dev` address.
 - `public/_headers` sets the security and cache headers.
 - `public/404.html` answers any path that doesn't exist.
+
+### Turning on the email check
+
+The email button needs three secrets. Without them it says the email isn't available and
+points to LinkedIn, and the rest of the site works as usual.
+
+1. In the Cloudflare dashboard, open Turnstile and add a widget for `onekarlo.com` in
+   Managed mode. It gives you a site key and a secret key.
+2. Open the Worker, then Settings, then Variables and Secrets. Add these with the type
+   Secret, and deploy:
+
+| Name | Value |
+| --- | --- |
+| `TURNSTILE_SITE_KEY` | The widget's site key |
+| `TURNSTILE_SECRET_KEY` | The widget's secret key |
+| `CONTACT_EMAIL` | The address to show |
+
+The site key isn't confidential. Stored as a secret, it survives every later deploy along
+with the other two.
