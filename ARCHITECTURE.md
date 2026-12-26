@@ -45,7 +45,9 @@ roles use `position: sticky`, and the line is drawn behind them. The strip under
 uses a CSS scroll timeline where the browser has one, and a few lines of script elsewhere.
 Phones get one line for the whole page instead, `.thread`, placed last in `main`. A second
 scroll timeline moves its square to the end over the last half screen. Browsers without
-timelines leave the square where it is. Nothing else is tied to the scroll position.
+timelines leave the square where it is. Nothing else is tied to the scroll position. Both
+timelines change only `transform`, so scrolling doesn't lay out the page again. The fallback
+script measures the page when its size changes, not on every scroll.
 
 **One class for everything that moves.** `reveal.ts` adds `in` to a picture when it comes
 into view, and removes it once the picture is below the screen again. A past role, or a note

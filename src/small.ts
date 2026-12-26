@@ -177,10 +177,16 @@ export function startStrip(): void {
   const strip = document.querySelector<HTMLElement>('.progress');
   if (!strip || CSS.supports('animation-timeline: scroll()')) return;
   const page = document.documentElement;
-  const draw = () => strip.style.setProperty('--read', String(Math.min(1, Math.max(0, scrollY / Math.max(1, page.scrollHeight - innerHeight)))));
+  // The length of the page is measured only when it changes, never while scrolling
+  let length = 1;
+  const draw = () => strip.style.setProperty('--read', Math.min(1, Math.max(0, scrollY / length)).toFixed(4));
+  const measure = () => {
+    length = Math.max(1, page.scrollHeight - innerHeight);
+    draw();
+  };
   addEventListener('scroll', draw, { passive: true });
-  addEventListener('resize', draw);
-  draw();
+  addEventListener('resize', measure);
+  new ResizeObserver(measure).observe(document.body);
 }
 
 // The link in the menu goes to the end of the page. Once there, it leads back to the top.
@@ -199,16 +205,13 @@ export function startJump(): void {
   ).observe(end);
   // Text that changes on the way down can make the page a line longer, so it finishes the job.
   // Someone who stops the scrolling earlier is left alone.
+  const finish = () => {
+    const left = document.documentElement.scrollHeight - innerHeight - scrollY;
+    if (left > 1 && left < 120) scrollBy(0, left);
+  };
+  // The same function each time, so presses can't pile up listeners in a browser without scrollend
   jump.addEventListener('click', () => {
-    if (jump.hash !== '#end') return;
-    addEventListener(
-      'scrollend',
-      () => {
-        const left = document.documentElement.scrollHeight - innerHeight - scrollY;
-        if (left > 1 && left < 120) scrollBy(0, left);
-      },
-      { once: true },
-    );
+    if (jump.hash === '#end') addEventListener('scrollend', finish, { once: true });
   });
 }
 

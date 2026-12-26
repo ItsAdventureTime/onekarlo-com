@@ -123,7 +123,7 @@ main { position: relative; overflow-x: clip; }
 /* The opening has the first screen to itself. The cue and the two colors sit at the bottom of
    it, and the first step waits below. */
 .lead { grid-column: 1; min-height: calc(100svh - 179px); display: flex; flex-direction: column; gap: clamp(20px, 3svh, 34px); padding-block: var(--top) 24px; }
-.stage { grid-column: 2; grid-row: 1 / span 3; position: sticky; top: 80px; align-self: start; height: calc(100svh - 80px); display: grid; grid-template-rows: minmax(0, 1fr); padding-bottom: 24px; }
+.stage { grid-column: 2; grid-row: 1 / span 3; position: sticky; top: 80px; align-self: start; height: calc(100svh - 80px); display: grid; grid-template-rows: minmax(0, 1fr); padding-bottom: 24px; contain: layout; }
 .cue { grid-column: 1; position: relative; z-index: 1; display: flex; align-items: center; height: 56px; font: 800 1.35rem/1.2 var(--display); text-decoration: none; }
 .cue:hover span { text-decoration: underline; text-decoration-color: var(--wire); text-decoration-thickness: 3px; text-underline-offset: 7px; }
 .steps { grid-column: 1; }
@@ -139,16 +139,17 @@ main { position: relative; overflow-x: clip; }
    it, so it needs no script. */
 .rail { position: absolute; left: var(--rail-x); top: 0; bottom: 0; width: var(--track); overflow: clip; background: radial-gradient(circle, var(--open-rail) 3.4px, transparent 3.9px) 50% 14px / var(--track) 20px repeat-y var(--rail); }
 .rail b { position: sticky; top: calc(56svh - var(--track) / 2); display: block; width: var(--track); height: var(--track); border-radius: 7px; background: var(--brass); }
-.rail b::before { content: ''; position: absolute; left: 0; bottom: calc(100% - 2px); width: 100%; height: 600svh; background: linear-gradient(var(--brass), var(--brass)) 50% 0 / var(--line) 100% no-repeat var(--rail); }
+.rail b::before { content: ''; position: absolute; left: 0; bottom: calc(100% - 2px); width: 100%; height: 130lvh; background: linear-gradient(var(--brass), var(--brass)) 50% 0 / var(--line) 100% no-repeat var(--rail); }
 /* The last marker is the end of the line. This covers what would be left over below it. */
 .steps { --mark: calc(clamp(1.9rem, 3vw, 3.2rem) * 0.53 - var(--track) / 2); }
 .step:last-child::after { content: ''; position: absolute; left: calc(var(--to-rail) * -1); top: calc(var(--mark) + var(--track)); bottom: 0; width: var(--track); background: var(--desk); }
 .step::before { content: ''; position: absolute; z-index: 1; left: calc(var(--to-rail) * -1); top: var(--mark); width: var(--track); height: var(--track); border-radius: 7px; border: 7px solid var(--rail); background: var(--open-rail); transition: background-color 0.14s; }
 .step.on::before { background: var(--brass); border-width: 4px; }
 /* On phones the line runs beside the whole page. Over the last half screen its square speeds
-   up, so both lines are complete at the end. */
+   up, so both lines are complete at the end. It moves with transform, because a change of top
+   would lay out the page again on every frame. */
 .thread { display: none; pointer-events: none; }
-@keyframes finish { from { top: calc(56svh - var(--track) / 2); } to { top: 100svh; } }
+@keyframes finish { from { transform: translateY(0); } to { transform: translateY(calc(100dvh - 56svh - var(--track) / 2)); } }
 html:not(.js) .rail { background: linear-gradient(var(--brass), var(--brass)) 50% 0 / var(--line) 100% no-repeat var(--rail); }
 html:not(.js) .step::before { background: var(--brass); }
 html:not(.js) .cue { display: none; }

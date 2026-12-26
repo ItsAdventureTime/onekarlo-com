@@ -102,8 +102,10 @@ export function startReveal(): void {
 
   // The square on the opening line pulls to show it can move. Once someone scrolls, it is theirs.
   const settle = () => {
-    document.querySelectorAll<HTMLElement>('.steps .rail b, .thread b').forEach((square) => {
-      const from = getComputedStyle(square).translate;
+    const squares = [...document.querySelectorAll<HTMLElement>('.steps .rail b, .thread b')];
+    const places = squares.map((square) => getComputedStyle(square).translate);
+    squares.forEach((square, i) => {
+      const from = places[i];
       // The one tied to the scroll bar stays
       square.getAnimations().forEach((move) => (move as CSSAnimation).animationName !== 'finish' && move.cancel());
       if (from !== 'none') square.animate([{ translate: from }, { translate: '0 0' }], { duration: 250, easing: 'ease-out' });

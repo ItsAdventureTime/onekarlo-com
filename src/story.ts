@@ -37,15 +37,22 @@ export function startStory(): void {
     aimed = true;
     const page = spot(record!);
     room = page.y - spot(stage!).y > 56;
-    stage!.toggleAttribute('data-queue', room);
-    notes.forEach((note, i) => {
+    // Everything is measured first and written after, so the page is laid out only once
+    const ways = notes.map((note, i) => {
       const from = spot(note);
       const middle = { x: from.x + note.offsetWidth / 2, y: from.y + note.offsetHeight / 2 };
       const row = rows[i] as HTMLElement;
       const goal = spot(row);
-      const to = (name: string, x: number, y: number) => note.style.setProperty(name, `${Math.round(x - middle.x)}px ${Math.round(y - middle.y)}px`);
-      to('--row', goal.x + row.offsetWidth * 0.5, goal.y + row.offsetHeight / 2);
-      to('--wait', page.x + record!.offsetWidth * (0.28 * i - 0.09), page.y - note.offsetHeight / 4 + 6);
+      const way = (x: number, y: number) => `${Math.round(x - middle.x)}px ${Math.round(y - middle.y)}px`;
+      return {
+        row: way(goal.x + row.offsetWidth * 0.5, goal.y + row.offsetHeight / 2),
+        wait: way(page.x + record!.offsetWidth * (0.28 * i - 0.09), page.y - note.offsetHeight / 4 + 6),
+      };
+    });
+    stage!.toggleAttribute('data-queue', room);
+    notes.forEach((note, i) => {
+      note.style.setProperty('--row', ways[i].row);
+      note.style.setProperty('--wait', ways[i].wait);
     });
   }
 

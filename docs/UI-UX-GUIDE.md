@@ -211,6 +211,15 @@ stops there and pulls forward twice, and the rest stays dots.
   write those selectors out.
 - Prefer `transform`, `opacity` and small `clip-path` areas. Don't animate size or position
   properties that move other things. The panels that slide open are the only exception.
+- Keep a shadow, outline or color change out of the animation that moves something. One of
+  those is enough to put the whole move back on the main thread. The van's shadow and outline
+  have animations of their own for that reason.
+- Fade single words through their color, not with `opacity`, which would give every word its
+  own graphics layer. End animations with `backwards`, not `both`, unless the last frame has
+  to stay.
+- Don't add `will-change`. Each use holds graphics memory, and nothing here has needed it.
+- In scripts, measure everything first and write styles after. Mixing the two makes the
+  browser lay out the page again for each item.
 - When a box pops and carries a piece of line with it, put its `transform-origin` on the
   line, so the line stays still.
 
