@@ -80,6 +80,8 @@ Otherwise choose a sensible default and tell me.
 - Host fonts yourself, trimmed, as WOFF2. Give images a size. No third-party scripts unless
   I ask.
 - Include a title, description, share picture, icon, 404 page and security headers.
+- Add a sitemap with honest dates, and a `robots.txt` that points to it. Ask me which AI
+  crawlers may read the site.
 
 ## Done when
 - The build passes and the console is clean.
