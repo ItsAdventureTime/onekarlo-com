@@ -1,19 +1,31 @@
 {
   "name": "onekarlo-com",
-  "private": true,
   "version": "1.0.0",
+  "private": true,
+  "description": "The portfolio of Juan Karlo de Guzman, full-stack product engineer",
+  "homepage": "https://onekarlo.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ItsAdventureTime/onekarlo-com.git"
+  },
+  "bugs": "https://github.com/ItsAdventureTime/onekarlo-com/issues",
+  "author": "Juan Karlo de Guzman (https://onekarlo.com)",
+  "license": "MIT",
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 3000",
     "build": "tsc && vite build",
     "preview": "vite preview --host 0.0.0.0 --port 3000",
     "verify:workers": "test -s dist/index.html && test -f dist/404.html && test -f dist/_headers",
-    "preview:workers": "rm -rf node_modules/.cache/wrangler && wrangler versions upload ./dist --preview-alias staging",
-    "deploy:workers": "rm -rf node_modules/.cache/wrangler && wrangler deploy ./dist"
+    "preview:workers": "rm -rf node_modules/.cache/wrangler && wrangler versions upload --preview-alias staging",
+    "deploy:workers": "rm -rf node_modules/.cache/wrangler && wrangler deploy"
   },
   "devDependencies": {
     "typescript": "^5.9.3",
     "vite": "^6.4.3",
-    "wrangler": "4.127.1"
+    "wrangler": "4.177.0"
   }
 }
