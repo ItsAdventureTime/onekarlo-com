@@ -1,46 +1,49 @@
-# Dependencies
+# Packages and build output
 node_modules/
 .pnpm-store/
-
-# Production Build Output
 dist/
 .wrangler/
+*.tsbuildinfo
 
-# Operating System Files
+# Keys and local settings. The real ones live in the Cloudflare dashboard.
+.env*
+.dev.vars*
+.npmrc
+*.pem
+*.key
+
+# Logs
+*.log
+
+# Operating systems and editors
 .DS_Store
 .Spotlight-V100
 .Trashes
 Thumbs.db
+.idea/
+.vscode/
+*.swp
 
-# Logs & Temporary Files
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.env
-.env.*
-.npmrc
-
-# Markdown stays private unless it is named here
-*.md
-!/README.md
-!/ARCHITECTURE.md
-!/docs/CONTENT-GUIDE.md
-!/docs/UI-UX-GUIDE.md
-!/docs/WEBSITE-PROMPT.md
-
-# Working files for editors, AI agents and design tools
+# Working files of AI agents and design tools
 .agents/
 .claude/
 .impeccable/
 .serena/
 skills-lock.json
 
-# The old server setup, kept on one machine only
+# Notes stay private unless they are named here, so a draft can't be published by accident
+*.md
+!/README.md
+!/ARCHITECTURE.md
+!/CONTRIBUTING.md
+!/SECURITY.md
+!/.github/pull_request_template.md
+!/docs/CONTENT-GUIDE.md
+!/docs/UI-UX-GUIDE.md
+!/docs/WEBSITE-PROMPT.md
+
+# Leftovers of an earlier setup, kept on one computer
 /compose.yaml
 /deploy.sh
 /quadlet/
 /scripts/
-
-# Local keys for the email check
-.dev.vars*

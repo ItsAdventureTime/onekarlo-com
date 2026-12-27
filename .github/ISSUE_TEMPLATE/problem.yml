@@ -1,0 +1,30 @@
+name: Something doesn't work
+description: A bug, text that can't be read, or something a keyboard or screen reader can't reach
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Say what you did, what you saw and what you expected. A screenshot helps.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where on the page?
+      placeholder: The four notes at the start, or a link such as onekarlo.com/#how
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: iPhone 15 with Safari, or Windows 11 with Firefox
+    validations:
+      required: true
+  - type: input
+    id: tools
+    attributes:
+      label: Anything that changes how pages look or sound?
+      description: A screen reader, larger text, reduced motion, high contrast or an ad blocker

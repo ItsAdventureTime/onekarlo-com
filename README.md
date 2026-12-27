@@ -2,42 +2,60 @@
 
 The portfolio of Juan Karlo de Guzman, a full-stack product engineer who connects the dots,
 then builds what's missing.
-Live at [onekarlo.com](https://onekarlo.com).
+
+[![The share picture of the site: the headline next to a finished job record](public/og-image.png)](https://onekarlo.com)
+
+**See it live at [onekarlo.com](https://onekarlo.com).**
 
 It opens with one made-up repair job. As you scroll, four scattered notes join up into a
 single record, and the rest of the page follows from that: real projects, how the work gets
 done, past roles, the homelab and a personal project that is still on hold. Client names
 stay off the site, so every screen on the page is redrawn with made-up data.
 
-It's one static page in HTML, TypeScript and CSS, built with Vite. There is no
-framework, and nothing loads from other sites until someone asks for the email address.
-All the text is in `index.html`, so the page still reads properly with JavaScript turned
-off.
+## What it's made of
+
+- **One static page** in HTML, TypeScript and CSS, built with Vite. There is no framework and
+  no runtime dependency, and it comes to about 39 kB compressed, without fonts.
+- **Text first.** All the words are in `index.html`, so the page still reads properly with
+  JavaScript turned off.
+- **Motion that follows the reader.** Browser features do the scrolling lines, and pictures
+  play only when someone can see them. Reduced motion is respected.
+- **Two themes**, light and dark, with accessibility measured against WCAG 2.2 level AA.
+- **An email address bots can't read.** A small Cloudflare Worker sends it after a Turnstile
+  check. Nothing loads from another site before someone asks for it.
 
 ## Run it
 
-You need Node.js 22 or newer.
+You need [Node.js](https://nodejs.org) 22 or newer.
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Then open <http://localhost:3000>. `npm run build` checks the types and writes the
-finished site to `dist/`.
+Then open <http://localhost:3000>. The email button needs the Worker, so it shows an error
+message there and works only on the live site.
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the site and reloads it when a file changes |
+| `npm run build` | Checks the types and writes the finished site to `dist/` |
+| `npm run preview` | Shows the finished site from `dist/` |
 
 ## Where things are
 
 | Path | What it holds |
 | --- | --- |
 | `index.html` | All the text and markup |
+| `src/main.ts` | Starts the scripts below, and draws the later sections in spare moments |
 | `src/story.ts` | The opening, where four notes become one record |
+| `src/reveal.ts` | Pictures that join up, and words that light up, when you reach them |
 | `src/small.ts` | The lot trace, the four AI decisions, the job match, the small pictures, the panels that slide open, the bottom and top link |
 | `src/mail.ts`, `worker/index.ts` | The email button, and the check that has to pass before the address is sent |
-| `src/reveal.ts` | Pictures that join up, and words that light up, when you reach them |
 | `src/theme.ts`, `public/theme.js` | The light and dark versions |
-| `src/styles/` | Color tokens, layout and components |
+| `src/styles/` | Color tokens, fonts, layout and components |
 | `public/` | Fonts, share image, sitemap, 404 page and security headers |
+| `wrangler.jsonc` | The Cloudflare settings |
 
 ## Guides
 
@@ -50,18 +68,20 @@ finished site to `dist/`.
 
 Cloudflare builds and publishes every push to `main` as
 [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/).
-The "Workers Builds" check on each commit shows whether that worked.
-`wrangler.jsonc` has the settings. The email button also needs
-[three secrets](ARCHITECTURE.md#turning-on-the-email-check) in the Cloudflare dashboard.
+The "Workers Builds" check on each commit shows whether that worked. The email button also
+needs [three secrets](ARCHITECTURE.md#turning-on-the-email-check) in the Cloudflare dashboard.
 
-## Questions
+## Help and contact
 
 Found a mistake, or something that doesn't work with your browser or screen reader?
-[Open an issue](https://github.com/ItsAdventureTime/onekarlo-com/issues). For anything
-else, the contact links are at the end of [the site](https://onekarlo.com/#hello).
+[Open an issue](https://github.com/ItsAdventureTime/onekarlo-com/issues/new/choose), or read
+[how to contribute](CONTRIBUTING.md) first if you'd like to fix it yourself. Security problems
+have [their own page](SECURITY.md). For anything else, the contact links are at the end of
+[the site](https://onekarlo.com/#hello).
 
 ## License
 
 The code is under the [MIT License](LICENSE). The fonts are
-[Red Hat](https://github.com/RedHatOfficial/RedHatFont), under the SIL Open Font
-License 1.1. Please don't reuse the text about Juan Karlo's work as your own.
+[Red Hat](https://github.com/RedHatOfficial/RedHatFont), under the
+[SIL Open Font License 1.1](public/fonts/OFL.txt). Please don't reuse the text about Juan
+Karlo's work as your own.
