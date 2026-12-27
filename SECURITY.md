@@ -5,8 +5,10 @@ matches the `main` branch.
 
 ## Report a problem
 
-Please don't open a public issue for a security problem. Send it to Juan Karlo through the
-contact links at the end of [the site](https://onekarlo.com/#hello), by email or on LinkedIn.
+Please don't open a public issue for a security problem.
+[Report it privately on GitHub](https://github.com/ItsAdventureTime/onekarlo-com/security/advisories/new)
+instead. Other visitors can't see it there. Without a GitHub account, use the contact links at
+the end of [the site](https://onekarlo.com/#hello).
 
 Say what you found, how to repeat it, and what someone could do with it. Please leave out
 other people's data, and give Juan Karlo a chance to fix it before you share it.
