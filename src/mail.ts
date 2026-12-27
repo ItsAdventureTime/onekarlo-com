@@ -25,7 +25,8 @@ const load = () =>
 
 async function ask<T>(token?: string): Promise<T> {
   const reply = await fetch('/api/email', token ? { method: 'POST', body: JSON.stringify({ token }) } : undefined).catch(() => null);
-  if (reply?.ok) return reply.json();
+  // Without the Worker, as in local development, the answer is a page and not data
+  if (reply?.ok) return reply.json().catch(() => Promise.reject(new Error(LATER)));
   if (reply?.status === 403) throw new Error('That check didn’t pass. Press the button to try again.');
   throw new Error(reply?.status === 503 ? 'My email isn’t available right now. You can message me on LinkedIn.' : LATER);
 }

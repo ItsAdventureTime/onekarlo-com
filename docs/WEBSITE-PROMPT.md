@@ -67,7 +67,7 @@ Otherwise choose a sensible default and tell me.
 - Make it noticeable at normal scrolling speed, mostly 0.2 to 0.7 seconds. No endless loops.
 - Never take over scrolling. Text never fades or moves away while someone can still read it.
 - Animate transform and opacity. Respect prefers-reduced-motion.
-- Nothing loops, and nothing measures the page while someone scrolls.
+- Nothing loops, nothing plays off screen, and nothing measures the page while someone scrolls.
 
 ## Build
 - Use the simplest stack that works, and browser features before libraries.
@@ -81,6 +81,7 @@ Otherwise choose a sensible default and tell me.
 - Host fonts yourself, trimmed, as WOFF2. Give images a size. No third-party scripts unless
   I ask.
 - Include a title, description, share picture, icon, 404 page and security headers.
+- Give the repository a README, a license, and the license of every font or asset it ships.
 - Add a sitemap with honest dates, and a `robots.txt` that points to it. Ask me which AI
   crawlers may read the site.
 

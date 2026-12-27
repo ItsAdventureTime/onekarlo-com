@@ -26,7 +26,7 @@ worker/index.ts            /api/email: checks the visitor with Cloudflare, sends
 ## Choices
 
 **No framework.** The page has a handful of small interactions, and browser APIs cover
-all of them. The built HTML, CSS and JavaScript come to about 38 kB compressed.
+all of them. The built HTML, CSS and JavaScript come to about 39 kB compressed, without fonts.
 
 **A separate `theme.js`.** The content security policy blocks inline scripts, and the
 saved theme has to apply before the first paint.
@@ -38,7 +38,7 @@ page took longer to arrive.
 **Fonts in three parts.** Each font has a `core` file with the characters English text
 needs. The `more` and `latin-ext` files hold the rest, and a browser fetches them only
 when a page uses one of their characters. Arial, resized to match, holds the space until
-the fonts arrive. Fonts are cached for a year, so a changed font needs a new file name.
+the fonts arrive. Their license is next to them, in `public/fonts/OFL.txt`. Fonts are cached for a year, so a changed font needs a new file name.
 
 **Scroll lines without a script.** The brass squares beside the opening steps and the
 roles use `position: sticky`, and the line is drawn behind them. The strip under the menu
@@ -50,11 +50,16 @@ timelines change only `transform`, so scrolling doesn't lay out the page again. 
 script measures the page when its size changes, not on every scroll.
 
 **One class for everything that moves.** `reveal.ts` adds `in` to a picture when it comes
-into view, and removes it once the picture is below the screen again. A past role, or a note
+into view, and removes it once the picture is below the screen again. Each picture has one
+observer at a time, first for coming in and then for leaving. A past role, or a note
 on a phone, gets `met` when the line reaches it. Text gets its class once and keeps it. The stylesheet holds both states and the timing between them. The
 headings below the opening are split into words by the script, so the HTML keeps them as
 plain sentences. The first heading is split in the HTML, because it has to be ready for the
 first paint.
+
+**Nothing plays where nobody can see it.** A quick flick or a jump to the bottom carries dozens
+of pictures past the screen at once. `skipPassed` in `reveal.ts` sends their animations straight
+to the last frame, and headings and paragraphs that went by are left as they are.
 
 **Nothing pinned on phones.** On a wide screen the job record stays beside the steps and
 changes with each one. A phone has no room for that: the record took up most of the screen

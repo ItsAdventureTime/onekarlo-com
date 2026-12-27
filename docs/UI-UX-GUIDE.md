@@ -217,6 +217,10 @@ stops there and pulls forward twice, and the rest stays dots.
 - Fade single words through their color, not with `opacity`, which would give every word its
   own graphics layer. End animations with `backwards`, not `both`, unless the last frame has
   to stay.
+- Never play what has already left the top of the screen. After adding a class from an observer,
+  call `skipPassed` with its entries, so a quick flick doesn't start dozens of animations at once.
+- To slow an animation down, make its times longer. Safari before 27.3 runs any playback rate
+  other than 1 on the main thread.
 - Don't add `will-change`. Each use holds graphics memory, and nothing here has needed it.
 - In scripts, measure everything first and write styles after. Mixing the two makes the
   browser lay out the page again for each item.
@@ -286,6 +290,8 @@ scrolling, and the sample job still changes with each step.
       speed, and do it again after scrolling back up. The words stay where they are.
 - [ ] Both yellow lines are easy to see, the left one shows from its very start, and nothing
       covers either of them at any point on the page.
+- [ ] After a quick flick down, or the link to the bottom, everything above is already joined up
+      when you scroll back.
 - [ ] Reduced motion shows every state, and nothing travels except the strip and the
       square on the line.
 - [ ] The page is readable with JavaScript turned off.

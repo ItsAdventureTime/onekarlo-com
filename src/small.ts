@@ -1,3 +1,5 @@
+import { skipPassed } from './reveal';
+
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 // Choose a lot and see where it went.
@@ -140,23 +142,32 @@ export function startPictures(): void {
   // longer, so there it plays slower. On a phone it starts early and keeps up with the thumb.
   const phone = matchMedia('(max-width: 859px), (max-height: 599px)').matches;
   const enough = phone ? 0.1 : 0.3;
+  const slow = 1 / 0.65;
   const play = (picture: Element, now = true) => {
+    const fresh = !picture.classList.contains('play');
     picture.classList.add('play');
-    picture.getAnimations({ subtree: true }).forEach((a) => {
-      a.playbackRate = phone ? 1 : 0.65;
-      if (now) a.play();
-      else a.pause();
+    picture.getAnimations({ subtree: true }).forEach((move) => {
+      if (!(move instanceof CSSAnimation)) return;
+      // Longer times, not a lower playback rate: older Safari runs any other rate on the main thread
+      if (fresh && !phone) {
+        const { delay, duration } = move.effect!.getTiming();
+        move.effect!.updateTiming({ delay: (delay ?? 0) * slow, duration: Number(duration) * slow });
+      }
+      if (now) move.play();
+      else move.pause();
     });
   };
   const watch = new IntersectionObserver(
-    (entries) =>
+    (entries) => {
       entries.forEach((entry) => {
         // It waits on its first frame until enough of it is in view
         const seen = entry.intersectionRatio >= enough;
         if (!entry.isIntersecting) entry.target.classList.remove('play', 'seen');
         else if (seen || !entry.target.classList.contains('seen')) play(entry.target, seen);
         if (seen) entry.target.classList.add('seen');
-      }),
+      });
+      skipPassed(entries);
+    },
     { rootMargin: '100000px 0px 0px 0px', threshold: [0, enough + 0.01] },
   );
   document.querySelectorAll<HTMLElement>('.pic').forEach((picture) => {

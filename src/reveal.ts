@@ -12,6 +12,15 @@ export function spot(el: HTMLElement): { x: number; y: number } {
   return { x, y };
 }
 
+// What a quick flick or a jump has already carried off the top goes straight to its end.
+// Playing it up there would cost work that nobody sees. The styles are settled once for all.
+export function skipPassed(entries: IntersectionObserverEntry[]): void {
+  entries
+    .filter((entry) => entry.isIntersecting && entry.boundingClientRect.bottom < 0)
+    .flatMap((entry) => entry.target.getAnimations({ subtree: true }))
+    .forEach((move) => move.finish());
+}
+
 export function startReveal(): void {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
 
@@ -51,12 +60,12 @@ export function startReveal(): void {
   });
 
   document.documentElement.classList.add('motion');
-  // Words light up once, as they come onto the screen.
+  // Words light up once, as they come onto the screen. Those already above it stay as they are.
   const read = new IntersectionObserver(
     (entries) =>
-      entries.forEach(({ isIntersecting, target }) => {
+      entries.forEach(({ isIntersecting, boundingClientRect, target }) => {
         if (!isIntersecting) return;
-        target.classList.add('in');
+        if (boundingClientRect.bottom >= 0) target.classList.add('in');
         read.unobserve(target);
       }),
     { rootMargin: '100000px 0px 0px 0px' },
@@ -68,15 +77,21 @@ export function startReveal(): void {
   // once it has left. Waiting parts sit a little low, so on phones the edge itself is early
   // enough. The large top margin counts everything above as seen, for example after a jump.
   // A note waits a little low and large, and lands once enough of it shows to be seen.
+  // Each one is watched by a single observer at a time: first for coming in, then for leaving.
   const parts = all('.scene, .panel');
   const slips = all('.slip');
-  const land = new IntersectionObserver((entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add('in')), {
-    rootMargin: '100000px 0px -54px 0px',
-  });
+  const arrive = (entries: IntersectionObserverEntry[], watch: IntersectionObserver) => {
+    entries.forEach(({ isIntersecting, target }) => {
+      if (!isIntersecting) return;
+      target.classList.add('in');
+      watch.unobserve(target);
+      leave.observe(target);
+    });
+    skipPassed(entries);
+  };
+  const land = new IntersectionObserver(arrive, { rootMargin: '100000px 0px -54px 0px' });
   const phone = matchMedia('(max-width: 859px), (max-height: 599px)').matches;
-  const enter = new IntersectionObserver((entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add('in')), {
-    rootMargin: `100000px 0px ${phone ? '0px' : '-6%'} 0px`,
-  });
+  const enter = new IntersectionObserver(arrive, { rootMargin: `100000px 0px ${phone ? '0px' : '-6%'} 0px` });
   const leave = new IntersectionObserver(
     (entries) =>
       entries.forEach(({ isIntersecting, target }) => {
@@ -84,12 +99,13 @@ export function startReveal(): void {
         target.classList.remove('in');
         // A line someone pressed plays in its normal order the next time.
         delete (target as HTMLElement).dataset.used;
+        leave.unobserve(target);
+        (target.matches('.slip') ? land : enter).observe(target);
       }),
     { rootMargin: '100000px 0px 80px 0px' },
   );
   parts.forEach((el) => enter.observe(el));
   slips.forEach((el) => land.observe(el));
-  [...parts, ...slips].forEach((el) => leave.observe(el));
 
   // Paper shows every picture joined up. Afterwards, what is below the screen comes loose again.
   addEventListener('beforeprint', () => [...parts, ...slips].forEach((el) => el.classList.add('in')));
@@ -134,7 +150,10 @@ export function startReveal(): void {
   // The brass square rides 56% down the screen. A role is met once its top passes that line. On
   // phones, a note and a step's entry are met at half their height, where they join the line.
   const met = new IntersectionObserver(
-    (entries) => entries.forEach(({ target, isIntersecting, intersectionRatio }) => target.classList.toggle('met', target.matches('.entry, .slip') ? intersectionRatio >= 0.5 : isIntersecting)),
+    (entries) => {
+      entries.forEach(({ target, isIntersecting, intersectionRatio }) => target.classList.toggle('met', target.matches('.entry, .slip') ? intersectionRatio >= 0.5 : isIntersecting));
+      skipPassed(entries);
+    },
     { rootMargin: '100000px 0px -44% 0px', threshold: [0, 0.5] },
   );
   document.querySelectorAll('.role, .entry, .slip').forEach((el) => met.observe(el));
