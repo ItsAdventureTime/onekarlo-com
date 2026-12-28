@@ -24,9 +24,9 @@ export function startStory(): void {
   let paper = false;
 
   function costText(): string {
-    if (step < 4 || !answer) return 'Nobody knows yet. The job isn’t finished.';
+    if (step < 4 || !answer) return 'Nobody knows until the job is finished.';
     if (answer === 'add') return 'The visit, the valve and the travel, all on one record.';
-    return 'The visit and the valve. Someone decided the travel isn’t billable.';
+    return 'The visit and the valve, because someone decided the travel isn’t billable.';
   }
 
   // On wide screens the notes that are not joined up yet wait along the top edge of the record.

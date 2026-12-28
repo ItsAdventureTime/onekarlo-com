@@ -104,6 +104,9 @@ main { position: relative; overflow-x: clip; }
 .head p { margin-top: 20px; color: var(--soft); font-size: clamp(1.15rem, 1.4vw, 1.35rem); }
 .head p + p { margin-top: 10px; }
 .navy .head p { color: var(--desk-soft); }
+/* The few words that carry a paragraph, for people who only scan it */
+.head strong { color: var(--ink); }
+.navy .head strong, .review strong, .seat-text strong, .step strong { color: var(--desk-ink); }
 .intro { font-size: clamp(1.2rem, 1.6vw, 1.75rem); font-weight: 400; line-height: 1.45; max-width: 31em; }
 .intro p + p { margin-top: 0.6em; }
 /* What I do sits right on top of the headline. The questions are blue, because nobody has
@@ -174,7 +177,6 @@ html:not(.js) .cue { display: none; }
 .step h2 { font-size: clamp(1.9rem, 3vw, 3.2rem); font-weight: 900; letter-spacing: -0.02em; line-height: 1.06; }
 .step p { color: var(--desk-soft); font-size: clamp(1.15rem, 1.45vw, 1.4rem); max-width: 30em; }
 .step p + p { margin-top: -8px; }
-.step strong { color: var(--desk-ink); }
 
 .close { padding-block: clamp(64px, 5.6vw, 104px) clamp(40px, 3.4vw, 60px); }
 .close .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 44px 70px; align-items: end; }
@@ -185,8 +187,8 @@ html:not(.js) .cue { display: none; }
    browser has a free moment, so nothing is left to do while someone scrolls. */
 .unread .band:not(#top) { content-visibility: auto; contain-intrinsic-size: auto var(--tall); }
 /* About how tall each one turns out, so the scroll bar is right from the start */
-#work { --tall: 4320px; } #how { --tall: 1620px; } #experience { --tall: 2290px; } #homelab { --tall: 480px; } #next { --tall: 1070px; } #hello { --tall: 300px; }
-@media (max-width: 859px) { #work { --tall: 10120px; } #how { --tall: 2880px; } #experience { --tall: 3780px; } #homelab { --tall: 900px; } #next { --tall: 2390px; } #hello { --tall: 450px; } }
+#work { --tall: 4220px; } #how { --tall: 1540px; } #experience { --tall: 2290px; } #homelab { --tall: 430px; } #next { --tall: 1070px; } #hello { --tall: 280px; }
+@media (max-width: 859px) { #work { --tall: 9740px; } #how { --tall: 2780px; } #experience { --tall: 3630px; } #homelab { --tall: 890px; } #next { --tall: 2340px; } #hello { --tall: 510px; } }
 @media print { .unread .band:not(#top) { content-visibility: visible; } }
 
 @media (max-width: 959px) {
