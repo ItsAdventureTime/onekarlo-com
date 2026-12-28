@@ -227,7 +227,8 @@ stops there and pulls forward twice, and the rest stays dots.
 - When a box pops and carries a piece of line with it, put its `transform-origin` on the
   line, so the line stays still.
 
-The dots and the square that runs along the line are small arcade touches. Don't add game characters, names, logos or mazes.
+The dots and the square that runs along the line are small arcade touches. Don't add game
+characters, names, logos or mazes.
 
 With `prefers-reduced-motion: reduce`, nothing travels. Colors and short fades stay,
 because they show what changed. Pictures are already joined up. The strip still follows the
@@ -240,8 +241,8 @@ scrolling, and the sample job still changes with each step.
 - Start steps and pictures with `IntersectionObserver`. The squares beside the steps and
   the roles use `position: sticky`, so those lines need no script. The strip uses a CSS
   scroll timeline where there is one and `startStrip` where there isn't. The end of the phone
-  line, `.thread`, uses one too. Tie nothing else to
-  the scroll position. Everything else gets a class when it is reached and plays on its own.
+  line, `.thread`, uses one too. Tie nothing else to the scroll position. Everything else
+  gets a class when it is reached and plays on its own.
 - A new picture joins the motion through the lists at the top of `startReveal`. A new section
   also needs a height guess, `--tall`, in `src/styles/main.css`.
 - Keep the browser's own `details` element. `::details-content` and `interpolate-size` slide it

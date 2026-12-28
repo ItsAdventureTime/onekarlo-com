@@ -38,7 +38,8 @@ page took longer to arrive.
 **Fonts in three parts.** Each font has a `core` file with the characters English text
 needs. The `more` and `latin-ext` files hold the rest, and a browser fetches them only
 when a page uses one of their characters. Arial, resized to match, holds the space until
-the fonts arrive. Their license is next to them, in `public/fonts/OFL.txt`. Fonts are cached for a year, so a changed font needs a new file name.
+the fonts arrive. Their license is next to them, in `public/fonts/OFL.txt`. Fonts are
+cached for a year, so a changed font needs a new file name.
 
 **Scroll lines without a script.** The brass squares beside the opening steps and the
 roles use `position: sticky`, and the line is drawn behind them. The strip under the menu
@@ -52,10 +53,12 @@ script measures the page when its size changes, not on every scroll.
 **One class for everything that moves.** `reveal.ts` adds `in` to a picture when it comes
 into view, and removes it once the picture is below the screen again. Each picture has one
 observer at a time, first for coming in and then for leaving. A past role, or a note
-on a phone, gets `met` when the line reaches it. Text gets its class once and keeps it. The stylesheet holds both states and the timing between them. The
-headings below the opening are split into words by the script, so the HTML keeps them as
-plain sentences. The first heading is split in the HTML, because it has to be ready for the
-first paint.
+on a phone, gets `met` when the line reaches it. Text gets its class once and keeps it. The
+stylesheet holds both states and the timing between them.
+
+The script splits the headings below the opening into words, so the HTML keeps them as plain
+sentences. The first heading is split in the HTML, because it has to be ready for the first
+paint.
 
 **Nothing plays where nobody can see it.** A quick flick or a jump to the bottom carries dozens
 of pictures past the screen at once. `skipPassed` in `reveal.ts` sends their animations straight

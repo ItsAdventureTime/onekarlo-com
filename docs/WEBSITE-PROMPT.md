@@ -67,7 +67,7 @@ Otherwise choose a sensible default and tell me.
 - Make it noticeable at normal scrolling speed, mostly 0.2 to 0.7 seconds. No endless loops.
 - Never take over scrolling. Text never fades or moves away while someone can still read it.
 - Animate transform and opacity. Respect prefers-reduced-motion.
-- Nothing loops, nothing plays off screen, and nothing measures the page while someone scrolls.
+- Nothing plays off screen, and no script measures the page while someone scrolls.
 
 ## Build
 - Use the simplest stack that works, and browser features before libraries.

@@ -1,7 +1,7 @@
 # Contributing
 
 This is a personal portfolio, so the words, projects and design are Juan Karlo's own to
-change. Reports about anything that's broken are very welcome.
+change. Reports about anything that's broken are welcome.
 
 ## Report a problem
 
@@ -36,7 +36,7 @@ There are no automated tests. The
 - Browser features come before packages. The site ships without any runtime dependency.
 - Never add client names, private details or keys, not even in an example.
 - Start a commit message with a verb and say what changed, such as "Fix the menu on small
-  phones".
+  phones". Keep that line under 72 characters. If the reason isn't obvious, explain it below.
 
 By sending a pull request, you agree that your code is shared under the
 [MIT License](LICENSE).
