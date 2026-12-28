@@ -43,17 +43,39 @@ new.
 
 ## Easy to scan
 
-Most visitors scan a page before they read any of it, so no text should look like a wall.
+Most visitors scan the page and few read every word. Write for the first group, and leave
+the rest one press away.
 
-- Two sentences at most in a paragraph. If there's a third, start a new paragraph or cut it.
-- One idea per paragraph, about 25 words at most.
-- Aim for sentences of 8 to 15 words. Over 20, split it.
-- Never run questions together. One per line.
-- When something has parts, use a list or let the picture show them.
-- Extra detail goes under "How it works" or "What's inside", one rule per line.
+**The test:** read only the headings and the bold words. They should tell the whole story.
 
-The limits come from Nielsen Norman Group's research on how people read online and GOV.UK's
-advice on sentence length.
+### Length
+
+- One sentence per paragraph, 18 words at most.
+- One idea per sentence. If a second one creeps in, cut it or give it its own line.
+- Up to four short lines in a row are fine. After that, use a list or let the picture show it.
+- One question per line. Never run them together.
+
+### Headings and bold words
+
+- Put the words that matter first. Many people see only the first two or three.
+- A heading says what the section holds, so "The free career guide I still want to finish"
+  works and "There's one I still want to finish" doesn't.
+- Bold one short phrase in a paragraph at most, and only when it means something by itself.
+- Skip the bold where a label already does the job, such as "The problem" or a job title.
+
+### Extra detail
+
+- Rules and exceptions go under "How it works" or "What's inside", one per line.
+- Start each line with the word that sets it apart.
+
+### Where this comes from
+
+- Nielsen Norman Group on
+  [how people read online](https://www.nngroup.com/articles/how-people-read-online/),
+  [scanning by headings](https://www.nngroup.com/articles/layer-cake-pattern-scanning/) and
+  [what to do about it](https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/).
+- GOV.UK on [clear language](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/clear-language/).
+  It allows 25 words a sentence and five sentences a paragraph. This site is stricter.
 
 ## How it should sound
 
@@ -78,7 +100,7 @@ advice on sentence length.
   a new one goes just before the last.
 - Use the titles from LinkedIn. Virtual assistant and executive assistant are two different
   roles, years apart, so keep both.
-- One or two sentences each: what they did, for whom, and nothing about results.
+- One sentence each: what they did, and nothing about results.
 - Leave out dates and employers. The link to LinkedIn covers those.
 
 ## Projects
@@ -89,8 +111,8 @@ Each full project in `#work` has text on one side and a picture on the other.
 | --- | --- |
 | Title | What the system does, without a product or client name |
 | You'd want this if | One situation a client would recognize, in the words they'd use |
-| The problem | How the work was done before, in a sentence or two |
-| What I built | The answer, told through the people who use it |
+| The problem | What was going wrong before, in one sentence |
+| What I built | The answer in one sentence |
 | How it works | Concrete rules, one per line, inside a `details` element |
 | Tools | Technologies only |
 | Picture | A redrawn screen with made-up data |
@@ -102,8 +124,8 @@ The class report project is one AI prompt that works like an agent. Call it a pr
 app or a program. The transcript in its picture is made up.
 
 The five shorter entries have a moving picture, a title, the "You'd want this if" line
-and one or two sentences. Screen readers skip that picture, so the sentences have to say
-what it shows.
+and one sentence. Screen readers skip that picture, so the sentence has to say what it
+shows.
 
 A "You'd want this if" line describes the visitor's problem. It isn't a claim about past
 results.

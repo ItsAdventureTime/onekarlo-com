@@ -40,8 +40,10 @@ Otherwise choose a sensible default and tell me.
 
 ## Words
 - Write like a person talking across a table: natural, encouraging, specific.
-- Two sentences and about 25 words at most per paragraph. One idea each.
-- Aim for 8 to 15 words a sentence. Say each idea once.
+- Most visitors only scan. The headings and bold words alone must tell the story.
+- One sentence and one idea per paragraph, 18 words at most. Say each idea once.
+- Start headings with the words that matter. Bold one short phrase per paragraph at most.
+- Put rules and extra detail in lists that open on request.
 - Start with the visitor's problem. Technology comes second.
 - Convince with details, not adjectives. No slogans or buzzwords.
 - Never invent results, numbers, quotes, clients or experience. Label made-up examples.
@@ -90,6 +92,7 @@ Otherwise choose a sensible default and tell me.
 - You've checked 320, 390, 768, 1366x680 and 1440 pixels, plus a phone held sideways.
 - Both themes, keyboard use and reduced motion work, and the page reads without JavaScript.
 - You've scrolled the whole page down and back up on a phone size, slowly and fast.
+- You've read only the headings and bold words, and they still make sense.
 - You've read all the text aloud and split anything that looks like a wall.
 - You've told me what still needs a real phone or Safari.
 ```
@@ -102,8 +105,9 @@ Otherwise choose a sensible default and tell me.
   [context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
   also asks for the smallest set of useful instructions.
 - **Reading:** Nielsen Norman Group on
-  [how people read online](https://www.nngroup.com/articles/how-users-read-on-the-web/), and
-  GOV.UK on [sentence length](https://insidegovuk.blog.gov.uk/2014/08/04/sentence-length-why-25-words-is-our-limit/).
+  [how people read online](https://www.nngroup.com/articles/how-people-read-online/) and
+  [scanning by headings](https://www.nngroup.com/articles/layer-cake-pattern-scanning/), and
+  GOV.UK on [clear language](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/clear-language/).
 - **Accessibility:** [WCAG 2.2](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/).
   Its minimum touch target is 24 pixels, and 44 is easier to hit.
 - **Speed:** Google's [Core Web Vitals](https://web.dev/articles/vitals).

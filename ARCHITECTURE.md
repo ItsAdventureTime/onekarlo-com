@@ -25,63 +25,89 @@ worker/index.ts            /api/email: checks the visitor with Cloudflare, sends
 
 ## Choices
 
-**No framework.** The page has a handful of small interactions, and browser APIs cover
-all of them. The built HTML, CSS and JavaScript come to about 39 kB compressed, without fonts.
+### No framework
 
-**A separate `theme.js`.** The content security policy blocks inline scripts, and the
-saved theme has to apply before the first paint.
+The page has a handful of small interactions, and browser APIs cover all of them. The built
+HTML, CSS and JavaScript come to about 39 kB compressed, without fonts.
 
-**Styles in their own file.** Placing them inside the HTML was tried on the live site and
-made the first screen about 0.16 seconds slower on a simulated phone, because the larger
-page took longer to arrive.
+### A separate `theme.js`
 
-**Fonts in three parts.** Each font has a `core` file with the characters English text
-needs. The `more` and `latin-ext` files hold the rest, and a browser fetches them only
-when a page uses one of their characters. Arial, resized to match, holds the space until
-the fonts arrive. Their license is next to them, in `public/fonts/OFL.txt`. Fonts are
-cached for a year, so a changed font needs a new file name.
+- The content security policy blocks inline scripts, and the saved theme has to apply before
+  the first paint.
+- The file is kept for a day. A returning visitor already has everything the page needs to
+  draw itself, apart from the HTML.
 
-**Scroll lines without a script.** The brass squares beside the opening steps and the
-roles use `position: sticky`, and the line is drawn behind them. The strip under the menu
-uses a CSS scroll timeline where the browser has one, and a few lines of script elsewhere.
-Phones get one line for the whole page instead, `.thread`, placed last in `main`. A second
-scroll timeline moves its square to the end over the last half screen. Browsers without
-timelines leave the square where it is. Nothing else is tied to the scroll position. Both
-timelines change only `transform`, so scrolling doesn't lay out the page again. The fallback
-script measures the page when its size changes, not on every scroll.
+### Styles in their own file
 
-**One class for everything that moves.** `reveal.ts` adds `in` to a picture when it comes
-into view, and removes it once the picture is below the screen again. Each picture has one
-observer at a time, first for coming in and then for leaving. A past role, or a note
-on a phone, gets `met` when the line reaches it. Text gets its class once and keeps it. The
-stylesheet holds both states and the timing between them.
+Placing them inside the HTML was tried on the live site. The larger page took longer to
+arrive, and the first screen was about 0.16 seconds slower on a simulated phone.
 
-The script splits the headings below the opening into words, so the HTML keeps them as plain
-sentences. The first heading is split in the HTML, because it has to be ready for the first
-paint.
+### Fonts in three parts
 
-**Nothing plays where nobody can see it.** A quick flick or a jump to the bottom carries dozens
-of pictures past the screen at once. `skipPassed` in `reveal.ts` sends their animations straight
-to the last frame, and headings and paragraphs that went by are left as they are.
+- `core` has the characters English text needs.
+- `more` and `latin-ext` hold the rest. A browser fetches them only when a page uses one of
+  their characters.
+- Arial, resized to match, holds the space until the fonts arrive.
+- Fonts are cached for a year, so a changed font needs a new file name.
+- The license is next to them, in `public/fonts/OFL.txt`.
 
-**Nothing pinned on phones.** On a wide screen the job record stays beside the steps and
-changes with each one. A phone has no room for that: the record took up most of the screen
-and the words slid behind it. Below 860 pixels wide or 600 high, everything is one column,
-and the record fills in when the visitor reaches it. The move is pure CSS, with `display:
-contents` and grid rows, so the HTML is the same at every width.
+### Scroll lines without a script
 
-**Sections drawn after the first screen.** Everything below the opening starts with
-`content-visibility: auto`, so the browser can skip it while the page opens. `src/main.ts`
-then draws one section at a time in spare moments and turns the setting off. That way
-nothing changes height while someone scrolls. Until a section is drawn, its height is a
-guess. A link to the middle of the page would land in the wrong place, so `theme.js` leaves
-the setting off for links and reloads, and the first click turns it off too. In seven
-simulated phone tests, the browser's typical work on opening fell from about 0.9 seconds
-to 0.6.
+- **Beside the steps and the roles:** the brass squares use `position: sticky`, and the line
+  is drawn behind them.
+- **The strip under the menu:** a CSS scroll timeline where the browser has one, and a few
+  lines of script elsewhere. That script measures the page when its size changes, not on
+  every scroll.
+- **On phones:** one line for the whole page, `.thread`, placed last in `main`. A second
+  timeline moves its square to the end over the last half screen. Without timelines, the
+  square stays where it is.
 
-**The email address stays on the server.** It isn't in the page, the scripts or this
-repository. Anyone who reads a script can work out an address that the script puts together,
-so hiding it there isn't enough.
+Nothing else is tied to the scroll position. Both timelines change only `transform`, so
+scrolling doesn't lay out the page again.
+
+### One class for everything that moves
+
+`reveal.ts` adds `in` to a picture when it comes into view, and removes it once the picture is
+below the screen again. The stylesheet holds both states and the timing between them.
+
+- Each picture has one observer at a time, first for coming in and then for leaving.
+- A past role, or a note on a phone, gets `met` when the line reaches it.
+- Text gets its class once and keeps it.
+- The script splits the headings below the opening into words, so the HTML keeps them as plain
+  sentences. The first heading is split in the HTML, ready for the first paint.
+
+### Nothing plays where nobody can see it
+
+A quick flick carries dozens of pictures past the screen at once. `skipPassed` in `reveal.ts`
+sends their animations straight to the last frame. Headings and paragraphs that went by are
+left as they are.
+
+### Nothing pinned on phones
+
+On a wide screen the job record stays beside the steps and changes with each one. On a phone
+it took up most of the screen, and the words slid behind it.
+
+Below 860 pixels wide or 600 high, everything is one column. The move is pure CSS, with
+`display: contents` and grid rows, so the HTML is the same at every width.
+
+### Sections drawn after the first screen
+
+1. Everything below the opening starts with `content-visibility: auto`, so the browser can skip
+   it while the page opens.
+2. `src/main.ts` draws one section at a time in spare moments and turns the setting off, so
+   nothing changes height while someone scrolls.
+3. Until then a section's height is a guess, `--tall` in `src/styles/main.css`. Measure it again
+   after changing a lot of text.
+4. A link to the middle of the page would land in the wrong place. `theme.js` leaves the setting
+   off for links and reloads, and the first click turns it off too.
+
+In seven simulated phone tests, the browser's typical work on opening fell from about 0.9
+seconds to 0.6.
+
+### The email address stays on the server
+
+It isn't in the page, the scripts or this repository. Anyone who reads a script can work out
+an address that the script puts together, so hiding it there isn't enough.
 
 1. A visitor presses "Show my email". Only then does the page load
    [Turnstile](https://developers.cloudflare.com/turnstile/) from Cloudflare, so everyone
@@ -90,13 +116,10 @@ so hiding it there isn't enough.
 3. The Worker asks Cloudflare whether the token is real, unused, made on this site and made
    for this button. Only then does it answer with the address.
 
-Every failure ends in a sentence that says what to do next, and the button works again.
-The answers are never cached. The security policy allows scripts and frames from
-`challenges.cloudflare.com`, and from no other outside address.
-
-**One start-up file is kept for a day.** `theme.js` has to run before the first paint, and it
-used to be checked with the server on every visit. A returning visitor now has everything
-the page needs to draw itself, apart from the HTML.
+- Every failure ends in a sentence that says what to do next, and the button works again.
+- The answers are never cached.
+- The security policy allows scripts and frames from `challenges.cloudflare.com`, and from no
+  other outside address.
 
 ## Without scripts or motion
 

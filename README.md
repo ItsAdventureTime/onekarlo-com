@@ -8,9 +8,13 @@ then builds what's missing.
 **See it live at [onekarlo.com](https://onekarlo.com).**
 
 It opens with one made-up repair job. As you scroll, four scattered notes join up into a
-single record, and the rest of the page follows from that: real projects, how the work gets
-done, past roles, the homelab and a personal project that is still on hold. Client names
-stay off the site, so every screen on the page is redrawn with made-up data.
+single record.
+
+The rest of the page follows from that:
+
+- real projects, redrawn with made-up data because client names stay private;
+- how the work gets done, and who decides what;
+- past roles, the homelab and a personal project that is still on hold.
 
 ## What it's made of
 
@@ -18,6 +22,7 @@ stay off the site, so every screen on the page is redrawn with made-up data.
   no runtime dependency, and it comes to about 39 kB compressed, without fonts.
 - **Text first.** All the words are in `index.html`, so the page still reads properly with
   JavaScript turned off.
+- **Easy to scan.** One sentence per paragraph. The headings and bold words tell the story.
 - **Motion that follows the reader.** Browser features do the scrolling lines, and pictures
   play only when someone can see them. Reduced motion is respected.
 - **Two themes**, light and dark, with accessibility measured against WCAG 2.2 level AA.

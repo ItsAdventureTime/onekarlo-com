@@ -5,23 +5,44 @@ The rules for layout, color, motion and interaction. For the words, see the
 
 ## Layout
 
+### The whole page
+
 - The page is one guided read from top to bottom: a sample job, the real systems, how
   the work gets done, past roles, the homelab, the unfinished project and contact.
+- Each section is a full-width band with one idea. The strongest band color opens and closes
+  the page.
+- The page grows with the window, up to 1800 pixels, so a large monitor isn't mostly margin.
+- Leave more space between sections than between items in one section. The top of the next
+  section should show before the last one is finished.
+- Keep paragraphs near 65 characters per line, and one sentence long.
+- Bold words use the full text color inside a softer paragraph, so a scanning eye lands on them.
+  The [content guide](CONTENT-GUIDE.md#easy-to-scan) says when to use bold.
+- Collapse columns before text or controls become cramped.
+- The strip along the top and the line at the left are the same track: 28 pixels wide, or 20
+  on phones, with a thick brass line inside. Use `--track` and `--line` for any new one.
+- The menu has room for five links from 1100 pixels wide. Below that, the last one is left
+  out. The name takes two lines below 1200.
+
+### The first screen
+
 - On wide screens the opening has the first screen to itself. The first step starts below it.
   Pulling that heading up into view made the opening look cramped and gave no reason to scroll.
 - The first screen must still not look finished. "Scroll to connect the dots" sits at its
   bottom edge, and the dotted lines run off the screen. On windows about 700 pixels high or
   less, the lines do that alone. On phones the notes' heading shows below the button.
-- On phones the title starts about 40 pixels below the menu, whatever the screen height. A gap
-  that grew with the screen left an empty hole on tall phones.
-- On phones, give each screen one idea. The first holds the name, the menu, the title, the
-  headline, the three questions, a short introduction and one button. The notes get a screen
-  of their own, and so does each step. Don't shrink the wide layout to fit.
 - Keep the opening short enough that its button still shows on a laptop screen of 1366 by 680.
 - Pin the job record only where it fits beside the steps, from 860 pixels wide and 600
   high. Any smaller window gets the phone layout, including a phone held sideways. Nothing
   is pinned there except the progress strip, so no picture can cover the words. The menu
   bar is pinned from 720 pixels wide and 600 high.
+
+### Phones
+
+- On phones, give each screen one idea. The first holds the name, the menu, the title, the
+  headline, the three questions, a short introduction and one button. The notes get a screen
+  of their own, and so does each step. Don't shrink the wide layout to fit.
+- On phones the title starts about 40 pixels below the menu, whatever the screen height. A gap
+  that grew with the screen left an empty hole on tall phones.
 - On phones, leave at least 20 pixels between the progress strip and the name in the menu.
 - On phones the strip sits 8 pixels from the top and the sides, the same distance as the line
   at the left. The space around it is filled in, so scrolling text never shows through.
@@ -29,29 +50,21 @@ The rules for layout, color, motion and interaction. For the words, see the
   record sits beside the line.
 - Projects, systems and past roles need clear space between them on phones: about 100, 76 and
   68 pixels. Inside one project, a label stays close to its own paragraph.
-- Each section is a full-width band with one idea. The strongest band color opens and closes
-  the page.
-- The page grows with the window, up to 1800 pixels, so a large monitor isn't mostly margin.
-- The strip along the top and the line at the left are the same track: 28 pixels wide, or 20
-  on phones, with a thick brass line inside. Use `--track` and `--line` for any new one.
-- Only the sample job sits in a window. Pictures elsewhere use a plain panel.
+- On phones, a chain of steps fills the width of its picture, with equal boxes and the line
+  through the middle.
+
+### Projects and pictures
+
+- Every project and each of the five systems has a line that starts "You'd want this if".
+  The questions at the top of the work section jump to the matching project.
 - A project puts the text on one side and the picture on the other, and the sides swap
   from one project to the next. Never leave a heading alone beside an empty column.
+- Only the sample job sits in a window. Pictures elsewhere use a plain panel.
 - The lot trace runs from top to bottom at every width. On phones each lot has its line at
   the left, and every box hangs off it at the same width and height. The stage names sit in
   the gaps.
-- On phones, a chain of steps fills the width of its picture, with equal boxes and the line
-  through the middle.
 - A label inside a small picture, such as Saved or Photo, is only as wide as its word and
   keeps clear of the edge around it. Check it at 1000 pixels, where the pictures are narrowest.
-- Every project and each of the five systems has a line that starts "You'd want this if".
-  The questions at the top of the work section jump to the matching project.
-- Keep paragraphs near 65 characters per line.
-- Collapse columns before text or controls become cramped.
-- Leave more space between sections than between items in one section. The top of the next
-  section should show before the last one is finished.
-- The menu has room for five links from 1100 pixels wide. Below that, the last one is left
-  out. The name takes two lines below 1200.
 
 ## Color
 
@@ -135,6 +148,8 @@ The baseline is [WCAG 2.2](https://www.w3.org/TR/WCAG22/) at level AA.
 
 ## Motion
 
+### The idea
+
 One idea drives the motion: loose pieces get joined up, and the visitor's scrolling does
 the joining. Four rules follow from it.
 
@@ -151,6 +166,8 @@ the joining. Four rules follow from it.
 Effects follow causes. The stock count drops when the item leaves the shelf, and the sold
 count rises when it lands. An answer stays blue until the line that settles it arrives.
 
+### The opening
+
 The opening is the main event, and everything after it is quieter:
 
 - **Wide screens:** the first note goes into the record while the other three wait on its
@@ -162,12 +179,16 @@ The opening is the main event, and everything after it is quieter:
   when the line gets there. The record repeats all four at the end.
 - **Both:** the record stays unfinished until the visitor answers the AI suggestion.
 
+### Panels and the unfinished line
+
 "What's inside" and "How it works" slide open. Each word then rises and grows into place, a
 fortieth of a second after the one before it, and every line starts a little after the line
 above. The longest list takes about 1.2 seconds. Closing only slides the panel shut.
 
 The unfinished project has a line of its own. It runs as far as the work got, the square
 stops there and pulls forward twice, and the rest stays dots.
+
+### How long things take
 
 | What moves | How long |
 | --- | --- |
@@ -179,22 +200,36 @@ stops there and pulls forward twice, and the rest stays dots.
 | One stop along a line | 0.2 s (`--beat`) |
 | A whole picture | 1 to 2.5 s |
 
+### Timing
+
 - Motion has to be noticed to be worth its cost. An earlier version kept most moves under
   0.4 seconds, and on a real phone it looked as if nothing moved. Judge it at normal
   scrolling speed, not frame by frame.
 - `--join` is for loose pieces settling, `--ease` for small things that appear, `--move`
   for things that travel, and `linear` for lines.
-- Scrolling belongs to the visitor. Never change its speed, direction or stops.
+- To slow an animation down, make its times longer. Safari before 27.3 runs any playback rate
+  other than 1 on the main thread.
 - A picture starts as soon as its top edge is on the screen, and on wide screens a little
   after that. Each part of a tall picture, and each row of the job match, starts on its
   own. Waiting for half of a picture to show made everything look late on phones.
-- Nothing with words on it may fade, shrink or leave while it can still be read. The notes
-  used to vanish halfway up a phone screen, right where people were reading. Now they only
-  leave by scrolling off the top.
 - A loose piece is moved and enlarged while it waits, so an observer sees it a little early.
   Allow for that in the observer's margin, or it lands off screen.
 - The five small pictures start at 10% on phones and 30% on wide screens. They replay when
   tapped or pointed at.
+
+### Words stay readable
+
+- Nothing with words on it may fade, shrink or leave while it can still be read. The notes
+  used to vanish halfway up a phone screen, right where people were reading. Now they only
+  leave by scrolling off the top.
+- Loose pieces tilt a few degrees at most, and must stay readable while they wait.
+- Reveal a box with `clip-path` when it holds words. Scaling it would stretch them.
+- Fade single words through their color, not with `opacity`, which would give every word its
+  own graphics layer. End animations with `backwards`, not `both`, unless the last frame has
+  to stay.
+
+### The lines
+
 - The square on the opening line pulls down to show it can move. It stops at the first
   scroll. Nothing loops.
 - On wide screens a line ends at its last marker, never partway down an empty screen.
@@ -202,30 +237,32 @@ stops there and pulls forward twice, and the rest stays dots.
   hang off it too. When it stopped after the sample job, it looked like it had gone missing.
 - Over the last half screen its square moves down faster, so the line and the strip are both
   complete at the end of the page.
-- Changing the theme spreads the new colors from the button in a growing square.
-- Loose pieces tilt a few degrees at most, and must stay readable while they wait.
+- When a box pops and carries a piece of line with it, put its `transform-origin` on the
+  line, so the line stays still.
+
+### The visitor is in charge
+
+- Scrolling belongs to the visitor. Never change its speed, direction or stops.
 - On phones the first button stops with all the notes still loose, so a press never skips
   them.
-- Reveal a box with `clip-path` when it holds words. Scaling it would stretch them.
-- `:is()` can't hold `::before` or `::after`. The browser drops them without a warning, so
-  write those selectors out.
+- Changing the theme spreads the new colors from the button in a growing square.
+
+### Smooth on every device
+
 - Prefer `transform`, `opacity` and small `clip-path` areas. Don't animate size or position
   properties that move other things. The panels that slide open are the only exception.
 - Keep a shadow, outline or color change out of the animation that moves something. One of
   those is enough to put the whole move back on the main thread. The van's shadow and outline
   have animations of their own for that reason.
-- Fade single words through their color, not with `opacity`, which would give every word its
-  own graphics layer. End animations with `backwards`, not `both`, unless the last frame has
-  to stay.
 - Never play what has already left the top of the screen. After adding a class from an observer,
   call `skipPassed` with its entries, so a quick flick doesn't start dozens of animations at once.
-- To slow an animation down, make its times longer. Safari before 27.3 runs any playback rate
-  other than 1 on the main thread.
 - Don't add `will-change`. Each use holds graphics memory, and nothing here has needed it.
 - In scripts, measure everything first and write styles after. Mixing the two makes the
   browser lay out the page again for each item.
-- When a box pops and carries a piece of line with it, put its `transform-origin` on the
-  line, so the line stays still.
+- `:is()` can't hold `::before` or `::after`. The browser drops them without a warning, so
+  write those selectors out.
+
+### Arcade touches and reduced motion
 
 The dots and the square that runs along the line are small arcade touches. Don't add game
 characters, names, logos or mazes.
@@ -302,6 +339,7 @@ scrolling, and the sample job still changes with each step.
 - [ ] The menu link reaches the very bottom, changes there, and leads back to the very top.
       On phones the footer link does the second half.
 - [ ] Nothing loads from another site before "Show my email" is pressed.
+- [ ] Reading only the headings and the bold words still tells the story.
 - [ ] New copy follows the content guide.
 - [ ] The date in `public/sitemap.xml` matches the last real change to the page.
 - [ ] `npm run build` passes.
