@@ -14,7 +14,7 @@ The site is one page. The Markdown copy is made from that page every time the si
 - [Service operations and job costing](https://onekarlo.com/#p1): one work order where any cost can be followed back to its job
 - [Inventory traceability](https://onekarlo.com/#p2): one flow from receiving to dispatch that shows which batch went into which delivery
 - [Workshop work orders](https://onekarlo.com/#p3): one board for service advisors, parts staff and technicians
-- [Class reports written from the transcript](https://onekarlo.com/#p4): one AI prompt that turns class transcripts into the whole report
+- [Class reports written from the transcript](https://onekarlo.com/#p4): one AI prompt that turns class transcripts into a full report
 - [Five smaller projects](https://onekarlo.com/#more): self-hosted AI models, a demo store, project billing, field apps and application hosting
 
 ## The person

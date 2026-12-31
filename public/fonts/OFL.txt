@@ -1,5 +1,12 @@
 Copyright 2024 The Red Hat Project Authors (https://github.com/RedHatOfficial/RedHatFont)
 
+Karlo Display is a modified version of Zalando Sans Expanded: two weights, fewer characters, a
+different scale and a new name.
+Copyright 2025 The Zalando Sans Project Authors (https://github.com/zalando/sans), with Reserved Font Name “Zalando”
+
+Karlo Dots is four letters from Doto, at one weight, with a new name.
+Copyright 2024 The Doto Project Authors (https://github.com/oliverlalan/Doto)
+
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
 https://openfontlicense.org

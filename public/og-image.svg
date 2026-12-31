@@ -2,17 +2,17 @@
   <title id="t">Juan Karlo de Guzman, full-stack product engineer. I connect the dots, then build what’s missing.</title>
   <rect width="1200" height="630" fill="#36568f"/>
   <path d="M0 27h150" stroke="#f7b83f" stroke-width="6"/><path d="M190 27H1200" stroke="#b3d5ff" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 28"/><rect x="142" y="15" width="24" height="24" rx="4" fill="#f7b83f"/>
-  <g font-family="'Red Hat Display','Avenir Next','Segoe UI',Arial,sans-serif" font-weight="800">
-    <text fill="#fff" font-size="76" letter-spacing="-2.4" font-weight="900"><tspan x="60" y="190">I connect the</tspan><tspan x="60" y="270">dots, then build</tspan><tspan x="60" y="350">what’s missing.</tspan></text>
-    <text x="62" y="530" font-size="36" fill="#fff">Juan Karlo de Guzman</text>
-    <text x="62" y="574" font-size="29" font-weight="700" fill="#dbe5f7">Full-stack product engineer</text>
+  <g font-family="'Karlo Display','Avenir Next','Segoe UI',Arial,sans-serif" font-weight="800">
+    <text fill="#fff" font-size="69" letter-spacing="-1.8" font-weight="900"><tspan x="60" y="190">I connect the</tspan><tspan x="60" y="270" fill="#b3d5ff" font-family="'Karlo Dots','Karlo Display'" letter-spacing="-4">dots</tspan><tspan letter-spacing="-1.8">, then build</tspan><tspan x="60" y="350">what’s missing.</tspan></text>
+    <path d="M66 507h20v28h20" fill="none" stroke="#f7b83f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><text x="128" y="532" font-size="32" fill="#fff">Juan Karlo de Guzman</text>
+    <text x="62" y="426" font-size="25" fill="#ffcb66">Full-stack product engineer</text>
     <rect x="690" y="95" width="450" height="480" rx="16" fill="#12234a" stroke="#86a9e6" stroke-width="2"/>
     <path d="M690 143v-32a16 16 0 0 1 16-16h418a16 16 0 0 1 16 16v32z" fill="#3c5d99"/>
     <g fill="none" stroke="#b3bfd2" stroke-width="3"><circle cx="718" cy="119" r="7"/><circle cx="742" cy="119" r="7"/><circle cx="766" cy="119" r="7"/></g>
     <g fill="#f1f4f9">
       <text x="720" y="199" font-size="38">Kitchen tap</text>
       <path d="M732 240H1072" stroke="#f7b83f" stroke-width="7"/><g fill="#f7b83f"><circle cx="734" cy="240" r="14"/><circle cx="850" cy="240" r="14"/><circle cx="966" cy="240" r="14"/><circle cx="1082" cy="240" r="14"/></g>
-      <g font-size="28"><text x="720" y="320">Kitchen tap is leaking</text><text x="720" y="383">Needs a new valve</text><text x="720" y="446">Tap valve ordered</text><text x="720" y="527" font-size="32">What did the job cost?</text></g>
+      <g font-size="26"><text x="720" y="320">Kitchen tap is leaking</text><text x="720" y="383">Needs a new valve</text><text x="720" y="446">Tap valve ordered</text><text x="720" y="527" font-size="29">What did the job cost?</text></g>
       <path d="M720 341h390M720 404h390" stroke="#5674ad" stroke-width="2"/><path d="M720 472h390" stroke="#f1f4f9" stroke-width="5"/>
     </g>
   </g>

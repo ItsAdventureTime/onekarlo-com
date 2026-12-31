@@ -28,6 +28,8 @@ body {
 
 h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1.12; text-wrap: balance; }
 h1 { font-weight: 900; font-size: clamp(2.5rem, min(4.9vw, 9.6svh, var(--wrap) * 0.053), 100px); line-height: 1; letter-spacing: -0.03em; }
+/* The dots are still dots until they're joined, so the word is drawn in them, in blue */
+.dots { color: var(--open-desk); font-family: 'Karlo Dots', var(--display); line-height: 0; letter-spacing: -0.06em; }
 p { max-width: 68ch; }
 p, dd, li, figcaption { text-wrap: pretty; }
 ul, ol { list-style: none; padding: 0; }
@@ -56,7 +58,10 @@ a { color: inherit; }
   height: 62px; padding: 0 max(var(--edge), calc((100% - var(--wrap)) / 2 + var(--edge)));
   background: var(--desk); color: var(--desk-ink);
 }
-.brand { font: 800 1.55rem/1 var(--display); text-decoration: none; margin-right: auto; padding: 10px 0; }
+/* The same joined line as the icon, next to the name. The name always takes two lines. */
+.brand { display: flex; align-items: center; gap: 12px; margin-right: auto; padding: 4px 0; font: 800 1.3rem/1.05 var(--display); text-decoration: none; }
+.brand svg { flex: none; width: 38px; height: 31px; fill: none; stroke: var(--wire); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.brand span { width: min-content; }
 .menubar nav { display: flex; gap: 30px; }
 .menubar nav a { font-weight: 600; white-space: nowrap; text-decoration: none; padding: 10px 0; }
 .menubar nav a:hover, .menubar nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--wire); text-decoration-thickness: 3px; text-underline-offset: 7px; }
@@ -187,21 +192,26 @@ html:not(.js) .cue { display: none; }
    browser has a free moment, so nothing is left to do while someone scrolls. */
 .unread .band:not(#top) { content-visibility: auto; contain-intrinsic-size: auto var(--tall); }
 /* About how tall each one turns out, so the scroll bar is right from the start */
-#work { --tall: 4220px; } #how { --tall: 1540px; } #experience { --tall: 2290px; } #homelab { --tall: 430px; } #next { --tall: 1070px; } #hello { --tall: 280px; }
-@media (max-width: 859px) { #work { --tall: 9740px; } #how { --tall: 2780px; } #experience { --tall: 3630px; } #homelab { --tall: 890px; } #next { --tall: 2340px; } #hello { --tall: 510px; } }
+#work { --tall: 4250px; } #how { --tall: 1540px; } #experience { --tall: 2290px; } #homelab { --tall: 430px; } #next { --tall: 1070px; } #hello { --tall: 280px; }
+@media (max-width: 859px) { #work { --tall: 9750px; } #how { --tall: 2740px; } #experience { --tall: 3680px; } #homelab { --tall: 850px; } #next { --tall: 2310px; } #hello { --tall: 430px; } }
 @media print { .unread .band:not(#top) { content-visibility: visible; } }
 
 @media (max-width: 959px) {
   .close .wrap { grid-template-columns: minmax(0, 1fr); }
 }
 
-@media (max-width: 1199px) {
-  /* The full name stays, on two lines */
-  .menubar .brand { width: min-content; font-size: 1.3rem; line-height: 1; padding: 4px 0; }
-}
 @media (max-width: 1099px) {
   .wide { display: none; }
   .menubar, .menubar nav { gap: 15px; }
+}
+@media (max-width: 859px) {
+  .menubar, .menubar nav { gap: 10px; }
+  .menubar .brand { gap: 9px; font-size: 1.15rem; }
+  .menubar .brand svg { width: 30px; height: 25px; }
+}
+/* Where the menu has no room to spare, the name matters more than the mark */
+@media (max-width: 389px), (min-width: 720px) and (max-width: 767px) {
+  .menubar .brand svg { display: none; }
 }
 @media (max-width: 1279px) {
   /* Only the arrow is left. Screen readers still get the words. */
@@ -261,7 +271,7 @@ html:not(.js) .cue { display: none; }
   .lead h1 { font-size: 1.95rem; }
   .trade { font-size: 1.15rem; }
   .asked { font-size: 1.18rem; }
-  .menubar .brand { font-size: 1.05rem; }
+  .menubar .brand { font-size: 0.95rem; }
   .menubar .btn { padding-inline: 6px; font-size: 1rem; }
   .close .btn { padding-inline: 8px; font-size: 1.05rem; }
   .github { width: 90px; height: 21px; }
