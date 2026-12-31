@@ -1,5 +1,7 @@
-# Cloudflare adds its own rules for AI crawlers above these lines
+# Cloudflare adds its own rules for AI crawlers above these lines.
+# Search engines and AI answers may use the page. Training AI models on it is not allowed.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
 Sitemap: https://onekarlo.com/sitemap.xml

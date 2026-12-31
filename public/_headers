@@ -5,13 +5,16 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), geolocation=(), microphone=()
 
-# Tells AI agents about the Markdown copy without making them read the page first
+# Tells AI agents about the Markdown copy without making them read the page first. Vary is for
+# the Cloudflare rule that sends the copy to anyone who asks the home page for Markdown.
 /
+  Vary: Accept
   Link: </index.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain"
 
 # The copy points back to the page, so search engines show the page and not the copy
 /index.md
   Content-Type: text/markdown; charset=utf-8
+  Vary: Accept
   Link: <https://onekarlo.com/>; rel="canonical"
 
 /assets/*
@@ -25,5 +28,5 @@
 /theme.js
   Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
 
-/favicon.svg
+/favicon.*
   Cache-Control: public, max-age=86400, stale-while-revalidate=2592000

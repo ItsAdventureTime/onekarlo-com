@@ -1,0 +1,41 @@
+# Tells Bing and the other IndexNow search engines when the page has changed.
+# It starts when the date in the sitemap changes, waits until Cloudflare has published the new
+# version, and then sends the address. The key is public on purpose: the same file on the site
+# proves that the message comes from the owner. Google doesn't take part in IndexNow.
+name: Tell search engines
+
+on:
+  push:
+    branches: [main]
+    paths: [public/sitemap.xml]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: tell-search-engines
+  cancel-in-progress: true
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SITE: https://onekarlo.com
+      KEY: 9f7011788ec7797fc490ddbb73379cce
+    steps:
+      - name: Wait until the new version is live
+        run: |
+          curl -fsSL "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/public/sitemap.xml" -o new.xml
+          for try in $(seq 1 60); do
+            curl -fsS "$SITE/sitemap.xml" -o live.xml && cmp -s new.xml live.xml && exit 0
+            sleep 15
+          done
+          echo "::error::The new sitemap isn't live after 15 minutes"
+          exit 1
+      - name: Send the address
+        run: |
+          curl -sS --fail-with-body --retry 3 https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            -d "{\"host\": \"onekarlo.com\", \"key\": \"$KEY\", \"urlList\": [\"$SITE/\"]}" \
+            -w 'IndexNow answered %{http_code}\n'

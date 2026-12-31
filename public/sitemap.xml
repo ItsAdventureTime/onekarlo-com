@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- The site is one page. Change the date when its text or layout really changes. -->
+<!-- The site is one page. Change the date when its text, links or structured data really change.
+     The build copies it into the page, and search engines are told about it. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://onekarlo.com/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-31T05:30:00Z</lastmod>
   </url>
 </urlset>

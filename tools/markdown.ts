@@ -91,7 +91,7 @@ export function toMarkdown(html: string): string {
   return `${[
     `# ${meta('og:site_name')}`,
     `> ${meta('description')}`,
-    `This is the text of ${meta('og:url')}, without the pictures and the parts you can press.`,
+    `This is the text of ${meta('og:url')}, without the pictures and the parts you can press. Last changed on ${/"dateModified": "([\d-]+)/.exec(html)![1]}.`,
     ...blocks(parse(html), 0),
     'My email address is on the page too. A person has to press “Show my email” there and pass a short check.',
   ].join('\n\n')}\n`;
