@@ -5,6 +5,15 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), geolocation=(), microphone=()
 
+# Tells AI agents about the Markdown copy without making them read the page first
+/
+  Link: </index.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain"
+
+# The copy points back to the page, so search engines show the page and not the copy
+/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://onekarlo.com/>; rel="canonical"
+
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 

@@ -133,6 +133,12 @@ results.
 The questions at the top of the section are the same problems, asked the way a visitor
 would ask them. When a project changes, check the question that links to it.
 
+## The copy for AI agents
+
+- The build makes `/index.md` from the page, so new text needs no extra step there.
+- `/llms.txt` is written by hand. Update it when a section or a profile link changes.
+- Neither may say more than the page does.
+
 ## The unfinished project
 
 The last section before contact is about a personal project that is on hold.

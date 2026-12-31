@@ -19,15 +19,19 @@ The rest of the page follows from that:
 ## What it's made of
 
 - **One static page** in HTML, TypeScript and CSS, built with Vite. There is no framework and
-  no runtime dependency, and it comes to about 39 kB compressed, without fonts.
+  no runtime dependency, and it comes to about 38 kB compressed, without fonts.
 - **Text first.** All the words are in `index.html`, so the page still reads properly with
   JavaScript turned off.
 - **Easy to scan.** One sentence per paragraph. The headings and bold words tell the story.
 - **Motion that follows the reader.** Browser features do the scrolling lines, and pictures
-  play only when someone can see them. Reduced motion is respected.
+  play only when someone can see them. The same kind of move always takes the same time, and
+  reduced motion is respected.
 - **Two themes**, light and dark, with accessibility measured against WCAG 2.2 level AA.
 - **An email address bots can't read.** A small Cloudflare Worker sends it after a Turnstile
   check. Nothing loads from another site before someone asks for it.
+- **A plain copy for AI agents.** Every build writes the page's text to
+  [`index.md`](https://onekarlo.com/index.md), and
+  [`llms.txt`](https://onekarlo.com/llms.txt) says where to find it.
 
 ## Run it
 
@@ -59,7 +63,8 @@ message there and works only on the live site.
 | `src/mail.ts`, `worker/index.ts` | The email button, and the check that has to pass before the address is sent |
 | `src/theme.ts`, `public/theme.js` | The light and dark versions |
 | `src/styles/` | Color tokens, fonts, layout and components |
-| `public/` | Fonts, share image, sitemap, 404 page and security headers |
+| `tools/markdown.ts` | Makes `index.md`, the plain copy of the page for AI agents |
+| `public/` | Fonts, share image, sitemap, `llms.txt`, 404 page and security headers |
 | `wrangler.jsonc` | The Cloudflare settings |
 
 ## Guides

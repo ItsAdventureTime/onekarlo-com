@@ -68,6 +68,7 @@ Otherwise choose a sensible default and tell me.
 - Move something only to show a cause, a change or a connection.
 - Make it noticeable at normal scrolling speed, mostly 0.2 to 0.7 seconds. No endless loops.
 - Never take over scrolling. Text never fades or moves away while someone can still read it.
+- Give each kind of move one name and one length, and use it everywhere.
 - Animate transform and opacity. Respect prefers-reduced-motion.
 - Nothing plays off screen, and no script measures the page while someone scrolls.
 
@@ -86,6 +87,8 @@ Otherwise choose a sensible default and tell me.
 - Give the repository a README, a license, and the license of every font or asset it ships.
 - Add a sitemap with honest dates, and a `robots.txt` that points to it. Ask me which AI
   crawlers may read the site.
+- Make a Markdown copy of each page during the build, and list the copies in `llms.txt`. Point
+  each copy back to its page as the original.
 
 ## Done when
 - The build passes and the console is clean.

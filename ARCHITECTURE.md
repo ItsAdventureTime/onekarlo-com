@@ -21,6 +21,7 @@ index.html                 all text and markup
         └── components.css job record, pictures, projects, method, roles, motion
 
 worker/index.ts            /api/email: checks the visitor with Cloudflare, sends the address
+tools/markdown.ts          at build time: turns index.html into index.md for AI agents
 ```
 
 ## Choices
@@ -28,7 +29,7 @@ worker/index.ts            /api/email: checks the visitor with Cloudflare, sends
 ### No framework
 
 The page has a handful of small interactions, and browser APIs cover all of them. The built
-HTML, CSS and JavaScript come to about 39 kB compressed, without fonts.
+HTML, CSS and JavaScript come to about 38 kB compressed, without fonts.
 
 ### A separate `theme.js`
 
@@ -71,7 +72,8 @@ scrolling doesn't lay out the page again.
 below the screen again. The stylesheet holds both states and the timing between them.
 
 - Each picture has one observer at a time, first for coming in and then for leaving.
-- A past role, or a note on a phone, gets `met` when the line reaches it.
+- A past role, or a note on a phone, gets `met` when the square on the line reaches it. `onLine`
+  works that out from where the square really is on the screen, and the job steps use it too.
 - Text gets its class once and keeps it.
 - The script splits the headings below the opening into words, so the HTML keeps them as plain
   sentences. The first heading is split in the HTML, ready for the first paint.
@@ -104,6 +106,28 @@ Below 860 pixels wide or 600 high, everything is one column. The move is pure CS
 In seven simulated phone tests, the browser's typical work on opening fell from about 0.9
 seconds to 0.6.
 
+### A plain copy for AI agents
+
+Most of the page's code is there for the pictures and the motion. An AI agent only needs the
+words, so there is a copy in Markdown, about a quarter of the size.
+
+- **`/index.md`** is made from `index.html` on every build. Nobody has to keep it up to date.
+- **`/llms.txt`** is a short guide that says what is where. It is written by hand.
+- The page's head and a `Link` header both point to them.
+- The copy names the page as the original, so search engines don't list the text twice. For the
+  same reason the copy isn't in the sitemap.
+
+Google says its search [doesn't use such files](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide).
+They are for AI assistants and coding agents that follow the
+[llms.txt proposal](https://llmstxt.org/).
+
+Chrome's Lighthouse [checks `llms.txt`](https://developer.chrome.com/docs/lighthouse/agentic-browsing/llms-txt)
+in its agentic browsing category. The same category checks that every control has a name and
+that nothing jumps while the page loads.
+
+The Worker could send the copy to anyone who asks the home page for Markdown. It would then
+have to run on every visit, so files are served directly instead.
+
 ### The email address stays on the server
 
 It isn't in the page, the scripts or this repository. Anyone who reads a script can work out
@@ -133,12 +157,15 @@ Cloudflare runs the build on every push to `main` and serves `dist/` from its ne
 Files are served directly. The Worker script runs for `/api/*` and for addresses that don't
 exist, and there is no database.
 
+- `npm run verify:workers` confirms after a build that the pages, the copy for AI agents and the
+  headers file are there.
 - `wrangler.jsonc` names the folder to serve and the Worker script, and turns off the
   default `workers.dev` address.
 - `public/_headers` sets the security and cache headers.
 - `public/404.html` answers any path that doesn't exist.
 - `public/sitemap.xml` lists the one page for search engines. Its date changes only when the
   page's text or layout really does, because Google ignores dates it can't trust.
+- `public/llms.txt` is the guide for AI agents. Change it when a section is added or removed.
 - `public/robots.txt` points to the sitemap. Cloudflare adds its own rules above it, set in
   the dashboard: search engines and AI search are welcome, crawlers that train AI models
   are not.

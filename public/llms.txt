@@ -1,0 +1,20 @@
+# Juan Karlo de Guzman
+
+> The portfolio of a full-stack product engineer. Juan Karlo looks for the reason behind a business question, then builds the tool that answers it. Virtual assistant work is the foundation.
+
+The site is one page. The Markdown copy is made from that page every time the site is built, so both say the same thing.
+
+## The page
+
+- [Everything as Markdown](https://onekarlo.com/index.md): the real systems and what went wrong before them, how the work gets done with AI models, past roles, the homelab, and one unfinished project
+- [The page itself](https://onekarlo.com/): the same text, with a job record that fills in and decisions to try
+
+## Elsewhere
+
+- [LinkedIn](https://www.linkedin.com/in/juan-karlo-de-guzman-51b79517/): the full timeline, and the best place to send a message
+- [GitHub](https://github.com/ItsAdventureTime): code, including [this site](https://github.com/ItsAdventureTime/onekarlo-com)
+
+## Good to know
+
+- Client details are private. The screens on the page are redrawn with made-up data.
+- The email address is only on the page itself. A person has to press "Show my email" and pass a short check.
