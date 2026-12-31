@@ -3,11 +3,11 @@
 The portfolio of Juan Karlo de Guzman, a full-stack product engineer who connects the dots,
 then builds what's missing.
 
-<a href="https://onekarlo.com"><picture>
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="docs/images/home-light.png">
   <img src="docs/images/home-light.png" width="800" alt="The top of the site: the headline “I connect the dots, then build what’s missing.” beside four scattered notes about one leaking tap">
-</picture></a>
+</picture>
 
 **See it live at [onekarlo.com](https://onekarlo.com).**
 
