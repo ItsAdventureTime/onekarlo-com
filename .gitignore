@@ -42,5 +42,5 @@ skills-lock.json
 !/docs/UI-UX-GUIDE.md
 !/docs/WEBSITE-PROMPT.md
 
-# Old files waiting to be deleted by hand. Some hold private details, so never commit this folder.
+# Private notes about other projects, kept until their owner has a copy elsewhere. Never commit them.
 /obsolete-for-deletion/
