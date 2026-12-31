@@ -48,9 +48,9 @@ connection wait for a second trip to the server.
 
 ### The fonts
 
-- Headings use Karlo Display, and everything else uses Red Hat Text.
-- Karlo Display is Zalando Sans Expanded, scaled and trimmed for this site. Its license keeps
-  the name "Zalando" for the original, so an altered copy needs its own.
+- Headings use Schibsted Grotesk, and everything else uses Red Hat Text.
+- The heading font is trimmed to one weight. Its space between words is set to 0.24 em instead
+  of 0.19, because words ran together in small headings.
 - Karlo Dots holds the four letters of "dots" in the headline, taken from Doto. It weighs less
   than 1 kB.
 - Each family comes in parts. `core` has the characters English text needs.

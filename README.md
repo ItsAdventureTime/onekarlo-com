@@ -96,7 +96,7 @@ have [their own page](SECURITY.md). For anything else, the contact links are at 
 ## License
 
 The code is under the [MIT License](LICENSE). The fonts come from
-[Zalando Sans](https://github.com/zalando/sans),
+[Schibsted Grotesk](https://github.com/schibsted/schibsted-grotesk),
 [Red Hat](https://github.com/RedHatOfficial/RedHatFont) and
 [Doto](https://github.com/oliverlalan/Doto), under the
 [SIL Open Font License 1.1](public/fonts/OFL.txt). Please don't reuse the text about Juan

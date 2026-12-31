@@ -109,16 +109,19 @@ in both. Inside a window they use `--rail-in`.
 
 ## Type and name
 
-- **Headings, the name and large buttons** use Karlo Display at 800 or 900. It's wide and
-  heavy, so a heading works at a smaller size than it would in a narrow font.
-- **Everything else** uses Red Hat Text. Karlo Display gets hard to read in long lines.
+- **Headings, the name and large buttons** use Schibsted Grotesk at weight 800, a sturdy font
+  of normal width.
+- **Everything else** uses Red Hat Text. The heading font has one weight, too heavy for long
+  lines.
+- Don't use a font drawn extra wide. The last one looked stretched, and on some phones it
+  pushed the "Connect" button onto a second row.
 - **The word "dots"** in the headline is drawn in blue dots, because they aren't connected
   yet. Use this once. A second dotted word would be decoration.
 - **The mark** is one brass line with two turns. It sits beside the name in the menu, in the
   browser tab and on the share picture.
 - The menu drops the mark where there's no room: below 390 pixels, and from 720 to 767.
-- After changing a heading or the menu, check every width from 320 to 2560 pixels. Wide
-  letters run out of room sooner.
+- After changing a heading or the menu, check every width from 320 to 2560 pixels. Include 375
+  and 390, because many phones have those.
 
 ## Interaction
 

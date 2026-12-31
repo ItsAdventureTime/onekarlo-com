@@ -1,8 +1,7 @@
 Copyright 2024 The Red Hat Project Authors (https://github.com/RedHatOfficial/RedHatFont)
 
-Karlo Display is a modified version of Zalando Sans Expanded: two weights, fewer characters, a
-different scale and a new name.
-Copyright 2025 The Zalando Sans Project Authors (https://github.com/zalando/sans), with Reserved Font Name “Zalando”
+Schibsted Grotesk here has one weight, fewer characters and a wider space.
+Copyright 2023 The Schibsted-Grotesk Project Authors (https://github.com/schibsted/schibsted-grotesk)
 
 Karlo Dots is four letters from Doto, at one weight, with a new name.
 Copyright 2024 The Doto Project Authors (https://github.com/oliverlalan/Doto)

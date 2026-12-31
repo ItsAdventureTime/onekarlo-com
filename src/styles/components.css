@@ -146,7 +146,7 @@ html:not(.js) .rows li::after, .rows li.on::after { transform: scaleX(0); }
 .proj + .proj, .proj + .more { margin-top: clamp(88px, 9vw, 150px); }
 .flip .proj-text { order: 2; }
 .flip { grid-template-columns: 7fr 5fr; }
-.proj h3 { font-size: clamp(1.7rem, 2.6vw, 2.5rem); font-weight: 900; letter-spacing: -0.02em; line-height: 1.08; }
+.proj h3 { font-size: clamp(1.7rem, 2.6vw, 2.5rem); letter-spacing: -0.02em; line-height: 1.08; }
 /* Questions a visitor already hears at work, each leading to the project that answers it */
 .asks { margin-bottom: clamp(56px, 6vw, 96px); }
 .asks h3 { font-size: 1.35rem; }
@@ -260,7 +260,7 @@ caption { text-align: left; font: 800 1.4rem/1.2 var(--display); margin-bottom: 
 
 /* Five more systems: one small moving picture each. What you see without motion is the last frame. */
 .more-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 40px; margin-bottom: 30px; }
-.more-head h3 { font-size: clamp(1.7rem, 2.6vw, 2.5rem); font-weight: 900; letter-spacing: -0.02em; }
+.more-head h3 { font-size: clamp(1.7rem, 2.6vw, 2.5rem); letter-spacing: -0.02em; }
 .more-head .legend { padding: 0; color: var(--soft); }
 .systems { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 52px clamp(20px, 2.4vw, 36px); align-items: start; }
 .sys { grid-column: span 4; }
@@ -290,7 +290,7 @@ caption { text-align: left; font: 800 1.4rem/1.2 var(--display); margin-bottom: 
 .p-shop i { width: 46px; height: 46px; border-radius: 8px; background: var(--rule); }
 .p-shop .gone { background: none; border: 3px dashed var(--open); }
 .p-shop .sold { background: var(--brass); box-shadow: inset 0 0 0 3px var(--wire); }
-.count { display: grid; font: 900 2.4rem/1 var(--display); }
+.count { display: grid; font: 800 2.4rem/1 var(--display); }
 .count > * { grid-area: 1 / 1; font-weight: inherit; }
 .count s { opacity: 0; }
 
@@ -407,12 +407,12 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
 .method::before { background: radial-gradient(circle, var(--open-desk) 2.4px, transparent 2.9px) 0 0 / 18px 6px; }
 .method::after { background: var(--wire); transform-origin: 0 0; }
 .method li { counter-increment: m; position: relative; z-index: 1; }
-.method li::before { content: counter(m); display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 20px; border-radius: 10px; background: var(--brass); color: var(--on-brass); font: 900 1.5rem/1 var(--display); box-shadow: inset 0 0 0 2px var(--wire), 0 0 0 10px var(--desk); }
+.method li::before { content: counter(m); display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 20px; border-radius: 10px; background: var(--brass); color: var(--on-brass); font: 800 1.5rem/1 var(--display); box-shadow: inset 0 0 0 2px var(--wire), 0 0 0 10px var(--desk); }
 .method h3 { font-size: 1.5rem; margin-bottom: 8px; }
 .method p { color: var(--desk-soft); }
 .method p + p, .review p + p, .turn > p + p { margin-top: 10px; }
 .review { display: grid; grid-template-columns: 5fr 6fr; gap: 20px clamp(36px, 5vw, 80px); align-items: center; margin-top: clamp(96px, 9vw, 150px); }
-.review h3 { font-size: clamp(1.9rem, 3.3vw, 3.1rem); font-weight: 900; letter-spacing: -0.02em; line-height: 1.05; }
+.review h3 { font-size: clamp(1.9rem, 3.3vw, 3.1rem); letter-spacing: -0.02em; line-height: 1.05; }
 .review p { font-size: clamp(1.15rem, 1.4vw, 1.3rem); }
 
 /* Who does what: AI models arch away from the line in blue dots, and every arch comes
@@ -436,7 +436,7 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
 
 /* The visitor makes the same four decisions */
 .seat { display: grid; grid-template-columns: 4fr 8fr; gap: 28px clamp(36px, 5vw, 80px); align-items: start; margin-top: clamp(64px, 6vw, 96px); }
-.seat-text h3 { font-size: clamp(1.7rem, 2.6vw, 2.5rem); font-weight: 900; letter-spacing: -0.02em; line-height: 1.08; }
+.seat-text h3 { font-size: clamp(1.7rem, 2.6vw, 2.5rem); letter-spacing: -0.02em; line-height: 1.08; }
 .seat-text p { margin-top: 12px; color: var(--desk-soft); font-size: 1.2rem; }
 .turns { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); margin: calc(var(--pad) * -1) calc(var(--pad) * -1) var(--pad); padding: 14px var(--pad); border-radius: 14px 14px 0 0; background: linear-gradient(var(--brass), var(--brass)) var(--pad) 22px / calc((100% - 2 * var(--pad)) * var(--done)) 8px no-repeat, radial-gradient(circle, var(--open-rail) 2.4px, transparent 2.9px) 0 23px / 16px 6px repeat-x var(--rail); color: var(--rail-ink); font-weight: 700; transition: background-size var(--leg) linear; }
 .turns li::before { content: ''; display: block; width: 24px; height: 24px; margin-bottom: 6px; border-radius: 6px; border: 6px solid var(--rail); background: var(--open-rail); transition: background-color var(--tint); }
@@ -807,7 +807,7 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
      gone. It stays where it is, so there is always time to read it. */
   /* A press stops with the first note just below where the line joins it */
   .slips { z-index: 0; height: 750px; margin-top: 0; container-type: inline-size; scroll-margin-top: max(0px, 56svh - 244px); }
-  .slips-title { position: relative; z-index: 1; font-size: clamp(1.75rem, 8.2vw, 2.8rem); font-weight: 900; line-height: 1.06; letter-spacing: -0.02em; }
+  .slips-title { position: relative; z-index: 1; font-size: clamp(1.75rem, 8.2vw, 2.8rem); font-weight: 800; line-height: 1.06; letter-spacing: -0.02em; }
   .drops { overflow: clip; }
   .drops i:nth-child(1) { --x: 14%; --y: 230px; } .drops i:nth-child(2) { --x: 90%; --y: 350px; } .drops i:nth-child(3) { --x: 30%; --y: 480px; } .drops i:nth-child(4) { --x: 72%; --y: 610px; }
   .slip { --w: min(76cqw, 340px); left: var(--x); right: auto; width: var(--w); padding: 16px 18px 20px; } .sheet { padding: 0; } .note { padding-top: 30px; }

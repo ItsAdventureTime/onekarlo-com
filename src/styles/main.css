@@ -27,7 +27,7 @@ body {
 ::selection { background: var(--brass); color: var(--on-brass); }
 
 h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1.12; text-wrap: balance; }
-h1 { font-weight: 900; font-size: clamp(2.5rem, min(4.9vw, 9.6svh, var(--wrap) * 0.053), 100px); line-height: 1; letter-spacing: -0.03em; }
+h1 { font-size: clamp(2.5rem, min(4.9vw, 9.6svh, var(--wrap) * 0.053), 100px); line-height: 1; letter-spacing: -0.025em; }
 /* The dots are still dots until they're joined, so the word is drawn in them, in blue */
 .dots { color: var(--open-desk); font-family: 'Karlo Dots', var(--display); line-height: 0; letter-spacing: -0.06em; }
 p { max-width: 68ch; }
@@ -105,7 +105,7 @@ main { position: relative; overflow-x: clip; }
 .navy { background: var(--desk); color: var(--desk-ink); }
 .tint { background: var(--band); }
 .head { max-width: 62rem; margin-bottom: clamp(36px, 3.6vw, 60px); }
-.head h2, .lab-text h2 { font-size: clamp(2.1rem, 4.1vw, 3.9rem); font-weight: 900; letter-spacing: -0.025em; line-height: 1.03; }
+.head h2, .lab-text h2 { font-size: clamp(2.1rem, 4.1vw, 3.9rem); letter-spacing: -0.025em; line-height: 1.03; }
 .head p { margin-top: 20px; color: var(--soft); font-size: clamp(1.15rem, 1.4vw, 1.35rem); }
 .head p + p { margin-top: 10px; }
 .navy .head p { color: var(--desk-soft); }
@@ -179,13 +179,13 @@ html:not(.js) .cue { display: none; }
 }
 .step { position: relative; min-height: 74svh; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; scroll-margin-top: calc(34svh - 96px); }
 .step:last-child { min-height: 60svh; }
-.step h2 { font-size: clamp(1.9rem, 3vw, 3.2rem); font-weight: 900; letter-spacing: -0.02em; line-height: 1.06; }
+.step h2 { font-size: clamp(1.9rem, 3vw, 3.2rem); letter-spacing: -0.02em; line-height: 1.06; }
 .step p { color: var(--desk-soft); font-size: clamp(1.15rem, 1.45vw, 1.4rem); max-width: 30em; }
 .step p + p { margin-top: -8px; }
 
 .close { padding-block: clamp(64px, 5.6vw, 104px) clamp(40px, 3.4vw, 60px); }
 .close .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 44px 70px; align-items: end; }
-.close h2 { font-size: clamp(2.6rem, 6vw, 5.8rem); font-weight: 900; letter-spacing: -0.03em; line-height: 0.98; }
+.close h2 { font-size: clamp(2.6rem, 6vw, 5.8rem); letter-spacing: -0.025em; line-height: 0.98; }
 .close .actions { grid-column: 1 / -1; gap: 14px; }
 
 /* Sections below the opening are drawn after it. main.ts turns this off as soon as the
@@ -193,7 +193,7 @@ html:not(.js) .cue { display: none; }
 .unread .band:not(#top) { content-visibility: auto; contain-intrinsic-size: auto var(--tall); }
 /* About how tall each one turns out, so the scroll bar is right from the start */
 #work { --tall: 4250px; } #how { --tall: 1540px; } #experience { --tall: 2290px; } #homelab { --tall: 430px; } #next { --tall: 1070px; } #hello { --tall: 280px; }
-@media (max-width: 859px) { #work { --tall: 9750px; } #how { --tall: 2740px; } #experience { --tall: 3680px; } #homelab { --tall: 850px; } #next { --tall: 2310px; } #hello { --tall: 430px; } }
+@media (max-width: 859px) { #work { --tall: 9720px; } #how { --tall: 2710px; } #experience { --tall: 3620px; } #homelab { --tall: 850px; } #next { --tall: 2310px; } #hello { --tall: 430px; } }
 @media print { .unread .band:not(#top) { content-visibility: visible; } }
 
 @media (max-width: 959px) {
