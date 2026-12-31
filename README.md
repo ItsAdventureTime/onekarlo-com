@@ -29,7 +29,9 @@ The rest of the page follows from that:
   reduced motion is respected.
 - **Two themes**, light and dark, with accessibility measured against WCAG 2.2 level AA.
 - **An email address bots can't read.** A small Cloudflare Worker sends it after a Turnstile
-  check. Nothing loads from another site before someone asks for it.
+  check, which loads only when someone asks for the address.
+- **One script from outside.** Cloudflare Web Analytics counts visits and measures speed.
+  Cloudflare says it uses no cookies and doesn't follow people from site to site.
 - **A plain copy for AI agents.** Every build writes the page's text to
   [`index.md`](https://onekarlo.com/index.md), and
   [`llms.txt`](https://onekarlo.com/llms.txt) says where to find it.

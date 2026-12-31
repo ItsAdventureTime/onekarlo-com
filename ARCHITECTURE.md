@@ -159,6 +159,18 @@ The icon is there as SVG for browsers and as `favicon.ico` for Google, which
 [doesn't accept SVG](https://developers.google.com/search/docs/appearance/favicon-in-search)
 in its results.
 
+### Counting visits
+
+- Cloudflare Web Analytics adds one script to every page on its way to the visitor. It isn't
+  in this repository or in the build.
+- `public/_headers` allows its address, `static.cloudflareinsights.com`. The results go to
+  `/cdn-cgi/rum` on this site, which the policy already allowed.
+- Allow the host and not the file. Cloudflare adds a version to the end of the file's address,
+  and a rule for the bare file wouldn't match it.
+- An ad blocker or a filtered network can still block the script. That visit isn't counted,
+  the browser may note a failed download, and the page works as usual.
+- Turn it on or off in the Cloudflare dashboard, under Web Analytics.
+
 ### The email address stays on the server
 
 It isn't in the page, the scripts or this repository. Anyone who reads a script can work out
