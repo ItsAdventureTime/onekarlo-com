@@ -32,6 +32,14 @@ tools/markdown.ts          at build time: turns index.html into index.md for AI 
 The page has a handful of small interactions, and browser APIs cover all of them. The built
 HTML, CSS and JavaScript come to about 38 kB compressed, without fonts.
 
+Vite 8 does the building. Astro runs on Vite too, and it would make sense once the site has
+several pages, such as one for each project or a blog.
+
+### Colors on older browsers
+
+The source uses `light-dark()` for the two themes. Safari 16.4 to 17.4 doesn't know it, so the
+build rewrites those colors in a form it can read. The 404 page isn't rewritten.
+
 ### Styles and `theme.js` inside the page
 
 Both have to be there before the first paint. As separate files, they made a phone on a slow

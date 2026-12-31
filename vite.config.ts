@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { defineConfig, transformWithEsbuild } from 'vite';
-import { toMarkdown } from './tools/markdown';
+import { defineConfig, minify } from 'vite';
+import { toMarkdown } from './tools/markdown.ts';
 
 // The sitemap holds the one date to change when the page changes
 const lastChanged = () => /<lastmod>(.+)<\/lastmod>/.exec(readFileSync('public/sitemap.xml', 'utf8'))![1];
@@ -35,7 +35,8 @@ export default defineConfig({
           const css = Object.values(bundle!).find((f) => f.type === 'asset' && f.fileName.endsWith('.css'));
           if (css?.type !== 'asset') throw new Error('No styles in the build');
           delete bundle![css.fileName];
-          const { code } = await transformWithEsbuild(readFileSync('public/theme.js', 'utf8'), 'theme.js', { minify: true });
+          const { code, errors } = await minify('theme.js', readFileSync('public/theme.js', 'utf8'), { module: false });
+          if (errors.length) throw new Error(`theme.js: ${errors[0].message}`);
           const theme = code.trim();
           themeHash = createHash('sha256').update(theme).digest('base64');
           html = one(html, '<script src="/theme.js"></script>', `<script>${theme}</script>`);
@@ -55,7 +56,7 @@ export default defineConfig({
     assetsInlineLimit: 4096,
     // There is one script file, so nothing needs preloading
     modulePreload: false,
-    rollupOptions: {
+    rolldownOptions: {
       output: {
         entryFileNames: 'assets/[name].[hash].js',
         chunkFileNames: 'assets/[name].[hash].js',

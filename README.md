@@ -28,7 +28,7 @@ The rest of the page follows from that:
 
 ## What it's made of
 
-- **One static page** in HTML, TypeScript and CSS, built with Vite. There is no framework and
+- **One static page** in HTML, TypeScript and CSS, built with Vite 8. There is no framework and
   no runtime dependency, and it comes to about 38 kB compressed, without fonts.
 - **Quick to show.** The styles are part of the page, so the first screen needs nothing else.
 - **Text first.** All the words are in `index.html`, so the page still reads properly with
@@ -54,7 +54,7 @@ The rest of the page follows from that:
 
 ## Run it
 
-You need [Node.js](https://nodejs.org) 22 or newer.
+You need [Node.js](https://nodejs.org) 22.12 or newer.
 
 ```bash
 npm ci
