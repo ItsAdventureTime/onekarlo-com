@@ -1,10 +1,19 @@
-import { readFileSync } from 'node:fs';
-import { defineConfig } from 'vite';
+import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { defineConfig, transformWithEsbuild } from 'vite';
 import { toMarkdown } from './tools/markdown';
 
 // The sitemap holds the one date to change when the page changes
 const lastChanged = () => /<lastmod>(.+)<\/lastmod>/.exec(readFileSync('public/sitemap.xml', 'utf8'))![1];
 const page = (html: string) => html.replace('%LAST_CHANGED%', lastChanged());
+
+// Two files used to hold up the first paint: the styles and theme.js. In the built page both are
+// part of the HTML. Only a script the security header knows may run, so its hash goes in there.
+const one = (text: string, find: RegExp | string, put: string) => {
+  if (text.split(find).length !== 2) throw new Error(`Expected exactly one ${find}`);
+  return text.replace(find, () => put);
+};
+let themeHash = '';
 
 export default defineConfig({
   root: './',
@@ -15,6 +24,27 @@ export default defineConfig({
       apply: 'build',
       generateBundle() {
         this.emitFile({ type: 'asset', fileName: 'index.md', source: toMarkdown(page(readFileSync('index.html', 'utf8'))) });
+      }
+    },
+    {
+      name: 'first-paint',
+      apply: 'build',
+      transformIndexHtml: {
+        order: 'post',
+        async handler(html, { bundle }) {
+          const css = Object.values(bundle!).find((f) => f.type === 'asset' && f.fileName.endsWith('.css'));
+          if (css?.type !== 'asset') throw new Error('No styles in the build');
+          delete bundle![css.fileName];
+          const { code } = await transformWithEsbuild(readFileSync('public/theme.js', 'utf8'), 'theme.js', { minify: true });
+          const theme = code.trim();
+          themeHash = createHash('sha256').update(theme).digest('base64');
+          html = one(html, '<script src="/theme.js"></script>', `<script>${theme}</script>`);
+          return one(html, /<link rel="stylesheet"[^>]*>/, `<style>${String(css.source).trim()}</style>`);
+        }
+      },
+      writeBundle({ dir }) {
+        const headers = `${dir}/_headers`;
+        writeFileSync(headers, one(readFileSync(headers, 'utf8'), "script-src 'self'", `script-src 'self' 'sha256-${themeHash}'`));
       }
     }
   ],

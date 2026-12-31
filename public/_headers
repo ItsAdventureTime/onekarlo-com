@@ -23,8 +23,8 @@
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
-# These hold up the first paint, or show in the tab, on every visit. A day-old copy is fine
-# while a new one is fetched behind it.
+# The 404 page waits for the first, and the tab shows the second. A day-old copy is fine while a
+# new one is fetched behind it. The build adds the hash of the page's own copy of theme.js above.
 /theme.js
   Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
 
