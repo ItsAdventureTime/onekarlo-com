@@ -28,7 +28,12 @@ jobs:
         run: |
           curl -fsSL "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/public/sitemap.xml" -o new.xml
           for try in $(seq 1 60); do
-            curl -fsS "$SITE/sitemap.xml" -o live.xml && cmp -s new.xml live.xml && exit 0
+            if curl -fsS "$SITE/sitemap.xml" -o live.xml && cmp -s new.xml live.xml && curl -fsS "$SITE/$KEY.txt" -o key.txt; then
+              # Cloudflare needs a moment to reach every location. Search engines check the key
+              # from their own, so give it time.
+              sleep 120
+              exit 0
+            fi
             sleep 15
           done
           echo "::error::The new sitemap isn't live after 15 minutes"
