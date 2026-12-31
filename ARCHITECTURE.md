@@ -7,6 +7,7 @@ address after a check.
 ```text
 index.html                 all text and markup
 ├── public/theme.js        before the first paint: controls, saved theme, skipped sections
+├── vite.config.ts         puts the styles and theme.js into the built page
 └── src/main.ts            starts everything below
     ├── src/story.ts       the opening: job steps and the AI question
     ├── src/reveal.ts      pictures that join up and words that light up when reached
@@ -31,24 +32,32 @@ tools/markdown.ts          at build time: turns index.html into index.md for AI 
 The page has a handful of small interactions, and browser APIs cover all of them. The built
 HTML, CSS and JavaScript come to about 38 kB compressed, without fonts.
 
-### A separate `theme.js`
+### Styles and `theme.js` inside the page
 
-- The content security policy blocks inline scripts, and the saved theme has to apply before
-  the first paint.
-- The file is kept for a day. A returning visitor already has everything the page needs to
-  draw itself, apart from the HTML.
+Both have to be there before the first paint. As separate files, they made a phone on a slow
+connection wait for a second trip to the server.
 
-### Styles in their own file
+- The `first-paint` plugin in `vite.config.ts` puts them into the built HTML. In the source
+  they stay in their own files.
+- The content security policy blocks inline scripts. The build adds the hash of this one to
+  `dist/_headers`, so it's the only one that may run.
+- `404.html` still loads `/theme.js` as a file.
+- In a test at 1.6 Mbps with a delay of 150 ms, the first screen came about 0.2 seconds
+  sooner. At 10 Mbps there was no clear gain.
+- An older test on the live site went the other way. After changing this, measure there too.
 
-Placing them inside the HTML was tried on the live site. The larger page took longer to
-arrive, and the first screen was about 0.16 seconds slower on a simulated phone.
+### The fonts
 
-### Fonts in three parts
-
-- `core` has the characters English text needs.
+- Headings use Karlo Display, and everything else uses Red Hat Text.
+- Karlo Display is Zalando Sans Expanded, scaled and trimmed for this site. Its license keeps
+  the name "Zalando" for the original, so an altered copy needs its own.
+- Karlo Dots holds the four letters of "dots" in the headline, taken from Doto. It weighs less
+  than 1 kB.
+- Each family comes in parts. `core` has the characters English text needs.
 - `more` and `latin-ext` hold the rest. A browser fetches them only when a page uses one of
   their characters.
-- Arial, resized to match, holds the space until the fonts arrive.
+- Arial, resized to match, holds the space until the fonts arrive. Linux and Chromebooks use
+  its twins there.
 - Fonts are cached for a year, so a changed font needs a new file name.
 - The license is next to them, in `public/fonts/OFL.txt`.
 

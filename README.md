@@ -20,6 +20,7 @@ The rest of the page follows from that:
 
 - **One static page** in HTML, TypeScript and CSS, built with Vite. There is no framework and
   no runtime dependency, and it comes to about 38 kB compressed, without fonts.
+- **Quick to show.** The styles are part of the page, so the first screen needs nothing else.
 - **Text first.** All the words are in `index.html`, so the page still reads properly with
   JavaScript turned off.
 - **Easy to scan.** One sentence per paragraph. The headings and bold words tell the story.
@@ -92,7 +93,9 @@ have [their own page](SECURITY.md). For anything else, the contact links are at 
 
 ## License
 
-The code is under the [MIT License](LICENSE). The fonts are
-[Red Hat](https://github.com/RedHatOfficial/RedHatFont), under the
+The code is under the [MIT License](LICENSE). The fonts come from
+[Zalando Sans](https://github.com/zalando/sans),
+[Red Hat](https://github.com/RedHatOfficial/RedHatFont) and
+[Doto](https://github.com/oliverlalan/Doto), under the
 [SIL Open Font License 1.1](public/fonts/OFL.txt). Please don't reuse the text about Juan
 Karlo's work as your own.

@@ -107,6 +107,19 @@ in both. Inside a window they use `--rail-in`.
   ring is the one other use of blue.
 - Don't use brass or blue as decoration, and never let color carry meaning alone.
 
+## Type and name
+
+- **Headings, the name and large buttons** use Karlo Display at 800 or 900. It's wide and
+  heavy, so a heading works at a smaller size than it would in a narrow font.
+- **Everything else** uses Red Hat Text. Karlo Display gets hard to read in long lines.
+- **The word "dots"** in the headline is drawn in blue dots, because they aren't connected
+  yet. Use this once. A second dotted word would be decoration.
+- **The mark** is one brass line with two turns. It sits beside the name in the menu, in the
+  browser tab and on the share picture.
+- The menu drops the mark where there's no room: below 390 pixels, and from 720 to 767.
+- After changing a heading or the menu, check every width from 320 to 2560 pixels. Wide
+  letters run out of room sooner.
+
 ## Interaction
 
 - Use real buttons and links for actions.
@@ -312,8 +325,8 @@ scrolling, and the sample job still changes with each step.
   borders as squares.
 - To make a line give way to another, let the new one grow over it. Safari can skip the
   last frame of a `clip-path` transition and leave part of the old line on the screen.
-- Load the two main fonts early, with `preload` in the head. The first text then shows sooner
-  and doesn't shift when the fonts arrive.
+- Load the fonts of the first screen early, with `preload` in the head. The stand-ins in
+  `fonts.css` take up the same room, so little moves when the real ones arrive.
 - Serve fonts from this site, subset, as WOFF2. Text outside plain English may load a
   second font file, so check the network panel after adding any.
 - Keep the first screen free of late arrivals. Anything a script turns on needs its space
