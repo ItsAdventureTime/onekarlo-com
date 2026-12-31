@@ -3,12 +3,22 @@
 The portfolio of Juan Karlo de Guzman, a full-stack product engineer who connects the dots,
 then builds what's missing.
 
-[![The share picture of the site: the headline next to a finished job record](public/og-image.png)](https://onekarlo.com)
+<a href="https://onekarlo.com"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/home-light.png">
+  <img src="docs/images/home-light.png" width="800" alt="The top of the site: the headline “I connect the dots, then build what’s missing.” beside four scattered notes about one leaking tap">
+</picture></a>
 
 **See it live at [onekarlo.com](https://onekarlo.com).**
 
 It opens with one made-up repair job. As you scroll, four scattered notes join up into a
 single record.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/record-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/record-light.png">
+  <img src="docs/images/record-light.png" width="800" alt="The four notes joined into one job record. AI asks if travel time is missing, with the buttons “Add it” and “Leave it out”">
+</picture>
 
 The rest of the page follows from that:
 
@@ -35,6 +45,12 @@ The rest of the page follows from that:
 - **A plain copy for AI agents.** Every build writes the page's text to
   [`index.md`](https://onekarlo.com/index.md), and
   [`llms.txt`](https://onekarlo.com/llms.txt) says where to find it.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/phone-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/phone-light.png">
+  <img src="docs/images/phone-light.png" width="800" alt="Three phone screens of the site: the opening, the job record, and a workshop board where a white van waits for a battery">
+</picture>
 
 ## Run it
 
@@ -68,6 +84,7 @@ message there and works only on the live site.
 | `src/styles/` | Color tokens, fonts, layout and components |
 | `tools/markdown.ts` | Makes `index.md`, the plain copy of the page for AI agents |
 | `public/` | Fonts, share image, sitemap, `llms.txt`, 404 page and security headers |
+| `docs/images/` | The screenshots on this page, in light and dark |
 | `wrangler.jsonc` | The Cloudflare settings |
 | `.github/workflows/` | Tells Bing and other search engines when the page has changed |
 
