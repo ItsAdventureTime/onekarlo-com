@@ -64,12 +64,22 @@
   --lane: 66px;
   --to-rail: calc(var(--edge) + var(--lane) - var(--rail-x));
   /* Motion. Loose pieces settle into place (join), small things that appear slow down (ease),
-     things that travel start and stop (move), and lines draw at a steady speed (linear),
-     one --beat per stop. */
+     things that travel start and stop (move), and lines draw at a steady speed (linear). */
   --join: cubic-bezier(0.55, 0, 0.15, 1);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --move: cubic-bezier(0.45, 0, 0.15, 1);
-  --beat: 0.2s;
+  /* How long each kind of move takes. Use one of these, so the same move takes the same time
+     everywhere. Only a scene with a story of its own has other times. */
+  --press: 0.1s; /* a button giving way */
+  --tint: 0.14s; /* a color changing */
+  --fade: 0.2s; /* appearing or leaving where it stands */
+  --quick: 0.3s; /* turning around, or closing */
+  --settle: 0.45s; /* a small part or a word */
+  --land: 0.6s; /* a card, a box or a whole picture */
+  --travel: 0.8s; /* across the screen */
+  --beat: 0.24s; /* a line, to a stop nearby */
+  --leg: 0.45s; /* a line, to a stop further on */
+  --next: 0.1s; /* between one item in a group and the next */
 }
 
 :root[data-theme='light'] { color-scheme: light; }

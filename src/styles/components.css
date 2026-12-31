@@ -17,9 +17,10 @@
 .btn {
   display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 18px;
   border: 0; border-radius: 9px; font-weight: 700; text-decoration: none; text-align: center;
-  transition: background-color 0.14s, box-shadow 0.14s, transform 0.1s;
 }
-.btn:active { transform: scale(0.96); }
+/* Everything that can be pressed gives way by the same amount */
+.btn, .asks a, .toggle, .have, .theme, .jump { transition: background-color var(--tint), box-shadow var(--tint), scale var(--press); }
+:is(.btn, .asks a, .toggle, .have:enabled, .theme, .jump):active { scale: 0.97; }
 .btn.small { white-space: pre; background: var(--rail); color: var(--rail-ink); }
 .btn.small:hover { background: color-mix(in srgb, var(--rail) 82%, var(--open)); }
 .btn.big { min-height: 62px; padding: 14px 28px; background: var(--brass); color: var(--on-brass); font: 800 1.5rem/1.1 var(--display); }
@@ -34,7 +35,7 @@ button.link { border: 0; background: none; color: inherit; text-decoration: unde
 /* While the check runs, the email button has the blue dots of something still open. The
    address gets the brass edge of something settled. */
 #mail[aria-disabled] { cursor: progress; outline: 3px dotted var(--open-desk); outline-offset: -3px; }
-.address { box-shadow: inset 0 0 0 3px var(--wire); overflow-wrap: anywhere; animation: p-draw 0.25s linear both; }
+.address { box-shadow: inset 0 0 0 3px var(--wire); overflow-wrap: anywhere; animation: p-draw var(--settle) linear both; }
 /* Holds the check, then a short message when there is one */
 .gate { margin-block: -2px; }
 #mail[aria-disabled] ~ .gate { min-height: 65px; align-content: center; }
@@ -43,7 +44,7 @@ button.link { border: 0; background: none; color: inherit; text-decoration: unde
 /* Scattered notes that turn into one record */
 /* --u is one pixel on a laptop and grows with the height of the window */
 .slips { --u: clamp(1px, 0.118svh, 1.4px); grid-area: 1 / 1; align-self: start; margin-top: var(--top); position: relative; z-index: 2; height: calc(540 * var(--u)); color: var(--ink); pointer-events: none; }
-.slips-title { position: absolute; inset: 0 0 auto; color: var(--desk-ink); font: 800 clamp(1.35rem, 1.85vw, 2.1rem)/1.15 var(--display); text-wrap: balance; transition: opacity 0.15s; }
+.slips-title { position: absolute; inset: 0 0 auto; color: var(--desk-ink); font: 800 clamp(1.35rem, 1.85vw, 2.1rem)/1.15 var(--display); text-wrap: balance; transition: opacity var(--fade); }
 .slip { --win: var(--note); --ink: var(--note-ink); --soft: var(--note-soft); --bar: var(--note-bar); --hair: var(--note-hair); --open: var(--note-open); position: absolute; width: 50%; padding: 20px 22px 24px; background: var(--win); color: var(--ink); border-radius: 8px; box-shadow: 0 12px 26px var(--shade); rotate: var(--r); }
 .slip p { color: var(--soft); font-size: clamp(1rem, 0.95vw, 1.25rem); line-height: 1.3; margin-bottom: 6px; }
 .slip b { display: block; font: 800 clamp(1.2rem, 1.75vw, 2.1rem)/1.15 var(--display); text-wrap: balance; }
@@ -57,38 +58,38 @@ button.link { border: 0; background: none; color: inherit; text-decoration: unde
 /* On wide screens the notes wait on top of the record, and each one travels to its own row
    when its step comes up. story.ts measures both places. */
 @media (min-width: 860px) and (min-height: 600px) {
-  .slip { transition: translate 0.8s var(--move), scale 0.8s var(--move), rotate 0.8s var(--move), opacity 0.2s; }
+  .slip { transition: translate var(--travel) var(--move), scale var(--travel) var(--move), rotate var(--travel) var(--move), opacity var(--fade); }
   .slip.waits { translate: var(--wait); scale: 0.56; }
-  .slip.joined { translate: var(--row); scale: 0.42; rotate: 0deg; opacity: 0; transition-delay: 0s, 0s, 0s, 0.56s; }
+  .slip.joined { translate: var(--row); scale: 0.42; rotate: 0deg; opacity: 0; transition-delay: 0s, 0s, 0s, calc(var(--travel) - 0.24s); }
   .stage[data-step]:not([data-step='0']) :is(.slips-title, .drops) { opacity: 0; }
   .stage:is([data-queue], [data-step='1']) :is(.rows li.on, .track a.on) { --late: 0.5s; --met: 0.5s; }
 }
 html:not(.js) .slips { display: none; }
 .entry { display: none; }
 /* Four loose ends run off the bottom of the first screen */
-.drops { position: absolute; inset: 0; z-index: -1; transition: opacity 0.15s; }
+.drops { position: absolute; inset: 0; z-index: -1; transition: opacity var(--fade); }
 .drops i { position: absolute; left: var(--x); top: var(--y); width: 8px; height: 80svh; background: radial-gradient(circle, var(--open-desk) 3.2px, transparent 3.7px) 0 0 / 8px 18px; }
 .drops i:nth-child(1) { --x: 9%; --y: calc(150 * var(--u)); } .drops i:nth-child(2) { --x: 90%; --y: calc(230 * var(--u)); }
 .drops i:nth-child(3) { --x: 31%; --y: calc(340 * var(--u)); } .drops i:nth-child(4) { --x: 70%; --y: calc(440 * var(--u)); }
 
 /* The record */
-.record { grid-area: 1 / 1; align-self: center; transition: opacity 0.3s 0.1s, transform 0.7s var(--ease); }
+.record { grid-area: 1 / 1; align-self: center; transition: opacity var(--fade) 0.1s, transform var(--land) var(--ease); }
 @media (min-width: 860px) and (min-height: 600px) { .js .stage:is(:not([data-step]), [data-step='0']) .record { opacity: 0; transform: scale(0.9); visibility: hidden; } }
 .record-in { padding: 20px 26px 24px; }
 .record-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
 .record h2 { font-size: clamp(1.5rem, 2.1vw, 2rem); }
-.status { padding: 5px 14px; border-radius: 7px; background: var(--bar); font-weight: 700; font-size: 1rem; white-space: nowrap; transition: background-color 0.2s, color 0.2s; }
+.status { padding: 5px 14px; border-radius: 7px; background: var(--bar); font-weight: 700; font-size: 1rem; white-space: nowrap; transition: background-color var(--tint), color var(--tint); }
 .status:not([data-open]) { background: var(--rail); color: var(--brass); }
 .track { --p: 1; position: relative; display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 14px; }
 .track::before, .track::after { content: ''; position: absolute; left: 12px; width: 75%; top: 9px; height: 6px; }
 .track::before { top: 3px; height: 18px; background: radial-gradient(circle, var(--open-rail) 2.6px, transparent 3.1px) 0 50% / 14px 6px repeat-x var(--rail); }
-.track::after { background: var(--brass); transform-origin: 0 0; transform: scaleX(var(--p)); transition: transform 0.5s linear; }
+.track::after { background: var(--brass); transform-origin: 0 0; transform: scaleX(var(--p)); transition: transform var(--leg) linear; }
 .js .track { --p: 0; }
 [data-step='2'] .track { --p: 0.3333; } [data-step='3'] .track { --p: 0.6667; } [data-step='4'] .track, [data-step='5'] .track { --p: 1; }
 [data-step][data-waiting] .track { --p: 0.6667; }
 .track a { position: relative; z-index: 1; min-height: 50px; padding-top: 28px; font-weight: 700; font-size: 1rem; line-height: 1.3; text-decoration: none; color: var(--soft); }
 .track a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.track a::before { content: ''; position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; border: 5px solid var(--rail); background: var(--open-rail); transition: background-color 0.14s var(--met, 0.46s); }
+.track a::before { content: ''; position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; border: 5px solid var(--rail); background: var(--open-rail); transition: background-color var(--tint) var(--met, calc(var(--leg) - 0.04s)); }
 html:not(.js) .track a::before, .track a.on::before { background: var(--brass); }
 .track a.on, .track a[aria-current] { color: var(--ink); }
 .track a[aria-current]::before { border-width: 3px; }
@@ -96,12 +97,12 @@ html:not(.js) .track a::before, .track a.on::before { background: var(--brass); 
 .rows { margin-top: 10px; }
 .rows li { position: relative; display: grid; grid-template-columns: 8.2em 1fr; align-items: center; min-height: 54px; border-top: 1px solid var(--hair); }
 .rows span { color: var(--soft); }
-.rows b { font-size: 1.2rem; line-height: 1.25; clip-path: inset(-4px -8px); transition: clip-path 0.5s var(--late, 0s) linear; }
+.rows b { font-size: 1.2rem; line-height: 1.25; clip-path: inset(-4px -8px); transition: clip-path var(--leg) var(--late, 0s) linear; }
 .rows i { font-style: normal; }
 .rows mark { padding: 0 0.35em 0.05em; border-radius: 5px; background: var(--rail); color: var(--brass); }
-.rows li::after { content: ''; position: absolute; left: 8.2em; right: 0; top: calc(50% - 3px); height: 6px; background: radial-gradient(circle, color-mix(in srgb, var(--open) 55%, var(--win)) 2.6px, transparent 3.1px) 0 0 / 14px 6px; transform-origin: 100% 0; transition: transform 0.5s var(--late, 0s) linear; }
+.rows li::after { content: ''; position: absolute; left: 8.2em; right: 0; top: calc(50% - 3px); height: 6px; background: radial-gradient(circle, color-mix(in srgb, var(--open) 55%, var(--win)) 2.6px, transparent 3.1px) 0 0 / 14px 6px; transform-origin: 100% 0; transition: transform var(--leg) var(--late, 0s) linear; }
 html:not(.js) .rows li::after, .rows li.on::after { transform: scaleX(0); }
-.js .rows li:not(.on) b { clip-path: inset(-4px 100% -4px 0); transition-duration: 0.15s; }
+.js .rows li:not(.on) b { clip-path: inset(-4px 100% -4px 0); transition-duration: var(--tint); }
 @media (prefers-reduced-motion: no-preference) {
   /* It arrives in brass, then becomes part of the record */
   .js .rows li.on b { animation: settle 1.3s var(--late, 0s) backwards; }
@@ -110,15 +111,15 @@ html:not(.js) .rows li::after, .rows li.on::after { transform: scaleX(0); }
 .slot { display: grid; margin-top: 6px; padding-top: 18px; border-top: 3px solid var(--ink); }
 .slot > * { grid-area: 1 / 1; }
 /* The question slides over the cost and takes its place until someone answers it */
-.cost { transition: opacity 0.14s 0.1s; }
-[data-waiting] .cost { opacity: 0; transition: opacity 0.2s var(--late, 0s); }
+.cost { transition: opacity var(--tint) 0.1s; }
+[data-waiting] .cost { opacity: 0; transition: opacity var(--fade) var(--late, 0s); }
 .cost h3 { font-size: clamp(1.35rem, 1.8vw, 1.6rem); }
 .cost p { margin-top: 8px; font-size: clamp(1.15rem, 1.45vw, 1.3rem); color: var(--soft); }
 .cost p:focus { outline: none; }
 .cost p:focus-visible { outline: 3px solid var(--open); }
 @media (min-width: 860px) and (min-height: 600px) { .slot { --late: 0.8s; } }
-.ai { position: relative; z-index: 1; padding: 14px 18px 16px; margin: -4px -8px 0; border: 3px dashed var(--open); border-radius: 9px; background: var(--win); transition: opacity 0.2s var(--late, 0s), transform 0.32s var(--late, 0s) var(--ease), visibility 0s var(--late, 0s); }
-.ai[inert] { opacity: 0; transform: translateY(12px); visibility: hidden; transition: opacity 0.1s, transform 0s 0.1s, visibility 0s 0.1s; }
+.ai { position: relative; z-index: 1; padding: 14px 18px 16px; margin: -4px -8px 0; border: 3px dashed var(--open); border-radius: 9px; background: var(--win); transition: opacity var(--fade) var(--late, 0s), transform var(--settle) var(--late, 0s) var(--ease), visibility 0s var(--late, 0s); }
+.ai[inert] { opacity: 0; transform: translateY(12px); visibility: hidden; transition: opacity var(--tint), transform 0s var(--tint), visibility 0s var(--tint); }
 .ai h3 { color: var(--open); font-size: 1.3rem; }
 .ai p { margin: 3px 0 12px; }
 .pair { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -152,8 +153,6 @@ html:not(.js) .rows li::after, .rows li.on::after { transform: scaleX(0); }
 .asks ul { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
 .asks a { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 10px 20px 10px 16px; border: 3px dashed var(--open); border-radius: 9px; font-weight: 700; line-height: 1.25; text-decoration: none; }
 .asks a:hover { background: var(--rail); border: 3px solid var(--rail); color: var(--brass); }
-.asks a { transition: transform 0.1s; }
-.asks a:active { transform: scale(0.97); }
 /* When a visitor would want it. Still their open question, so it gets the blue mark. */
 .fit { position: relative; padding-left: 36px; font-weight: 700; }
 .fit::before { content: ''; position: absolute; left: 0; top: calc(0.7em - 4px); width: 27px; height: 8px; background: radial-gradient(circle, var(--open) 2.8px, transparent 3.3px) 0 0 / 9px 8px; }
@@ -199,18 +198,17 @@ caption { text-align: left; font: 800 1.4rem/1.2 var(--display); margin-bottom: 
 /* Story 2: trace a lot */
 .trace-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 26px; }
 .trace-pick p { font: 800 1.4rem/1.2 var(--display); margin-right: 14px; }
-.pick { box-shadow: inset 0 0 0 2px var(--soft); background: none; transition: transform 0.1s; }
+.pick { box-shadow: inset 0 0 0 2px var(--soft); background: none; }
 .pick:hover { box-shadow: inset 0 0 0 3px var(--wire); }
 .pick[aria-pressed='true'] { background: var(--brass); color: var(--on-brass); box-shadow: none; }
 /* Both lots run down the picture side by side. The one being traced turns to brass, and
    the other keeps its blue dots. */
 /* Safari draws thick dotted borders as squares, so these dots are painted instead */
-.trace { --beat: 0.22s; }
 .trace-map { --down: radial-gradient(circle at 50% calc(100% - 3px), var(--open) 2.7px, transparent 3.2px) 0 0 / 6px 11px no-repeat round; --across: radial-gradient(circle at 3px 50%, var(--open) 2.7px, transparent 3.2px) 0 100% / 11px 6px round no-repeat; --drop: 34px; --x: 22px; --arm: 28px; display: grid; gap: 34px; }
 .trace-map li { display: grid; grid-template-columns: 6.2em repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 10px 20px; }
 .trace-map .col { align-self: center; font-size: 1.15rem; color: var(--soft); }
 .trace-map .a { grid-column: 2; } .trace-map .b { grid-column: 3; grid-row: 1; }
-.trace-map p { position: relative; display: grid; align-items: center; min-height: 56px; padding: 10px 16px; border: 2px solid var(--hair); border-radius: 7px; font-weight: 600; line-height: 1.25; color: var(--soft); transition: border-color 0.14s, background-color 0.14s, color 0.14s; }
+.trace-map p { position: relative; display: grid; align-items: center; min-height: 56px; padding: 10px 16px; border: 2px solid var(--hair); border-radius: 7px; font-weight: 600; line-height: 1.25; color: var(--soft); transition: border-color var(--tint), background-color var(--tint), color var(--tint); }
 [data-lot='a'] > .trace-map .a, [data-lot='b'] > .trace-map .b { border-color: var(--wire); background: var(--wire-wash); color: var(--ink); }
 .trace-map li + li p::before, .trace-map li + li p::after { content: ''; position: absolute; left: var(--x); bottom: calc(100% + 2px); width: 6px; height: var(--drop); background: var(--down); }
 /* The brass grows over the dots, which stay underneath. Clipping them would be simpler, but
@@ -367,7 +365,7 @@ caption { text-align: left; font: 800 1.4rem/1.2 var(--display); margin-bottom: 
 details { position: relative; }
 summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
-summary::after { content: ''; flex: none; width: 11px; height: 11px; margin-right: 6px; border: solid currentColor; border-width: 0 4px 4px 0; transform: translateY(-3px) rotate(45deg); transition: transform 0.2s var(--ease); }
+summary::after { content: ''; flex: none; width: 11px; height: 11px; margin-right: 6px; border: solid currentColor; border-width: 0 4px 4px 0; transform: translateY(-3px) rotate(45deg); transition: transform var(--quick) var(--ease); }
 summary:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
 details[open] summary::after { transform: translateY(3px) rotate(225deg); }
 .sys summary { width: fit-content; min-height: 44px; margin-top: 6px; font-weight: 700; }
@@ -379,10 +377,10 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
 .told .w { display: inline-block; }
 @media (prefers-reduced-motion: no-preference) {
   :root { interpolate-size: allow-keywords; }
-  details::details-content { height: 0; overflow-y: clip; transition: height 0.3s var(--ease), content-visibility 0.3s allow-discrete; }
-  details[open]::details-content { height: auto; transition-duration: 0.45s; }
-  [open] > .told .w { animation: word 0.45s calc(0.06s + var(--i) * 0.026s) var(--ease) backwards; }
-  [open] > .told li::before { animation: stamp-small 0.45s calc(0.06s + var(--i) * 0.026s) var(--ease) backwards; }
+  details::details-content { height: 0; overflow-y: clip; transition: height var(--quick) var(--ease), content-visibility var(--quick) allow-discrete; }
+  details[open]::details-content { height: auto; transition-duration: var(--settle); }
+  [open] > .told .w { animation: word var(--settle) calc(0.06s + var(--i) * 0.026s) var(--ease) backwards; }
+  [open] > .told li::before { animation: stamp-small var(--settle) calc(0.06s + var(--i) * 0.026s) var(--ease) backwards; }
   @keyframes word { from { opacity: 0; translate: 0 0.9em; scale: 0.7; } 45% { opacity: 1; } }
 }
 @media (max-width: 959px) {
@@ -407,7 +405,7 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
 .method { counter-reset: m; position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px clamp(34px, 4vw, 64px); }
 .method::before, .method::after { content: ''; position: absolute; left: 0; right: calc(33% - 48px); top: 21px; height: 6px; }
 .method::before { background: radial-gradient(circle, var(--open-desk) 2.4px, transparent 2.9px) 0 0 / 18px 6px; }
-.method::after { background: var(--wire); transform-origin: 0 0; transition: transform 1.1s linear; }
+.method::after { background: var(--wire); transform-origin: 0 0; }
 .method li { counter-increment: m; position: relative; z-index: 1; }
 .method li::before { content: counter(m); display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 20px; border-radius: 10px; background: var(--brass); color: var(--on-brass); font: 900 1.5rem/1 var(--display); box-shadow: inset 0 0 0 2px var(--wire), 0 0 0 10px var(--desk); }
 .method h3 { font-size: 1.5rem; margin-bottom: 8px; }
@@ -440,8 +438,8 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
 .seat { display: grid; grid-template-columns: 4fr 8fr; gap: 28px clamp(36px, 5vw, 80px); align-items: start; margin-top: clamp(64px, 6vw, 96px); }
 .seat-text h3 { font-size: clamp(1.7rem, 2.6vw, 2.5rem); font-weight: 900; letter-spacing: -0.02em; line-height: 1.08; }
 .seat-text p { margin-top: 12px; color: var(--desk-soft); font-size: 1.2rem; }
-.turns { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); margin: calc(var(--pad) * -1) calc(var(--pad) * -1) var(--pad); padding: 14px var(--pad); border-radius: 14px 14px 0 0; background: linear-gradient(var(--brass), var(--brass)) var(--pad) 22px / calc((100% - 2 * var(--pad)) * var(--done)) 8px no-repeat, radial-gradient(circle, var(--open-rail) 2.4px, transparent 2.9px) 0 23px / 16px 6px repeat-x var(--rail); color: var(--rail-ink); font-weight: 700; transition: background-size 0.5s linear; }
-.turns li::before { content: ''; display: block; width: 24px; height: 24px; margin-bottom: 6px; border-radius: 6px; border: 6px solid var(--rail); background: var(--open-rail); transition: background-color 0.14s; }
+.turns { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); margin: calc(var(--pad) * -1) calc(var(--pad) * -1) var(--pad); padding: 14px var(--pad); border-radius: 14px 14px 0 0; background: linear-gradient(var(--brass), var(--brass)) var(--pad) 22px / calc((100% - 2 * var(--pad)) * var(--done)) 8px no-repeat, radial-gradient(circle, var(--open-rail) 2.4px, transparent 2.9px) 0 23px / 16px 6px repeat-x var(--rail); color: var(--rail-ink); font-weight: 700; transition: background-size var(--leg) linear; }
+.turns li::before { content: ''; display: block; width: 24px; height: 24px; margin-bottom: 6px; border-radius: 6px; border: 6px solid var(--rail); background: var(--open-rail); transition: background-color var(--tint); }
 .demo { --done: 0; }
 [data-turn='2'] { --done: 0.25; } [data-turn='3'] { --done: 0.5; } [data-turn='4'] { --done: 0.75; } [data-turn='5'] { --done: 1; }
 [data-turn='2'] .turns li:nth-child(-n + 1)::before, [data-turn='3'] .turns li:nth-child(-n + 2)::before, [data-turn='4'] .turns li:nth-child(-n + 3)::before, [data-turn='5'] .turns li::before { background: var(--brass); border-width: 0; }
@@ -469,7 +467,7 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
 .rule { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .toggle { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 18px; border: 0; border-radius: 9px; background: none; box-shadow: inset 0 0 0 2px var(--soft); font-weight: 700; }
 .toggle:hover { box-shadow: inset 0 0 0 3px var(--ink); }
-.toggle::before { content: ''; width: 34px; height: 20px; border-radius: 10px; background: radial-gradient(circle at 10px 10px, var(--win) 6.5px, transparent 7px) var(--soft); transition: background-position 0.16s var(--move), background-color 0.16s; }
+.toggle::before { content: ''; width: 34px; height: 20px; border-radius: 10px; background: radial-gradient(circle at 10px 10px, var(--win) 6.5px, transparent 7px) var(--soft); transition: background-position var(--tint) var(--move), background-color var(--tint); }
 .toggle[aria-pressed='true']::before { background-position: 14px 0; background-color: var(--ink); background-image: radial-gradient(circle at 10px 10px, var(--win) 6.5px, var(--ink) 7px); }
 .result { flex-basis: 100%; margin-top: 8px; padding: 14px 18px 14px 50px; position: relative; border-radius: 9px; background: var(--rail); color: var(--rail-ink); font-weight: 700; font-size: 1.15rem; }
 .result::before { content: ''; position: absolute; left: 18px; top: calc(50% - 9px); width: 18px; height: 18px; border-radius: 4px; border: 3px dashed var(--open-rail); }
@@ -481,7 +479,7 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
 /* Experience: one line, top to bottom */
 .roles { position: relative; }
 .role { position: relative; display: grid; grid-template-columns: 1fr minmax(0, 480px); gap: 24px clamp(36px, 6vw, 110px); align-items: center; padding: 0 0 64px 66px; }
-.role::before { content: ''; position: absolute; z-index: 1; left: 0; top: 2px; width: var(--track); height: var(--track); border-radius: 7px; border: 4px solid var(--rail); background: var(--brass); transition: background-color 0.14s; }
+.role::before { content: ''; position: absolute; z-index: 1; left: 0; top: 2px; width: var(--track); height: var(--track); border-radius: 7px; border: 4px solid var(--rail); background: var(--brass); transition: background-color var(--tint); }
 .roles-line { position: relative; }
 /* It starts a little above the first marker and has round ends, so neither looks cut off */
 .roles-line .rail { left: 0; top: -16px; bottom: 80px; border-radius: 10px; }
@@ -544,7 +542,7 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
 .text .hold, .hold { width: fit-content; margin-top: 18px; padding: 5px 14px; border: 3px dashed var(--open); border-radius: 9px; color: var(--open); font-size: 1.0625rem; font-weight: 700; }
 .where { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: clamp(44px, 4.4vw, 72px); }
 .where::before { content: ''; position: absolute; inset: 0 0 auto; height: var(--track); border-radius: 10px; background: radial-gradient(circle, var(--open-rail) 3.4px, transparent 3.9px) 4px 50% / 20px var(--track) repeat-x var(--rail); }
-.where li { --leg: 0.4s; --at: calc(var(--i, 0) * var(--leg)); position: relative; padding: calc(var(--track) + 16px) 22px 0 0; }
+.where li { --at: calc(var(--i, 0) * var(--leg)); position: relative; padding: calc(var(--track) + 16px) 22px 0 0; }
 .where li::before { content: ''; position: absolute; z-index: 2; left: 0; top: 0; width: var(--track); height: var(--track); border: 4px solid var(--rail); border-radius: 7px; background: var(--brass); }
 .where .here::before { border: 0; }
 .where .open::before { content: none; }
@@ -563,14 +561,13 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
 .match { display: grid; gap: 14px; }
 .match li { display: grid; grid-template-columns: var(--cols); }
 .have, .none, .ask { min-height: 76px; border-radius: 9px; line-height: 1.25; }
-.have { position: relative; z-index: 1; display: flex; align-items: center; padding: 12px 14px 12px 50px; border: 3px dashed var(--open); background: none; color: var(--ink); font-weight: 700; text-align: left; transition: background-color 0.14s, scale 0.1s; }
-.have::before { content: ''; position: absolute; left: 14px; top: calc(50% - 12px); width: 24px; height: 24px; border: 2.5px solid var(--soft); border-radius: 5px; background: var(--win); transition: background-color 0.14s, border-color 0.14s; }
+.have { position: relative; z-index: 1; display: flex; align-items: center; padding: 12px 14px 12px 50px; border: 3px dashed var(--open); background: none; color: var(--ink); font-weight: 700; text-align: left; }
+.have::before { content: ''; position: absolute; left: 14px; top: calc(50% - 12px); width: 24px; height: 24px; border: 2.5px solid var(--soft); border-radius: 5px; background: var(--win); transition: background-color var(--tint), border-color var(--tint); }
 .have::after { content: ''; position: absolute; left: 23px; top: calc(50% - 8px); width: 6px; height: 12px; border: solid var(--on-brass); border-width: 0 3px 3px 0; rotate: 42deg; opacity: 0; }
 .have[aria-pressed='true'] { border: 3px solid var(--wire); background: var(--win); }
 .have[aria-pressed='true']::before { background: var(--brass); border-color: var(--wire); }
 .have[aria-pressed='true']::after { opacity: 1; }
 .have:enabled:hover { background: light-dark(#264b8f, var(--wire-wash)); }
-.have:enabled:active { scale: 0.97; }
 .have:disabled { cursor: default; }
 .none { display: grid; align-items: center; padding: 12px 14px; color: var(--soft); font-weight: 600; }
 .tie { --p: 0; position: relative; align-self: center; height: 8px; background: radial-gradient(circle, var(--open) 2.8px, transparent 3.3px) 0 50% / 11px 8px round; }
@@ -589,15 +586,15 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
    - pictures move: pieces drop, slide and snap together;
    - a line draws at a steady speed, and each thing it reaches lights up and answers;
    - words never move. They light up where they are, once, and are never dim while they wait. */
-.motion .words.in .w { animation: lit 0.45s calc(0.1s + var(--i, 0) * 0.05s) backwards; }
-.motion .calm.in { animation: dim 0.6s 0.12s backwards; }
+.motion .words.in .w { animation: lit var(--settle) calc(0.1s + var(--i, 0) * 0.05s) backwards; }
+.motion .calm.in { animation: dim var(--land) 0.1s backwards; }
 .navy { --blue: var(--open-desk); }
 /* The fade is in the color. With opacity, every word would get a graphics layer of its own. */
 @keyframes lit { from { color: color-mix(in srgb, var(--blue, var(--open)) 35%, transparent); } }
 @keyframes dim { from { opacity: 0.2; } }
 
 /* A whole picture rises into its place, and its parts follow */
-.motion .panel { transition: translate 0.7s var(--ease), scale 0.7s var(--ease); }
+.motion .panel { transition: translate var(--land) var(--ease), scale var(--land) var(--ease); }
 .motion .panel:not(.in) { translate: 0 var(--rise, 56px); scale: 0.95; }
 
 :is(.chain li, .route li, .asks li, .job) { --lx: -34; --ly: 22; --lr: -5; }
@@ -605,20 +602,18 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
 :is(.chain li, .route li, .asks li, .job):nth-child(3n) { --lx: 30; --ly: 26; --lr: 6; }
 .motion :is(.chain:not(.in), .route:not(.in)) li { translate: calc(var(--lx) * 1px) calc(var(--ly) * 1px); rotate: calc(var(--lr) * 1deg); }
 /* The questions are boxes full of words, so they open from the side instead of flying */
-.motion .asks li { transition: clip-path 0.5s calc(var(--i, 0) * 0.07s) var(--move); clip-path: inset(-6px); }
+.motion .asks li { transition: clip-path var(--settle) calc(var(--i, 0) * var(--next)) var(--move); clip-path: inset(-6px); }
 .motion .asks ul:not(.in) li { clip-path: inset(-6px 100% -6px -6px); }
 
 /* Boxes on a line settle first. Then a small square runs down the line, and each box it
    reaches lights up and swells for a moment. */
-.motion :is(.chain, .route) li { --at: calc(0.35s + var(--i, 0) * var(--beat)); transition: translate 0.55s calc(var(--i, 0) * 0.05s) var(--join), rotate 0.55s calc(var(--i, 0) * 0.05s) var(--join), border-color 0.14s var(--at); }
-.motion .route { --beat: 0.3s; }
-.motion .mini-flow { --beat: 0.24s; }
-.motion .mini-flow li { --at: calc(0.15s + var(--i, 0) * var(--beat)); transition: border-color 0.14s var(--at); }
+.motion :is(.chain, .route) li { --at: calc(0.4s + var(--i, 0) * var(--beat)); transition: translate var(--land) calc(var(--i, 0) * var(--next)) var(--join), rotate var(--land) calc(var(--i, 0) * var(--next)) var(--join), border-color var(--tint) var(--at); }
+.motion .mini-flow li { --at: calc(0.15s + var(--i, 0) * var(--beat)); transition: border-color var(--tint) var(--at); }
 .motion .chain li::after { transform-origin: 0 0; transition: transform var(--beat) var(--at) linear; }
 .motion :is(.route, .mini-flow) li::before { transition: transform var(--beat) calc(var(--at) - var(--beat)) linear; }
 .motion :is(.chain, .route, .mini-flow):not(.in) li { border-color: var(--rule); }
 .motion .chain:not(.in) li::after, .motion :is(.route, .mini-flow):not(.in) li::before { transform: var(--flat, scaleX(0)); }
-.motion :is(.chain, .route, .mini-flow).in li { animation: pop 0.45s var(--at) var(--ease); }
+.motion :is(.chain, .route, .mini-flow).in li { animation: pop var(--settle) var(--at) var(--ease); }
 @keyframes pop { 30% { scale: 1.09; } }
 .motion :is(.route, .mini-flow) li + li::after {
   --off: 40px; content: ''; position: absolute; z-index: 1; left: -9px; top: calc(50% - 9px); width: 18px; height: 18px;
@@ -631,30 +626,29 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
 /* The plan is drawn first. Then every cost runs at the same speed, so the one that goes over
    plan is the last to stop. The reveals end a little past the edge, because Safari can skip
    the last frame. */
-.motion .bars .plan { transition: clip-path 0.45s linear; clip-path: inset(0 -8px 0 0); }
-.motion .bars .real { transition: clip-path calc(var(--n) * 14ms) 0.45s linear; clip-path: inset(0 -8px 0 0); }
+.motion .bars .plan { transition: clip-path var(--leg) linear; clip-path: inset(0 -8px 0 0); }
+.motion .bars .real { transition: clip-path calc(var(--n) * 14ms) var(--leg) linear; clip-path: inset(0 -8px 0 0); }
 .motion .bars:not(.in) :is(.plan, .real) { clip-path: inset(0 100% 0 0); }
-.motion .bars td:last-child { transition: opacity 0.2s calc(0.45s + var(--n) * 14ms); }
+.motion .bars td:last-child { transition: opacity var(--fade) calc(var(--leg) + var(--n) * 14ms); }
 .motion .bars:not(.in) td:last-child { opacity: 0; }
-.motion .bars.in .over { animation: warn 0.9s calc(0.45s + var(--n) * 14ms) 1; }
+.motion .bars.in .over { animation: warn 0.9s calc(var(--leg) + var(--n) * 14ms); }
 @keyframes warn { 0%, 50%, 100% { background: color-mix(in srgb, var(--open) 22%, transparent); } 25%, 75% { background: color-mix(in srgb, var(--open) 62%, transparent); } }
 
 /* The line leaves the transcript and writes the report one part at a time */
-.motion .said mark { transition: text-decoration-color 0.2s 0.35s; }
+.motion .said mark { transition: text-decoration-color var(--fade) 0.35s; }
 .motion .said:not(.in) mark { text-decoration-color: transparent; }
-.motion .report { --beat: 0.26s; }
 .motion .report div { --at: calc(0.5s + var(--i, 0) * var(--beat)); }
 .motion .report div::before { transition: transform var(--beat) var(--at) linear; }
 .motion .report:not(.in) div::before { transform: scaleY(0); }
-.motion .report div::after { transition: background-color 0.14s var(--at); }
+.motion .report div::after { transition: background-color var(--tint) var(--at); }
 .motion .report:not(.in) div::after { background: var(--open); scale: 0.4; }
-.motion .report.in div::after { animation: stamp-small 0.5s var(--at) var(--ease) backwards; }
-.motion .report dd { transition: opacity 0.2s calc(var(--at) + 0.06s), translate 0.5s calc(var(--at) + 0.06s) var(--ease); }
+.motion .report.in div::after { animation: stamp-small var(--settle) var(--at) var(--ease) backwards; }
+.motion .report dd { transition: opacity var(--fade) calc(var(--at) + 0.06s), translate var(--settle) calc(var(--at) + 0.06s) var(--ease); }
 .motion .report:not(.in) dd { opacity: 0; translate: 26px 0; }
 
 /* The jobs are dealt onto the board */
-.motion .board section { --deal: calc(var(--s, 0) * 0.12s); }
-.motion .job { transition: translate 0.6s calc(var(--deal) + var(--i, 0) * 0.09s) var(--ease), rotate 0.6s calc(var(--deal) + var(--i, 0) * 0.09s) var(--ease), opacity 0.2s calc(var(--deal) + var(--i, 0) * 0.09s); }
+.motion .board section { --deal: calc(var(--s, 0) * var(--next)); }
+.motion .job { --at: calc(var(--deal) + var(--i, 0) * var(--next)); transition: translate var(--land) var(--at) var(--ease), rotate var(--land) var(--at) var(--ease), opacity var(--fade) var(--at); }
 .motion .board section:not(.in) .job { opacity: 0; translate: calc(var(--lx) * 1px) -70px; rotate: calc(var(--lr) * 2deg); }
 /* The van is lifted out of Inspecting and set down under Needs parts. reveal.ts measures the way. */
 .motion #van { position: relative; z-index: 1; }
@@ -676,65 +670,64 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
 .motion #trace .trace-map:not(.in) p { border-color: var(--hair); background: none; color: var(--soft); }
 .motion #trace .trace-map:not(.in) li p::after { background-size: 6px 0; border-color: transparent; }
 @media (prefers-reduced-motion: no-preference) {
-  .js [data-lot='a'] > .trace-map.in .a, .js [data-lot='b'] > .trace-map.in .b { animation: pop 0.45s calc(var(--i, 0) * var(--beat)) var(--ease); }
+  .js [data-lot='a'] > .trace-map.in .a, .js [data-lot='b'] > .trace-map.in .b { animation: pop var(--settle) calc(var(--i, 0) * var(--beat)) var(--ease); }
 }
 
-.motion :is(.mini-pipe li, .mini-week b, .mini-doc span) { transition: clip-path 0.5s calc(0.1s + var(--i, 0) * 0.13s) var(--move), translate 0.5s calc(0.1s + var(--i, 0) * 0.13s) var(--ease); clip-path: inset(-6px); }
+.motion :is(.mini-pipe li, .mini-week b, .mini-doc span) { --at: calc(0.1s + var(--i, 0) * var(--next)); transition: clip-path var(--settle) var(--at) var(--move), translate var(--settle) var(--at) var(--ease); clip-path: inset(-6px); }
 .motion .mini:not(.in) :is(.mini-pipe li, .mini-week b, .mini-doc span) { clip-path: inset(-6px calc(100% + 6px) -6px -6px); translate: -40px 0; }
-.motion .mini-lesson li { transition: clip-path 0.55s calc(0.1s + var(--i, 0) * 0.13s) var(--ease); clip-path: inset(-8px 0 0); }
+.motion .mini-lesson li { transition: clip-path var(--settle) calc(0.1s + var(--i, 0) * var(--next)) var(--ease); clip-path: inset(-8px 0 0); }
 .motion .mini:not(.in) .mini-lesson li { clip-path: inset(100% 0 0); }
-.motion .mini-chat p { transform-origin: 0 100%; transition: opacity 0.14s calc(0.1s + var(--i, 0) * 0.55s), scale 0.45s calc(0.1s + var(--i, 0) * 0.55s) var(--ease); }
+.motion .mini-chat p { transform-origin: 0 100%; transition: opacity var(--tint) calc(0.1s + var(--i, 0) * 0.55s), scale var(--settle) calc(0.1s + var(--i, 0) * 0.55s) var(--ease); }
 .motion .mini-chat p + p { transform-origin: 100% 100%; }
 .motion .mini:not(.in) .mini-chat p { opacity: 0; scale: 0.4; }
-.motion .checks .done::before, .motion .checks .done::after { --at: calc(0.3s + var(--i, 0) * 0.3s); transition: background-color 0.14s var(--at), border-color 0.14s var(--at), opacity 0.14s var(--at); }
-.motion :is(.mini, .board section).in .checks .done::before { animation: pop 0.45s var(--at) var(--ease); }
+.motion .checks .done::before, .motion .checks .done::after { --at: calc((var(--i, 0) + 1) * var(--beat)); transition: background-color var(--tint) var(--at), border-color var(--tint) var(--at), opacity var(--tint) var(--at); }
+.motion :is(.mini, .board section).in .checks .done::before { animation: pop var(--settle) var(--at) var(--ease); }
 .motion :is(.mini, .board section):not(.in) .checks .done::before { background: none; border-color: var(--soft); }
 .motion :is(.mini, .board section):not(.in) .checks .done::after { opacity: 0; }
-.motion .graded i { transition: background-color 0.4s calc(0.2s + var(--i, 0) * 0.16s); }
-.motion .mini.in .graded i { animation: pop 0.45s calc(0.2s + var(--i, 0) * 0.16s) var(--ease); }
+.motion .graded i { transition: background-color var(--settle) calc((var(--i, 0) + 1) * var(--next)); }
+.motion .mini.in .graded i { animation: pop var(--settle) calc((var(--i, 0) + 1) * var(--next)) var(--ease); }
 .motion .mini:not(.in) .graded { --1: #6b6a68; --2: #8c8782; --3: #a39a92; --4: #8b9294; --5: #b4b2ae; }
 
 /* The line runs as far as the work got. The square stops there and pulls twice, ready to go on. */
 .motion .where li::after { transition: transform var(--leg) var(--at) linear; }
 .motion .where:not(.in) li::after { transform: var(--flat, scaleX(0)); }
-.motion .where li::before { transition: background-color 0.14s var(--at); }
+.motion .where li::before { transition: background-color var(--tint) var(--at); }
 .motion .where:not(.in) li::before { background: var(--open-rail); }
 .motion .where:not(.in) .here::before { scale: 0.4; }
-.motion .where.in li:nth-child(-n + 3)::before { animation: pop 0.45s var(--at) var(--ease); }
-.motion .where.in .here::before { animation: stamp-small 0.55s var(--at) var(--ease) backwards, pull-on 0.9s calc(var(--at) + 0.8s) var(--move) 2; }
+.motion .where.in li:nth-child(-n + 3)::before { animation: pop var(--settle) var(--at) var(--ease); }
+.motion .where.in .here::before { animation: stamp-small var(--settle) var(--at) var(--ease) backwards, pull-on 1.1s calc(var(--at) + 0.8s) var(--move) 2; }
 @keyframes pull-on { 0%, 100% { translate: 0 0; } 45%, 60% { translate: var(--on, 26px 0); } }
 
 /* Both halves of a line come in from their own side, and then the tie finds its way across.
    An answer stays blue until its tie arrives. A line the visitor presses doesn't wait for
    its turn. */
-.motion .match li { --turn: calc(var(--i, 0) * var(--step, 0.06s)); --go: calc(var(--turn) + 0.4s); }
+.motion .match li { --turn: calc(var(--i, 0) * var(--step, var(--next))); --go: calc(var(--turn) + 0.4s); }
 .motion .match li[data-used] { --turn: 0s; --go: 0s; }
-.motion .match :is(.have, .ask) { transition: translate 0.6s var(--turn) var(--ease), rotate 0.6s var(--turn) var(--ease), background-color 0.14s, scale 0.1s; }
+.motion .match :is(.have, .ask) { transition: translate var(--land) var(--turn) var(--ease), rotate var(--land) var(--turn) var(--ease), background-color var(--tint), scale var(--press); }
 .motion .match li:not(.in) .have { translate: calc(var(--side, 46px) * -1) 0; rotate: -4deg; }
 .motion .match li:not(.in) .ask { translate: var(--side, 46px) 0; rotate: 3deg; }
-.motion .tie { transition: opacity 0.2s var(--turn); }
+.motion .tie { transition: opacity var(--fade) var(--turn); }
 .motion .match li:not(.in) .tie { opacity: 0; }
-.motion .tie::after { transition: transform 0.45s var(--go) linear; }
+.motion .tie::after { transition: transform var(--leg) var(--go) linear; }
 .motion .match li:not(.in) .tie::after { transform: scaleX(0); }
-.motion .match .in[data-is='yes'] > .ask { animation: pop 0.45s calc(var(--go) + 0.42s) var(--ease), still-open calc(var(--go) + 0.42s); }
-.motion .match .in[data-is='yes'] .ask span { animation: still-blue calc(var(--go) + 0.42s); }
+.motion .match .in[data-is='yes'] > .ask { animation: pop var(--settle) calc(var(--go) + var(--leg) - 0.03s) var(--ease), still-open calc(var(--go) + var(--leg) - 0.03s); }
+.motion .match .in[data-is='yes'] .ask span { animation: still-blue calc(var(--go) + var(--leg) - 0.03s); }
 .motion .match li:not(.in) .ask { border: 3px dashed var(--open); }
 .motion .match li:not(.in) .ask span { color: var(--open); }
 @keyframes still-open { from, to { border-color: var(--open); border-style: dashed; } }
 @keyframes still-blue { from, to { color: var(--open); } }
-.motion .match [data-used] .have[aria-pressed='true']::before { animation: stamp-small 0.4s var(--ease); }
+.motion .match [data-used] .have[aria-pressed='true']::before { animation: stamp-small var(--settle) var(--ease); }
 
 /* Each number is stamped as the line reaches it */
-.motion .method { --leg: 0.5s; }
 .motion .method::after { transition: transform calc(var(--leg) * 2) linear; }
 .motion .method:not(.in)::after { transform: scaleX(0); }
-.motion .method li::before { transition: background-color 0.14s calc(var(--i, 0) * var(--leg)), color 0.14s calc(var(--i, 0) * var(--leg)); }
+.motion .method li::before { transition: background-color var(--tint) calc(var(--i, 0) * var(--leg)), color var(--tint) calc(var(--i, 0) * var(--leg)); }
 .motion .method li:not(.in)::before { background: var(--open-desk); color: var(--on-open); }
-.motion .method li.in::before { animation: stamp 0.55s calc(var(--i, 0) * var(--leg)) var(--ease); }
+.motion .method li.in::before { animation: stamp var(--settle) calc(var(--i, 0) * var(--leg)) var(--ease); }
 @keyframes stamp { 0% { scale: 1.45; rotate: -10deg; } }
 /* The arch and the line leave together and meet again at the next decision. The dots keep
    walking for a moment, because the models are at work, and the decision stamps them. */
-.motion .relay li { --n: var(--i, 0); --go: 0.45s; }
+.motion .relay li { --n: var(--i, 0); --go: var(--leg); }
 .motion .arch { transition: clip-path var(--go) calc(var(--n) * var(--go)) linear; clip-path: inset(-10px); }
 /* In steps of 2px, so the dots are redrawn 26 times a second and not at every frame */
 .motion .relay li.in .arch { animation: walk 3s steps(78); }
@@ -742,23 +735,23 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
 .motion .relay li:not(.in) .arch { clip-path: var(--shut, inset(-2px calc(100% + 2px) -2px -2px)); }
 .motion .mine::before, .motion .relay li::before { transition: transform var(--go) calc(var(--n) * var(--go)) linear; }
 .motion .relay li:not(.in)::before, .motion .relay li:not(.in) .mine::before { transform: var(--flat, scaleX(0)); }
-.motion .mine::after { --at: calc((var(--n) + 1) * var(--go) - 0.06s); transition: background-color 0.14s var(--at); }
+.motion .mine::after { --at: calc((var(--n) + 1) * var(--go) - 0.06s); transition: background-color var(--tint) var(--at); }
 .motion .relay li:not(.in) .mine::after { background: var(--open-desk); scale: 0.4; }
-.motion .relay li.in .mine::after { animation: stamp-small 0.55s var(--at) var(--ease) backwards; }
+.motion .relay li.in .mine::after { animation: stamp-small var(--settle) var(--at) var(--ease) backwards; }
 @keyframes stamp-small { 0% { scale: 0.4; } 35% { scale: 1.5; rotate: 12deg; } }
-.motion .live h4 { transition: color 0.14s calc((var(--n) + 1) * var(--go) - 0.06s); }
+.motion .live h4 { transition: color var(--tint) calc((var(--n) + 1) * var(--go) - 0.06s); }
 .motion .live:not(.in) h4 { color: var(--open-desk); }
 @media (prefers-reduced-motion: no-preference) {
   /* The headline is in view from the start, so it lights up word by word where it stands */
-  h1 .w { animation: lit 0.45s calc(var(--i) * 0.06s) backwards; }
+  h1 .w { animation: lit var(--settle) calc(var(--i) * 0.05s) backwards; }
   /* The next decision fades in, and its buttons follow */
-  .js .demo:not([data-turn='1']) .turn { animation: lit-in 0.35s; }
-  .js .demo:not([data-turn='1']) .choices > * { animation: p-up 0.4s 0.15s var(--ease) backwards; }
+  .js .demo:not([data-turn='1']) .turn { animation: lit-in var(--settle); }
+  .js .demo:not([data-turn='1']) .choices > * { animation: p-up var(--settle) 0.15s var(--ease) backwards; }
   .js .demo:not([data-turn='1']) .choices > * + * { animation-delay: 0.25s; }
   @keyframes lit-in { from { opacity: 0; } }
-  .js [data-turn='4'] .diff ins { animation: p-draw 0.6s 0.4s linear backwards; }
+  .js [data-turn='4'] .diff ins { animation: p-draw var(--land) 0.4s linear backwards; }
   /* The notes land one after another when the page opens */
-  .js .slip { animation: land 0.6s calc(0.15s + var(--i, 0) * 0.1s) var(--ease) backwards; }
+  .js .slip { animation: land var(--land) calc(0.15s + var(--i, 0) * var(--next)) var(--ease) backwards; }
   @keyframes land { from { opacity: 0; translate: 0 110px; rotate: calc(var(--r) * -4); } }
 }
 @media (max-width: 1199px) {
@@ -791,7 +784,7 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
   /* The line runs down from one number to the next */
   .method li:not(:last-child)::after { content: ''; position: absolute; left: 21px; top: 24px; bottom: -54px; width: 6px; background: linear-gradient(var(--wire), var(--wire)) 0 0 / 6px 100% no-repeat, radial-gradient(circle, var(--open-desk) 2.4px, transparent 2.9px) 0 0 / 6px 18px; }
   .motion .method li { --i: 0; }
-  .motion .method li:not(:last-child)::after { transition: background-size 0.5s 0.15s linear; }
+  .motion .method li:not(:last-child)::after { transition: background-size var(--leg) 0.15s linear; }
   .motion .method li:not(.in)::after { background-size: 6px 0, 6px 18px; }
 }
 @media (max-width: 959px) {
@@ -829,9 +822,9 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
   .slip.met::before { transform: none; }
   /* The note is joined up, but its question stays open until the last step */
   .sheet.met b + b { color: var(--open); }
-  .motion .slip { transition: translate 0.65s var(--ease), rotate 0.65s var(--ease), scale 0.65s var(--ease), opacity 0.16s, box-shadow 0s 0.2s; }
-  .motion .slip::before { transition: transform 0.25s var(--ease); }
-  .drops i { transition: opacity 0.3s; }
+  .motion .slip { transition: translate var(--land) var(--ease), rotate var(--land) var(--ease), scale var(--land) var(--ease), opacity var(--fade), box-shadow 0s var(--beat); }
+  .motion .slip::before { transition: transform var(--beat) linear; }
+  .drops i { transition: opacity var(--fade); }
   .slips:has(.note.met) .drops i:nth-child(1), .slips:has(.chat.met) .drops i:nth-child(2), .slips:has(.inbox.met) .drops i:nth-child(3), .slips:has(.sheet.met) .drops i:nth-child(4) { opacity: 0; }
   .motion .slip:not(.in) { translate: var(--from, 70px) 56px; rotate: calc(var(--r) * -6); scale: 1.4; opacity: 0; }
   .chat, .sheet { --from: -70px; }
@@ -843,10 +836,10 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
   .entry span { color: var(--soft); font-size: 1.0625rem; }
   .entry b { margin-top: 2px; color: var(--ink); font: 800 1.35rem/1.2 var(--display); }
   .entry i { display: inline-block; margin-top: 10px; padding: 3px 12px; border: 3px dashed var(--open); border-radius: 8px; color: var(--open); font-style: normal; font-weight: 700; }
-  .motion .entry { transition: border-color 0.2s; }
+  .motion .entry { transition: border-color var(--tint); }
   .motion .entry:not(.met) { border-color: var(--open-desk); }
-  .motion .entry > div { transition: transform 0.42s var(--ease), opacity 0.1s; }
-  .motion .entry:not(.met) > div { transform: scale(0.16); opacity: 0; transition-duration: 0.3s; }
+  .motion .entry > div { transition: transform var(--settle) var(--ease), opacity var(--tint); }
+  .motion .entry:not(.met) > div { transform: scale(0.16); opacity: 0; transition-duration: var(--quick); }
   .record-in { padding: 14px 14px 16px; }
   .track { margin-top: 10px; }
   .rows { margin-top: 2px; }
@@ -863,7 +856,7 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
   /* The record fills in when it comes into view, one person after another */
   .rows li:nth-child(2) { --late: 0.15s; } .rows li:nth-child(3) { --late: 0.3s; } .rows li:nth-child(4) { --late: 0.45s; }
   .slot { --late: 0.65s; }
-  .track a:first-child { --met: 0s; } .track a:nth-child(2) { --met: 0.24s; }
+  .track a:first-child { --met: 0s; } .track a:nth-child(2) { --met: calc(var(--leg) / 2); }
 }
 @media (max-width: 719px) {
   /* The unfinished line runs down the side, like the others on a phone */

@@ -190,15 +190,26 @@ stops there and pulls forward twice, and the rest stays dots.
 
 ### How long things take
 
-| What moves | How long |
-| --- | --- |
-| A button or switch answering a press | 0.1 to 0.16 s |
-| A state change, or details opening | 0.2 to 0.5 s |
-| Words lighting up | 0.45 to 0.6 s |
-| A card, box or phone entry settling | 0.4 to 0.7 s |
-| A note traveling to its row | 0.8 s |
-| One stop along a line | 0.2 s (`--beat`) |
-| A whole picture | 1 to 2.5 s |
+The same kind of move takes the same time everywhere. The names are in `src/styles/tokens.css`:
+
+| Name | What moves | Time |
+| --- | --- | --- |
+| `--press` | A button giving way | 0.1 s |
+| `--tint` | A color changing | 0.14 s |
+| `--fade` | Something appearing or leaving where it stands | 0.2 s |
+| `--quick` | An arrow turning, a panel closing | 0.3 s |
+| `--settle` | A small part, a word, a panel opening | 0.45 s |
+| `--land` | A card, a box or a whole picture | 0.6 s |
+| `--travel` | A note crossing to its row, the theme spreading | 0.8 s |
+| `--beat` | A line, to a stop nearby | 0.24 s |
+| `--leg` | A line, to a stop further on | 0.45 s |
+| `--next` | The wait between items in a group | 0.1 s |
+
+- Use one of these before writing a new number.
+- A scene with a story of its own keeps its own times. Those are the van, the five small pictures,
+  the chat and the square's pull at the start.
+- A whole picture is done in 1 to 2.5 seconds.
+- Every button gives way by the same 3 percent.
 
 ### Timing
 
@@ -243,6 +254,11 @@ stops there and pulls forward twice, and the rest stays dots.
 ### The visitor is in charge
 
 - Scrolling belongs to the visitor. Never change its speed, direction or stops.
+- Three things follow the scrolling: the strip, the square on the line, and the job record that
+  stays in place on wide screens. Don't add backgrounds that drift at another speed. They would
+  compete with the line, and moving layers make some people feel sick.
+- A marker lights up when the square's lower edge touches it. A note joins when its middle meets
+  the middle of the square.
 - On phones the first button stops with all the notes still loose, so a press never skips
   them.
 - Changing the theme spreads the new colors from the button in a growing square.
@@ -286,8 +302,10 @@ scrolling, and the sample job still changes with each step.
   open. A browser without them opens it at once, and the words still move. Once the words
   have landed, `startDetails` turns them back into plain text, so a screen reader reads whole
   sentences.
-- Give an observer's margin as a share of the screen, not in pixels. A phone's screen grows
-  when the address bar hides, and a fixed margin then fires at the wrong moment.
+- Use `onLine` in `src/reveal.ts` for anything the square on the line sets off. It measures down
+  from the top of the screen, where the square is. A share of the screen's height is wrong there,
+  because a phone's screen grows when the address bar hides and the square stays put.
+- For anything else, give an observer's margin as a share of the screen.
 - `offsetLeft` and `offsetTop` ignore transforms. Use `spot` in `src/reveal.ts` to measure
   something that may be moved or tilted at that moment.
 - Paint dots with a gradient or a dashed SVG line with round ends. Safari draws thick dotted

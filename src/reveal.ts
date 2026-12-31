@@ -16,9 +16,44 @@ export function spot(el: HTMLElement): { x: number; y: number } {
 // Playing it up there would cost work that nobody sees. The styles are settled once for all.
 export function skipPassed(entries: IntersectionObserverEntry[]): void {
   entries
-    .filter((entry) => entry.isIntersecting && entry.boundingClientRect.bottom < 0)
+    .filter((entry) => entry.boundingClientRect.bottom < 0)
     .flatMap((entry) => entry.target.getAnimations({ subtree: true }))
     .forEach((move) => move.finish());
+}
+
+// Tells when the square on the line reaches something, and when it lets go again. With a share of
+// 0 that is when its lower edge touches the top of the thing. With 0.5 it is when their middles
+// meet, which is where a line joins a note.
+// The square rests at 56svh, a height that stays the same while a phone's address bar comes and
+// goes. So this measures down from the top of the screen. A share of the screen's height would
+// drift away from the square.
+export function onLine(things: Iterable<Element>, share: 0 | 0.5, tell: (touched: Map<Element, boolean>, entries: IntersectionObserverEntry[]) => void): void {
+  const all = [...things];
+  const squares = [...document.querySelectorAll<HTMLElement>('.steps .rail b, .thread b')];
+  let watch: IntersectionObserver | undefined;
+  let edge = 0;
+  const start = () => {
+    const square = squares.find((el) => el.offsetHeight);
+    if (!square) return;
+    const next = Math.round(parseFloat(getComputedStyle(square).top) + square.offsetHeight * (1 - share));
+    if (next === edge) return;
+    edge = next;
+    watch?.disconnect();
+    watch = new IntersectionObserver(
+      (entries) =>
+        tell(
+          new Map(
+            entries.map(({ target, intersectionRatio, boundingClientRect: box }) => [target, box.height > 0 && box.top < edge && intersectionRatio < 1 - share]),
+          ),
+          entries,
+        ),
+      // Whatever is still wholly below the edge hasn't been reached
+      { rootMargin: `-${edge}px 100000px 100000px 100000px`, threshold: share ? [0, share] : [0, 1] },
+    );
+    all.forEach((el) => watch!.observe(el));
+  };
+  requestAnimationFrame(start);
+  addEventListener('resize', start);
 }
 
 export function startReveal(): void {
@@ -147,14 +182,12 @@ export function startReveal(): void {
     near.observe(van.closest('.shot')!);
   }
 
-  // The brass square rides 56% down the screen. A role is met once its top passes that line. On
-  // phones, a note and a step's entry are met at half their height, where they join the line.
-  const met = new IntersectionObserver(
-    (entries) => {
-      entries.forEach(({ target, isIntersecting, intersectionRatio }) => target.classList.toggle('met', target.matches('.entry, .slip') ? intersectionRatio >= 0.5 : isIntersecting));
-      skipPassed(entries);
-    },
-    { rootMargin: '100000px 0px -44% 0px', threshold: [0, 0.5] },
-  );
-  document.querySelectorAll('.role, .entry, .slip').forEach((el) => met.observe(el));
+  // A role is met once the square touches its marker. On phones, a note and a step's entry are
+  // met at half their height, where they join the line.
+  const meet = (touched: Map<Element, boolean>, entries: IntersectionObserverEntry[]) => {
+    touched.forEach((met, el) => el.classList.toggle('met', met));
+    skipPassed(entries);
+  };
+  onLine(all('.role'), 0, meet);
+  onLine(all('.entry, .slip'), 0.5, meet);
 }

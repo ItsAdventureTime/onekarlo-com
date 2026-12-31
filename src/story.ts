@@ -1,5 +1,5 @@
 // The guided opening: four scattered notes become one job record as the page is read.
-import { spot } from './reveal';
+import { onLine, spot } from './reveal';
 
 const STATUS = ['New', 'New', 'Waiting for a part', 'Part ordered', 'Ready to bill', 'Done'];
 
@@ -91,39 +91,46 @@ export function startStory(): void {
   document.querySelector('#ai-add')?.addEventListener('click', () => decide('add'));
   document.querySelector('#ai-skip')?.addEventListener('click', () => decide('skip'));
 
-  let watch: IntersectionObserver | undefined;
+  const passed = new Set<Element>();
   let early: IntersectionObserver | undefined;
   let below: IntersectionObserver | undefined;
 
-  // A step is reached when its heading passes the brass square, 56% down the screen. Wide
-  // screens keep the record beside the steps, so it changes with each one. On phones it comes
-  // after the fourth step, fills in as soon as its top is clearly on the screen, and
-  // only empties again when it has left at the bottom. The margins are shares of the screen
-  // because phones grow taller when the address bar hides.
+  function update(): void {
+    const met = steps.filter((el) => passed.has(el)).length;
+    steps.forEach((el, i) => el.classList.toggle('on', met > i));
+    const next = wide.matches ? met : passed.has(record!) ? Math.max(met, 4) : 0;
+    if (next !== step || !stage!.dataset.step) show(next);
+  }
+
+  // A step is reached when the brass square touches its marker, which sits beside the heading.
+  // Wide screens keep the record beside the steps, so it changes with each one.
+  onLine(
+    steps.map((el) => el.querySelector('h2')!),
+    0,
+    (touched) => {
+      touched.forEach((met, heading) => passed[met ? 'add' : 'delete'](heading.parentElement!));
+      update();
+    },
+  );
+
+  // On phones the record comes after the fourth step, fills in as soon as its top is clearly on
+  // the screen, and only empties again when it has left at the bottom. These margins are shares
+  // of the screen because phones grow taller when the address bar hides.
   function listen(): void {
-    watch?.disconnect();
     early?.disconnect();
     below?.disconnect();
     aimed = false;
     // On phones the notes have a screen of their own, so the button goes there first. A tablet
     // already shows them.
     if (go) go.hash = wide.matches || tablet.matches ? '#s1' : '#notes';
-    const passed = new Set<Element>();
-    const update = () => {
-      const met = steps.filter((el) => passed.has(el)).length;
-      steps.forEach((el, i) => el.classList.toggle('on', met > i));
-      const next = wide.matches ? met : passed.has(record!) ? Math.max(met, 4) : 0;
-      if (next !== step || !stage!.dataset.step) show(next);
-    };
-    const reach = (entries: IntersectionObserverEntry[]) => {
-      for (const { target, isIntersecting } of entries) {
-        if (isIntersecting) passed.add(target);
-        else if (target !== record) passed.delete(target);
-      }
-      update();
-    };
-    watch = new IntersectionObserver(reach, { rootMargin: '100000px 0px -44% 0px' });
-    early = new IntersectionObserver(reach, { rootMargin: '100000px 0px -12% 0px' });
+    passed.delete(record!);
+    early = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) passed.add(record!);
+        update();
+      },
+      { rootMargin: '100000px 0px -12% 0px' },
+    );
     below = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting || !passed.delete(record!)) return;
@@ -131,7 +138,6 @@ export function startStory(): void {
       },
       { rootMargin: '100000px 0px 0px 0px' },
     );
-    steps.forEach((el) => watch!.observe(el));
     early.observe(record!);
     below.observe(record!);
   }
