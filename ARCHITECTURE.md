@@ -179,6 +179,8 @@ Cloudflare runs the build on every push to `main` and serves `dist/` from its ne
 Files are served directly. The Worker script runs for `/api/*` and for addresses that don't
 exist, and there is no database.
 
+- `overrides` in `package.json` gives Cloudflare's build tool a safe version of `ws`. Remove it
+  once `npm audit` stays clean without it. The package never reaches the site.
 - `npm run verify:workers` confirms after a build that the pages, the copy for AI agents and the
   headers file are there.
 - `wrangler.jsonc` names the folder to serve and the Worker script, and turns off the
