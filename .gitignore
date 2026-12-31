@@ -42,8 +42,5 @@ skills-lock.json
 !/docs/UI-UX-GUIDE.md
 !/docs/WEBSITE-PROMPT.md
 
-# Leftovers of an earlier setup, kept on one computer
-/compose.yaml
-/deploy.sh
-/quadlet/
-/scripts/
+# Old files waiting to be deleted by hand. Some hold private details, so never commit this folder.
+/obsolete-for-deletion/
