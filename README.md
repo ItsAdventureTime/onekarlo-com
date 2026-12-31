@@ -66,6 +66,7 @@ message there and works only on the live site.
 | `tools/markdown.ts` | Makes `index.md`, the plain copy of the page for AI agents |
 | `public/` | Fonts, share image, sitemap, `llms.txt`, 404 page and security headers |
 | `wrangler.jsonc` | The Cloudflare settings |
+| `.github/workflows/` | Tells Bing and other search engines when the page has changed |
 
 ## Guides
 

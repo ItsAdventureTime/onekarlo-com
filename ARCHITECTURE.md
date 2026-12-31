@@ -125,8 +125,30 @@ Chrome's Lighthouse [checks `llms.txt`](https://developer.chrome.com/docs/lighth
 in its agentic browsing category. The same category checks that every control has a name and
 that nothing jumps while the page loads.
 
-The Worker could send the copy to anyone who asks the home page for Markdown. It would then
-have to run on every visit, so files are served directly instead.
+Some agents ask the home page itself for Markdown. The Worker could answer them, but it would
+then have to run on every visit. A
+[URL rewrite rule](https://developers.cloudflare.com/rules/transform/) in the Cloudflare
+dashboard can do the same without running anything: when the `Accept` header contains
+`text/markdown`, `/` becomes `/index.md`. The free plan includes ten such rules. The rule is
+optional, and agents find the copy through the links without it.
+
+### Telling search engines about a change
+
+Search engines find changes by coming back, which can take days or weeks.
+[IndexNow](https://www.indexnow.org/) lets a site tell them instead. Bing takes part, and
+Google doesn't.
+
+1. The date in `public/sitemap.xml` changes when the page's text, links or structured data do.
+2. The build copies that date into the page's structured data and into `index.md`.
+3. On GitHub, `.github/workflows/tell-search-engines.yml` sees the new date, waits until the
+   new version is live, and sends the address to IndexNow.
+
+The text file with the long name in `public/` proves that the notice comes from the owner. It's
+meant to be public.
+
+The icon is there as SVG for browsers and as `favicon.ico` for Google, which
+[doesn't accept SVG](https://developers.google.com/search/docs/appearance/favicon-in-search)
+in its results.
 
 ### The email address stays on the server
 
@@ -164,10 +186,10 @@ exist, and there is no database.
 - `public/_headers` sets the security and cache headers.
 - `public/404.html` answers any path that doesn't exist.
 - `public/sitemap.xml` lists the one page for search engines. Its date changes only when the
-  page's text or layout really does, because Google ignores dates it can't trust.
+  text, links or structured data really do, because Google ignores dates it can't trust.
 - `public/llms.txt` is the guide for AI agents. Change it when a section is added or removed.
 - `public/robots.txt` points to the sitemap. Cloudflare adds its own rules above it, set in
-  the dashboard: search engines and AI search are welcome, crawlers that train AI models
+  the dashboard: search engines and AI answers are welcome, crawlers that train AI models
   are not.
 
 ### Turning on the email check

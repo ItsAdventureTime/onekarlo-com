@@ -87,6 +87,8 @@ Otherwise choose a sensible default and tell me.
 - Give the repository a README, a license, and the license of every font or asset it ships.
 - Add a sitemap with honest dates, and a `robots.txt` that points to it. Ask me which AI
   crawlers may read the site.
+- Tell search engines about changes through IndexNow, once the new version is live.
+- Add the icon as ICO or PNG too, because Google doesn't show SVG icons in its results.
 - Make a Markdown copy of each page during the build, and list the copies in `llms.txt`. Point
   each copy back to its page as the original.
 
