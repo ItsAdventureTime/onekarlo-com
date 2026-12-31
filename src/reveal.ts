@@ -76,7 +76,7 @@ export function startReveal(): void {
   });
 
   const all = (selector: string) => [...document.querySelectorAll<HTMLElement>(selector)];
-  all('.head p, .proj-text > :not(h3), .sys > :not(.pic), .method li > *, .review p, .seat-text p, .role > :first-child, .lab-text p, .close .intro').forEach((el) => el.classList.add('calm'));
+  all('.head p, .proj-text > :not(h3), .sys > :not(.pic), .method li > *, .review p, .seat-text p, .role > :first-child, .lab-text p, .ops-text p, .close .intro').forEach((el) => el.classList.add('calm'));
   all('.shot, .pic, .mini, .demo, .route').forEach((el) => el.classList.add('panel'));
   // Every part of a picture is a scene of its own, so nothing plays before it can be seen.
   all('.chain, .bars, .trace-map, .board section, .said, .report, .mini, .mini-flow, .route, .method li, .where, .match li').forEach((el) => el.classList.add('scene'));

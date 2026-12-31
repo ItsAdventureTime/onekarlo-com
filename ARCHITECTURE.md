@@ -12,7 +12,7 @@ index.html                 all text and markup
     ├── src/story.ts       the opening: job steps and the AI question
     ├── src/reveal.ts      pictures that join up and words that light up when reached
     ├── src/small.ts       lot trace, four AI decisions, payment rule, job match, small
-    │                      pictures, sliding panels, menu highlight, bottom/top link, top strip
+    │                      pictures, sliding panels, menu highlight, top/bottom links, top strip
     ├── src/mail.ts        "Show my email": the check, the address, every error message
     ├── src/theme.ts       light and dark switch
     └── src/styles/
@@ -30,7 +30,7 @@ tools/markdown.ts          at build time: turns index.html into index.md for AI 
 ### No framework
 
 The page has a handful of small interactions, and browser APIs cover all of them. The built
-HTML, CSS and JavaScript come to about 38 kB compressed, without fonts.
+HTML, CSS and JavaScript come to about 40 kB compressed, without fonts.
 
 Vite 8 does the building. Astro runs on Vite too, and it would make sense once the site has
 several pages, such as one for each project or a blog.

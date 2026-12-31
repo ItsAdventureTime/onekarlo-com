@@ -7,8 +7,9 @@ The rules for layout, color, motion and interaction. For the words, see the
 
 ### The whole page
 
-- The page is one guided read from top to bottom: a sample job, the real systems, how
-  the work gets done, past roles, the homelab, the unfinished project and contact.
+- The page is one guided read from top to bottom: a sample job, the real systems,
+  Delegate Ops, how the work gets done, past roles, the homelab, the unfinished project and
+  contact.
 - Each section is a full-width band with one idea. The strongest band color opens and closes
   the page.
 - The page grows with the window, up to 1800 pixels, so a large monitor isn't mostly margin.
@@ -20,8 +21,8 @@ The rules for layout, color, motion and interaction. For the words, see the
 - Collapse columns before text or controls become cramped.
 - The strip along the top and the line at the left are the same track: 28 pixels wide, or 20
   on phones, with a thick brass line inside. Use `--track` and `--line` for any new one.
-- The menu has room for five links from 1100 pixels wide. Below that, the last one is left
-  out. The name takes two lines below 1200.
+- The menu has room for all six links from 1280 pixels wide. Below that Delegate Ops is left
+  out, and below 1100 the unfinished project is too. The name always takes two lines.
 
 ### The first screen
 
@@ -141,14 +142,18 @@ in both. Inside a window they use `--rail-in`.
   a brass edge, because it's settled.
 - A failed check says what happened and what to do, and the button works again.
 - The three ways to get in touch sit on one line, all the same height. LinkedIn is the main
-  one, in brass. On phones it takes the first line, and GitHub and the email share the next.
+  one, so it's the brightest. On phones it takes the first line, and GitHub and the email
+  share the next.
+- LinkedIn's button is solid white with its own blue logo, in the menu and at the end. Its
+  [brand rules](https://brand.linkedin.com/in-logo) prefer blue on white. They don't allow
+  other colors, a changed shape or anything drawn over the logo.
 - GitHub is shown with its own logo and name, white on navy. Its
   [brand rules](https://brand.github.com/foundations/logo) don't allow other colors, effects
   or changes to the shape.
-- The link beside the menu goes to the bottom of the page. At the bottom it turns into "Back
-  to top". Where the menu scrolls away, as on phones, the footer has that link instead.
-- Below 1280 pixels wide the menu has room for its arrow only. Screen readers still get the
-  words.
+- "Top" and "Bottom" sit joined in the lower right corner, where people look for them. At
+  either end of the page, only the link that still leads somewhere is left.
+- On phones the two step aside while someone reads down, so they don't cover the words. They
+  come back on the first scroll up. The footer leaves room for "Top".
 
 ## Accessibility
 
@@ -370,7 +375,8 @@ scrolling, and the sample job still changes with each step.
 - [ ] The built files contain no email address, readable or scrambled.
 - [ ] "Show my email" shows the address after the check, and Copy copies it. With the check
       blocked, it explains what to do.
-- [ ] The menu link reaches the very bottom, changes there, and leads back to the very top.
+- [ ] "Bottom" reaches the very bottom, "Top" the very top, and neither covers the footer.
+- [ ] The LinkedIn logo is blue on solid white in both themes.
       On phones the footer link does the second half.
 - [ ] Nothing loads from another site before "Show my email" is pressed.
 - [ ] Reading only the headings and the bold words still tells the story.

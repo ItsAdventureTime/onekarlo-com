@@ -7,7 +7,7 @@ The rules for the words on the site. For how things look and move, see the
 
 Leave these out of the site and out of this repository:
 
-- names, logos and domains of clients and companies;
+- names, logos and domains of clients and companies, except Juan Karlo's own Delegate Ops;
 - cities, countries and other places;
 - IP addresses, hostnames, usernames, email addresses and private file paths;
 - passwords, keys, tokens, ticket numbers and database names;

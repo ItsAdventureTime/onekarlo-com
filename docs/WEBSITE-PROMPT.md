@@ -80,7 +80,9 @@ Otherwise choose a sensible default and tell me.
 - Aim for LCP under 2.5 s, INP under 200 ms and CLS under 0.1 on phones.
 - Keep the email address on the server. Show it only after a bot check that the server
   confirms, and load that check only when someone presses the button.
-- On a long page, add a link to the bottom that turns into "Back to top" once you're there.
+- On a long page, put "Top" and "Bottom" links in the lower right corner. Hide them on phones
+  while someone reads down.
+- Show the LinkedIn and GitHub logos exactly as their brand pages ask.
 - Pick a heading font of normal width that suits me, and show me a few on the real page first.
   Skip the ones every new site uses.
 - Host fonts yourself, trimmed, as WOFF2, with a stand-in of the same size. Rename a font you

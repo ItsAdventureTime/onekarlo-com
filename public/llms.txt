@@ -16,6 +16,7 @@ The site is one page. The Markdown copy is made from that page every time the si
 - [Workshop work orders](https://onekarlo.com/#p3): one board for service advisors, parts staff and technicians
 - [Class reports written from the transcript](https://onekarlo.com/#p4): one AI prompt that turns class transcripts into a full report
 - [Five smaller projects](https://onekarlo.com/#more): self-hosted AI models, a demo store, project billing, field apps and application hosting
+- [Delegate Ops](https://onekarlo.com/#delegate-ops): where businesses can ask for one of their own
 
 ## The person
 
@@ -27,6 +28,7 @@ The site is one page. The Markdown copy is made from that page every time the si
 
 ## Elsewhere
 
+- [Delegate Ops](https://delegateops.business/): Juan Karlo's own business, which builds custom websites and web apps
 - [LinkedIn](https://www.linkedin.com/in/juan-karlo-de-guzman-51b79517/): the full timeline, and the best place to send a message
 - [GitHub](https://github.com/ItsAdventureTime): code, including [this site](https://github.com/ItsAdventureTime/onekarlo-com)
 

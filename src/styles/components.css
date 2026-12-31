@@ -19,8 +19,8 @@
   border: 0; border-radius: 9px; font-weight: 700; text-decoration: none; text-align: center;
 }
 /* Everything that can be pressed gives way by the same amount */
-.btn, .asks a, .toggle, .have, .theme, .jump { transition: background-color var(--tint), box-shadow var(--tint), scale var(--press); }
-:is(.btn, .asks a, .toggle, .have:enabled, .theme, .jump):active { scale: 0.97; }
+.btn, .asks a, .toggle, .have, .theme { transition: background-color var(--tint), box-shadow var(--tint), scale var(--press); }
+:is(.btn, .asks a, .toggle, .have:enabled, .theme):active { scale: 0.97; }
 .btn.small { white-space: pre; background: var(--rail); color: var(--rail-ink); }
 .btn.small:hover { background: color-mix(in srgb, var(--rail) 82%, var(--open)); }
 .btn.big { min-height: 62px; padding: 14px 28px; background: var(--brass); color: var(--on-brass); font: 800 1.5rem/1.1 var(--display); }
@@ -31,6 +31,10 @@ button.link { border: 0; background: none; color: inherit; text-decoration: unde
 /* The quieter buttons beside the main one */
 .btn.side { background: var(--rail); color: var(--rail-ink); }
 .btn.side:hover { background: color-mix(in srgb, var(--rail) 82%, var(--open)); }
+/* LinkedIn asks for its blue logo on solid white, with nothing drawn over it */
+.btn.linkedin { gap: 0.5em; background: #fff; color: #0e1a30; }
+.btn.linkedin:hover { background: #dfeafb; }
+.linkedin svg { flex: none; width: 1.35em; height: 1.35em; fill: #0a66c2; }
 .github { width: 120px; height: 28px; fill: currentColor; }
 /* While the check runs, the email button has the blue dots of something still open. The
    address gets the brass edge of something settled. */
@@ -262,6 +266,21 @@ caption { text-align: left; font: 800 1.4rem/1.2 var(--display); margin-bottom: 
 .more-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 40px; margin-bottom: 30px; }
 .more-head h3 { font-size: clamp(1.7rem, 2.6vw, 2.5rem); letter-spacing: -0.02em; }
 .more-head .legend { padding: 0; color: var(--soft); }
+/* Delegate Ops, with the four questions its site answers */
+#delegate-ops { padding-top: 0; scroll-margin-top: 36px; }
+.ops { display: grid; grid-template-columns: 5fr 7fr; gap: 40px clamp(36px, 5vw, 80px); align-items: center; }
+.ops-text p { margin-top: 14px; font-size: 1.2rem; }
+.ops-text h2 + p { margin-top: 24px; }
+.ops-text .btn { margin-top: 28px; }
+.ops .win { background: var(--panel); }
+.cases { padding: 8px clamp(18px, 2.4vw, 34px); }
+.cases li { position: relative; display: grid; grid-template-columns: minmax(8.5em, 1fr) 2.4fr; align-items: center; gap: 4px 20px; min-height: 68px; padding-block: 12px; }
+.cases li + li { border-top: 1px solid var(--hair); }
+.cases b { color: var(--soft); font-weight: 500; }
+.cases a { font: 800 1.3rem/1.55 var(--display); text-decoration: underline dotted var(--open) 3px; text-underline-offset: 7px; }
+.cases a::after { content: ''; position: absolute; inset: 0 -10px; border-radius: 8px; }
+.cases li:hover a { text-decoration: underline solid var(--wire) 3px; }
+.cases-say { padding: 14px clamp(18px, 2.4vw, 34px) 20px; border-top: 1px solid var(--rule); color: var(--soft); font-weight: 600; }
 .systems { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 52px clamp(20px, 2.4vw, 36px); align-items: start; }
 .sys { grid-column: span 4; }
 .sys:nth-child(1) { grid-column: span 7; } .sys:nth-child(2) { grid-column: span 5; }
@@ -788,7 +807,7 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
   .motion .method li:not(.in)::after { background-size: 6px 0, 6px 18px; }
 }
 @media (max-width: 959px) {
-  .proj, .flip, .review, .seat, .lab-text { grid-template-columns: minmax(0, 1fr); }
+  .proj, .ops, .flip, .review, .seat, .lab-text { grid-template-columns: minmax(0, 1fr); }
   .flip .proj-text { order: 0; }
   .role { grid-template-columns: minmax(0, 1fr); padding: 0 0 52px calc(var(--track) + 22px); }
   .route { grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 460px; margin-top: 34px; }
@@ -902,6 +921,8 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
   .live .mine { margin-top: 4px; } .live .mine::after { top: -36px; }
   .choice { width: 100%; }
   .asks ul { display: grid; gap: 10px; }
+  .cases li { grid-template-columns: minmax(0, 1fr); align-content: center; }
+  .cases a { font-size: 1.2rem; }
   .proj + .proj, .proj + .more { margin-top: 104px; }
   .role { padding-bottom: 68px; }
   .asks { margin-bottom: 108px; }
@@ -919,6 +940,7 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
   .mini-flow { gap: 10px; grid-template-columns: repeat(4, auto); } .mini-flow li { padding-inline: 4px; font-size: 0.86rem; } .mini-flow li + li::before { width: 10px; }
 }
 @media (max-width: 359px) {
+  .ops .bar::before { margin-right: 10px; } .ops .bar { font-size: 0.86rem; }
   .trace-map { --arm: 12px; --box: 5rem; }
   .pick { padding-inline: 13px; }
   .mini-flow { grid-template-columns: 1fr 1fr; }
@@ -937,7 +959,7 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .motion :is(.panel, .scene *) { translate: none !important; rotate: none !important; scale: none !important; clip-path: none !important; opacity: 1 !important; }
   .entry { display: none !important; }
-  .skip, .menubar nav, .menubar .btn, .jump, .theme, .cue, .rail b, #mail, .foot .up { display: none !important; }
+  .skip, .menubar nav, .menubar .btn, .ends, .theme, .cue, .rail b, #mail { display: none !important; }
   .menubar { position: static; }
   .thread { display: none !important; }
   .steps .rail, .roles-line .rail { display: block !important; background: linear-gradient(var(--brass), var(--brass)) 50% 0 / var(--line) 100% no-repeat !important; }

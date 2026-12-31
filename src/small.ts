@@ -200,20 +200,29 @@ export function startStrip(): void {
   new ResizeObserver(measure).observe(document.body);
 }
 
-// The link in the menu goes to the end of the page. Once there, it leads back to the top.
-export function startJump(): void {
-  const jump = document.querySelector<HTMLAnchorElement>('#jump');
+// The two links in the corner, to the top and the bottom. Each one hides at its own end. On a
+// phone they'd lie over the words, so they step aside while someone reads down the page.
+export function startEnds(): void {
+  const ends = document.querySelector<HTMLElement>('#ends');
   const end = document.querySelector('#end');
-  if (!jump || !end || !('IntersectionObserver' in window)) return;
-  const label = jump.querySelector('span')!;
+  if (!ends || !end) return;
+  let last = scrollY;
+  let bottom = false;
+  const update = () => {
+    const top = scrollY < innerHeight / 2;
+    ends.dataset.at = bottom ? 'end' : top ? 'top' : '';
+    if (Math.abs(scrollY - last) < 6 && !bottom && !top) return;
+    ends.classList.toggle('aside', scrollY > last && !bottom && !top);
+    last = scrollY;
+  };
   new IntersectionObserver(
     ([entry]) => {
-      const there = entry.intersectionRatio > 0.5;
-      jump.setAttribute('href', there ? '#top' : '#end');
-      label.textContent = there ? 'Back to top' : 'To the bottom';
+      bottom = entry.intersectionRatio > 0.5;
+      update();
     },
     { threshold: [0, 0.51] },
   ).observe(end);
+  addEventListener('scroll', update, { passive: true });
   // Text that changes on the way down can make the page a line longer, so it finishes the job.
   // Someone who stops the scrolling earlier is left alone.
   const finish = () => {
@@ -221,9 +230,7 @@ export function startJump(): void {
     if (left > 1 && left < 120) scrollBy(0, left);
   };
   // The same function each time, so presses can't pile up listeners in a browser without scrollend
-  jump.addEventListener('click', () => {
-    if (jump.hash === '#end') addEventListener('scrollend', finish, { once: true });
-  });
+  ends.querySelector('[href="#end"]')!.addEventListener('click', () => addEventListener('scrollend', finish, { once: true }));
 }
 
 // Mark the section being read in the menu bar.

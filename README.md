@@ -23,13 +23,15 @@ single record.
 The rest of the page follows from that:
 
 - real projects, redrawn with made-up data because client names stay private;
+- [Delegate Ops](https://delegateops.business), Juan Karlo's own business, for anyone who wants
+  an app of their own;
 - how the work gets done, and who decides what;
 - past roles, the homelab and a personal project that is still on hold.
 
 ## What it's made of
 
 - **One static page** in HTML, TypeScript and CSS, built with Vite 8. There is no framework and
-  no runtime dependency, and it comes to about 38 kB compressed, without fonts.
+  no runtime dependency, and it comes to about 40 kB compressed, without fonts.
 - **Quick to show.** The styles are part of the page, so the first screen needs nothing else.
 - **Text first.** All the words are in `index.html`, so the page still reads properly with
   JavaScript turned off.
@@ -78,7 +80,7 @@ message there and works only on the live site.
 | `src/main.ts` | Starts the scripts below, and draws the later sections in spare moments |
 | `src/story.ts` | The opening, where four notes become one record |
 | `src/reveal.ts` | Pictures that join up, and words that light up, when you reach them |
-| `src/small.ts` | The lot trace, the four AI decisions, the job match, the small pictures, the panels that slide open, the bottom and top link |
+| `src/small.ts` | The lot trace, the four AI decisions, the job match, the small pictures, the panels that slide open, the Top and Bottom links |
 | `src/mail.ts`, `worker/index.ts` | The email button, and the check that has to pass before the address is sent |
 | `src/theme.ts`, `public/theme.js` | The light and dark versions |
 | `src/styles/` | Color tokens, fonts, layout and components |
@@ -116,5 +118,6 @@ The code is under the [MIT License](LICENSE). The fonts come from
 [Schibsted Grotesk](https://github.com/schibsted/schibsted-grotesk),
 [Red Hat](https://github.com/RedHatOfficial/RedHatFont) and
 [Doto](https://github.com/oliverlalan/Doto), under the
-[SIL Open Font License 1.1](public/fonts/OFL.txt). Please don't reuse the text about Juan
+[SIL Open Font License 1.1](public/fonts/OFL.txt). The LinkedIn and GitHub logos belong to
+their owners, and these licenses don't cover them. Please don't reuse the text about Juan
 Karlo's work as your own.

@@ -1,7 +1,7 @@
 import { startTheme } from './theme';
 import { startReveal } from './reveal';
 import { startStory } from './story';
-import { startTrace, startMatch, startRule, startSeat, startDetails, startPictures, startNav, startJump, startStrip } from './small';
+import { startTrace, startMatch, startRule, startSeat, startDetails, startPictures, startNav, startEnds, startStrip } from './small';
 import { startMail } from './mail';
 
 startTheme();
@@ -15,7 +15,7 @@ startDetails();
 startPictures();
 startMail();
 startNav();
-startJump();
+startEnds();
 startStrip();
 
 // The sections below the opening are skipped at first, so it shows up sooner. Each is then

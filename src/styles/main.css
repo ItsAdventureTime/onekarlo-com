@@ -65,12 +65,6 @@ a { color: inherit; }
 .menubar nav { display: flex; gap: 30px; }
 .menubar nav a { font-weight: 600; white-space: nowrap; text-decoration: none; padding: 10px 0; }
 .menubar nav a:hover, .menubar nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--wire); text-decoration-thickness: 3px; text-underline-offset: 7px; }
-/* The way to the end of the page, and back once you're there */
-.jump { display: flex; align-items: center; gap: 7px; min-height: 44px; font-weight: 600; white-space: nowrap; text-decoration: none; }
-.jump span { min-width: 7.1em; }
-.jump:hover span { text-decoration: underline; text-decoration-color: var(--wire); text-decoration-thickness: 3px; text-underline-offset: 7px; }
-.jump svg { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: rotate var(--quick) var(--ease); }
-.jump[href='#top'] svg { rotate: 180deg; }
 .theme { display: grid; place-items: center; width: 44px; height: 44px; background: none; border: 0; border-radius: 8px; color: var(--desk-ink); }
 .theme:hover { background: color-mix(in srgb, var(--desk-ink) 16%, transparent); }
 .theme svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -105,7 +99,7 @@ main { position: relative; overflow-x: clip; }
 .navy { background: var(--desk); color: var(--desk-ink); }
 .tint { background: var(--band); }
 .head { max-width: 62rem; margin-bottom: clamp(36px, 3.6vw, 60px); }
-.head h2, .lab-text h2 { font-size: clamp(2.1rem, 4.1vw, 3.9rem); letter-spacing: -0.025em; line-height: 1.03; }
+.head h2, .lab-text h2, .ops h2 { font-size: clamp(2.1rem, 4.1vw, 3.9rem); letter-spacing: -0.025em; line-height: 1.03; }
 .head p { margin-top: 20px; color: var(--soft); font-size: clamp(1.15rem, 1.4vw, 1.35rem); }
 .head p + p { margin-top: 10px; }
 .navy .head p { color: var(--desk-soft); }
@@ -122,7 +116,19 @@ main { position: relative; overflow-x: clip; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
 .foot { background: var(--desk); color: var(--desk-soft); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 18px max(var(--edge), calc((100vw - var(--wrap)) / 2 + var(--edge))) 20px; font-size: 1rem; }
 
-.foot .up { display: none; }
+
+/* Top and Bottom, joined in the lower right corner, where people look for them. The footer
+   leaves room for the one that's still there at the end. */
+.ends { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(10px, env(safe-area-inset-bottom)); z-index: 18; display: flex; border: 2px solid var(--desk-soft); border-radius: 10px; background: var(--rail); color: var(--rail-ink); box-shadow: 0 6px 18px var(--shade); transition: opacity var(--fade), translate var(--quick) var(--ease); }
+.ends a { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px 0 10px; border-radius: 8px; font-weight: 700; text-decoration: none; }
+.ends a + a { border-left: 2px solid color-mix(in srgb, var(--desk-soft) 45%, transparent); border-radius: 0 8px 8px 0; }
+.ends a:hover { background: color-mix(in srgb, var(--rail) 78%, var(--open)); }
+.ends svg { width: 22px; height: 22px; fill: none; stroke: var(--wire); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+/* Until the script has looked, assume the top, so nothing shifts */
+.js .ends:not([data-at]) a:first-child, .ends[data-at='top'] a:first-child, .ends[data-at='end'] a:last-child { display: none; }
+.js .ends:not([data-at]) a:last-child, .ends[data-at='top'] a:last-child { border-left: 0; border-radius: 8px; }
+.ends :focus-visible { outline-color: var(--wire); }
+.foot { padding-right: max(150px, calc((100vw - var(--wrap)) / 2 + var(--edge))); }
 
 /* The guided opening: the words scroll, the record stays and changes */
 /* A link to it goes all the way up, past the menu */
@@ -213,12 +219,7 @@ html:not(.js) .cue { display: none; }
 @media (max-width: 389px), (min-width: 720px) and (max-width: 767px) {
   .menubar .brand svg { display: none; }
 }
-@media (max-width: 1279px) {
-  /* Only the arrow is left. Screen readers still get the words. */
-  .jump { justify-content: center; width: 44px; border-radius: 8px; }
-  .jump:hover { background: color-mix(in srgb, var(--desk-ink) 16%, transparent); }
-  .jump span { position: absolute; width: 1px; min-width: 0; height: 1px; overflow: hidden; clip-path: inset(50%); }
-}
+@media (max-width: 1279px) { .wider { display: none; } }
 
 /* Phones and small tablets. Nothing is pinned here, so a picture can never cover the words.
    Everything joins one column in reading order, and the line runs down into the record. A
@@ -300,8 +301,8 @@ html:not(.js) .cue { display: none; }
   /* LinkedIn takes a line, and the other two share the next one */
   .close .btn { flex: 1 1 auto; }
   .close .btn:first-child, .gate { flex-basis: 100%; }
-  /* The menu is out of sight down here, so the way back sits in the footer */
-  .foot .up { display: inline-flex; align-items: center; min-height: 44px; }
+  .ends.aside:not(:focus-within) { opacity: 0; translate: 0 70px; pointer-events: none; }
+  .foot { padding-right: var(--edge); padding-bottom: 72px; }
   .menubar, .foot { padding-left: calc(max(0px, (100% - var(--wrap)) / 2) + var(--edge) + var(--lane)); }
 }
 
