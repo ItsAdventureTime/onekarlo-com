@@ -65,7 +65,7 @@ a { color: inherit; }
 .menubar nav { display: flex; gap: 30px; }
 .menubar nav a { font-weight: 600; white-space: nowrap; text-decoration: none; padding: 10px 0; }
 .menubar nav a:hover, .menubar nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--wire); text-decoration-thickness: 3px; text-underline-offset: 7px; }
-.theme { display: grid; place-items: center; width: 44px; height: 44px; background: none; border: 0; border-radius: 8px; color: var(--desk-ink); }
+.theme { display: grid; place-items: center; width: 44px; height: 44px; background: none; border: 0; border-radius: 8px; color: var(--desk-ink); margin-right: -10px; }
 .theme:hover { background: color-mix(in srgb, var(--desk-ink) 16%, transparent); }
 .theme svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .theme .sun, .theme[data-now='dark'] .moon { display: none; }
@@ -192,6 +192,12 @@ html:not(.js) .cue { display: none; }
 .close .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 44px 70px; align-items: end; }
 .close h2 { font-size: clamp(2.6rem, 6vw, 5.8rem); letter-spacing: -0.025em; line-height: 0.98; }
 .close .actions { grid-column: 1 / -1; gap: 14px; }
+/* The three ways to get in touch are the same size. The address takes the place of the email
+   button and may grow, and Copy comes after it, so neither squeezes the others. */
+@media (min-width: 960px) and (min-height: 600px) {
+  .close .actions > .btn { --third: min(23.5rem, (100% - 28px) / 3); min-width: var(--third); padding-inline: 14px; font-size: clamp(1.3rem, 1.95vw, 1.5rem); }
+  .close .address + .btn { min-width: 0; padding-inline: 28px; }
+}
 
 /* Sections below the opening are drawn after it. main.ts turns this off as soon as the
    browser has a free moment, so nothing is left to do while someone scrolls. */
@@ -206,19 +212,17 @@ html:not(.js) .cue { display: none; }
 }
 
 @media (max-width: 1099px) {
-  .wide { display: none; }
   .menubar, .menubar nav { gap: 15px; }
+  .menubar nav a { font-size: 1rem; }
 }
 @media (max-width: 859px) {
   .menubar, .menubar nav { gap: 10px; }
   .menubar .brand { gap: 9px; font-size: 1.15rem; }
   .menubar .brand svg { width: 30px; height: 25px; }
 }
-/* Where the menu has no room to spare, the name matters more than the mark */
-@media (max-width: 389px), (min-width: 720px) and (max-width: 767px) {
-  .menubar .brand svg { display: none; }
-}
-@media (max-width: 1279px) { .wider { display: none; } }
+/* Small tablets have no room to spare: the name matters more than the mark, and Delegate Ops
+   comes right after the work anyway */
+@media (min-width: 720px) and (max-width: 799px) { .menubar .brand svg, .wider { display: none; } }
 
 /* Phones and small tablets. Nothing is pinned here, so a picture can never cover the words.
    Everything joins one column in reading order, and the line runs down into the record. A
@@ -242,7 +246,7 @@ html:not(.js) .cue { display: none; }
   #s5 { grid-row: 10; padding-bottom: 96px; }
   /* One line for the whole page. It starts above it, so it runs beside the menu too. The words
      of every section stay clear of it. */
-  .thread { display: block; z-index: 0; left: calc(max(0px, (100% - var(--wrap)) / 2) + var(--rail-x)); top: -240px; }
+  .thread { display: block; z-index: 0; left: calc(max(0px, (100% - var(--wrap)) / 2) + var(--rail-x)); top: -290px; }
   .steps .rail, .roles-line .rail, .step:last-child::after { display: none; }
   main .wrap { padding-left: calc(var(--edge) + var(--lane)); }
   .rail b { border-radius: 6px; }
@@ -257,26 +261,31 @@ html:not(.js) .cue { display: none; }
   html { scroll-padding-top: 56px; }
   /* The strip takes the first 24px. The rest is room for the name to breathe. */
   .menubar { position: static; height: auto; flex-wrap: wrap; gap: 8px 0; padding-block: 46px 4px; }
-  .menubar .btn { padding-inline: 10px; }
-  .menubar nav { order: 5; width: 100%; justify-content: space-between; gap: 8px; }
+  .menubar nav { order: 5; width: 100%; justify-content: space-between; gap: 0 8px; }
   .menubar nav a { font-size: 1rem; padding: 10px 0; }
   /* The title starts right under the menu, and the edge of the mess shows below the button */
-  .lead { min-height: min(100svh - 218px, 620px); padding-block: 26px 40px; }
+  .lead { min-height: min(100svh - 262px, 620px); padding-block: 26px 40px; }
   .band { padding-block: 92px; }
   .lead .btn { min-height: 54px; padding: 10px 20px; font-size: 1.3rem; }
 }
 
+/* Two rows of three, so a phone shows the whole menu too. Columns would crowd a narrow one, so
+   each row there spreads out by itself. */
+@media (max-width: 599px) { .menubar nav { display: grid; grid-template-columns: repeat(3, auto); } }
+@media (max-width: 429px) {
+  .menubar nav { display: flex; flex-wrap: wrap; }
+  .menubar nav::before { content: ''; order: 1; flex-basis: 100%; }
+  .menubar nav a:nth-child(n + 4) { order: 2; }
+}
 @media (max-width: 359px) {
   .lead { gap: 18px; padding-top: 18px; }
   .lead h1 { font-size: 1.95rem; }
   .trade { font-size: 1.15rem; }
   .asked { font-size: 1.18rem; }
   .menubar .brand { font-size: 0.95rem; }
-  .menubar .btn { padding-inline: 6px; font-size: 1rem; }
   .close .btn { padding-inline: 8px; font-size: 1.05rem; }
   .github { width: 90px; height: 21px; }
-  .menubar nav { gap: 4px; }
-  .menubar nav a { font-size: 0.86rem; padding: 12px 0; white-space: nowrap; }
+  .menubar nav a { font-size: 0.86rem; padding: 12px 0; }
 }
 
 /* Short laptops: a tighter record leaves room above it for the notes that are waiting */

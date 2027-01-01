@@ -6,7 +6,7 @@ The site is one page. The Markdown copy is made from that page every time the si
 
 ## The page
 
-- [Everything as Markdown](https://onekarlo.com/index.md): the real systems and what went wrong before them, how the work gets done with AI models, past roles, the homelab, and one unfinished project
+- [Everything as Markdown](https://onekarlo.com/index.md): the real systems and what went wrong before them, how the work gets done with AI models, past roles, the homelab, and one passion project
 - [The page itself](https://onekarlo.com/): the same text, with a job record that fills in and decisions to try
 
 ## The work, one by one
@@ -23,7 +23,7 @@ The site is one page. The Markdown copy is made from that page every time the si
 - [How the work gets done](https://onekarlo.com/#how): finding the real cause first, then AI models that plan, build and review while Juan Karlo decides
 - [Experience](https://onekarlo.com/#experience): from virtual assistant to full-stack product engineer
 - [Homelab](https://onekarlo.com/#homelab): where experiments and demos run
-- [An unfinished project](https://onekarlo.com/#next): a free career guide, on hold
+- [A passion project](https://onekarlo.com/#next): a free career guide, on hold
 - [Contact](https://onekarlo.com/#hello): LinkedIn, GitHub and an email address behind a short check
 
 ## Elsewhere

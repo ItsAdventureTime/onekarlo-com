@@ -21,8 +21,6 @@
 /* Everything that can be pressed gives way by the same amount */
 .btn, .asks a, .toggle, .have, .theme { transition: background-color var(--tint), box-shadow var(--tint), scale var(--press); }
 :is(.btn, .asks a, .toggle, .have:enabled, .theme):active { scale: 0.97; }
-.btn.small { white-space: pre; background: var(--rail); color: var(--rail-ink); }
-.btn.small:hover { background: color-mix(in srgb, var(--rail) 82%, var(--open)); }
 .btn.big { min-height: 62px; padding: 14px 28px; background: var(--brass); color: var(--on-brass); font: 800 1.5rem/1.1 var(--display); }
 .btn.big:hover { background: var(--brass-over); }
 .link { font-weight: 600; padding: 10px 0; text-decoration-thickness: 2px; text-underline-offset: 5px; }
@@ -34,7 +32,7 @@ button.link { border: 0; background: none; color: inherit; text-decoration: unde
 /* LinkedIn's colors, one pair for each theme: the blue logo on white, or the white logo on blue */
 .btn.linkedin { gap: 0.5em; background: var(--in-back); color: var(--in-ink); }
 .btn.linkedin:hover { background: var(--in-over); }
-.linkedin svg { flex: none; width: 1.35em; height: 1.35em; fill: var(--in-logo); }
+.linkedin svg { flex: none; width: 1.35em; height: 1.35em; margin-block: -0.2em; fill: var(--in-logo); }
 .github { width: 120px; height: 28px; fill: currentColor; }
 /* While the check runs, the email button has the blue dots of something still open. The
    address gets the brass edge of something settled. */
@@ -959,7 +957,7 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .motion :is(.panel, .scene *) { translate: none !important; rotate: none !important; scale: none !important; clip-path: none !important; opacity: 1 !important; }
   .entry { display: none !important; }
-  .skip, .menubar nav, .menubar .btn, .ends, .theme, .cue, .rail b, #mail { display: none !important; }
+  .skip, .menubar nav, .ends, .theme, .cue, .rail b, #mail { display: none !important; }
   .menubar { position: static; }
   .thread { display: none !important; }
   .steps .rail, .roles-line .rail { display: block !important; background: linear-gradient(var(--brass), var(--brass)) 50% 0 / var(--line) 100% no-repeat !important; }

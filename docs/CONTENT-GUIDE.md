@@ -139,10 +139,11 @@ would ask them. When a project changes, check the question that links to it.
 - `/llms.txt` is written by hand. Update it when a section or a profile link changes.
 - Neither may say more than the page does.
 
-## The unfinished project
+## The passion project
 
 The last section before contact is about a personal project that is on hold.
 
+- The menu calls it "Passion project", and the tag beside its heading says "On hold".
 - Say plainly that it isn't finished. Keep what exists apart from what is planned.
 - Nobody can use the check yet, so write "you'd get a reason", not "you get a reason".
 - Leave out its name, address, dates and the places where it was shared.

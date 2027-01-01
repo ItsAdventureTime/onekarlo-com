@@ -8,7 +8,7 @@ The rules for layout, color, motion and interaction. For the words, see the
 ### The whole page
 
 - The page is one guided read from top to bottom: a sample job, the real systems,
-  Delegate Ops, how the work gets done, past roles, the homelab, the unfinished project and
+  Delegate Ops, how the work gets done, past roles, the homelab, the passion project and
   contact.
 - Each section is a full-width band with one idea. The strongest band color opens and closes
   the page.
@@ -21,8 +21,13 @@ The rules for layout, color, motion and interaction. For the words, see the
 - Collapse columns before text or controls become cramped.
 - The strip along the top and the line at the left are the same track: 28 pixels wide, or 20
   on phones, with a thick brass line inside. Use `--track` and `--line` for any new one.
-- The menu has room for all six links from 1280 pixels wide. Below that Delegate Ops is left
-  out, and below 1100 the unfinished project is too. The name always takes two lines.
+- The menu shows all six links on phones and desktops. Phones get two rows of three.
+- Only from 720 to 799 pixels is there no room for Delegate Ops. That section comes right after
+  the work, so a visitor still meets it.
+- The menu holds page sections and the theme switch. Ways to get in touch sit at the end.
+- Name a menu link after what people will find there, in familiar words. "Passion project" says
+  more than "Unfinished" did. NN/g's [menu checklist](https://www.nngroup.com/articles/menu-design/)
+  asks for clear, specific and familiar labels.
 
 ### The first screen
 
@@ -120,7 +125,7 @@ in both. Inside a window they use `--rail-in`.
   yet. Use this once. A second dotted word would be decoration.
 - **The mark** is one brass line with two turns. It sits beside the name in the menu, in the
   browser tab and on the share picture.
-- The menu drops the mark where there's no room: below 390 pixels, and from 720 to 767.
+- The menu drops the mark where there's no room, from 720 to 799 pixels.
 - After changing a heading or the menu, check every width from 320 to 2560 pixels. Include 375
   and 390, because many phones have those.
 
@@ -141,10 +146,10 @@ in both. Inside a window they use `--rail-in`.
 - While the check runs, the button has blue dots around it. The address that replaces it has
   a brass edge, because it's settled.
 - A failed check says what happened and what to do, and the button works again.
-- The three ways to get in touch sit on one line, all the same height. LinkedIn is the main
-  one, so it's the brightest. On phones it takes the first line, and GitHub and the email
+- From 960 pixels wide, the three ways to get in touch sit on one line and are exactly the same
+  size. LinkedIn is the main one, so it's the brightest. On phones it takes the first line, and GitHub and the email
   share the next.
-- LinkedIn's button follows the theme, in the menu and at the end. Light mode shows the blue
+- LinkedIn's button follows the theme. Light mode shows the blue
   logo on white. Dark mode shows the white logo on LinkedIn's blue.
 - LinkedIn's [brand rules](https://brand.linkedin.com/in-logo) allow the logo in blue, white
   or black, with its shape unchanged. LinkedIn offers no ready-made button in two themes. Its
@@ -382,6 +387,7 @@ scrolling, and the sample job still changes with each step.
 - [ ] The arrow reaches the very bottom, turns over, reaches the very top, and never covers
       the footer.
 - [ ] The LinkedIn logo is blue on white in light mode and white on blue in dark mode.
+- [ ] The three contact buttons are the same size on a desktop, also on a very wide screen.
 - [ ] Nothing loads from another site before "Show my email" is pressed.
 - [ ] Reading only the headings and the bold words still tells the story.
 - [ ] New copy follows the content guide.
