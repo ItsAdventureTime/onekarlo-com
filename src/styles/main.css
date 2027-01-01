@@ -117,18 +117,17 @@ main { position: relative; overflow-x: clip; }
 .foot { background: var(--desk); color: var(--desk-soft); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 18px max(var(--edge), calc((100vw - var(--wrap)) / 2 + var(--edge))) 20px; font-size: 1rem; }
 
 
-/* Top and Bottom, joined in the lower right corner, where people look for them. The footer
-   leaves room for the one that's still there at the end. */
-.ends { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(10px, env(safe-area-inset-bottom)); z-index: 18; display: flex; border: 2px solid var(--desk-soft); border-radius: 10px; background: var(--rail); color: var(--rail-ink); box-shadow: 0 6px 18px var(--shade); transition: opacity var(--fade), translate var(--quick) var(--ease); }
-.ends a { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px 0 10px; border-radius: 8px; font-weight: 700; text-decoration: none; }
-.ends a + a { border-left: 2px solid color-mix(in srgb, var(--desk-soft) 45%, transparent); border-radius: 0 8px 8px 0; }
-.ends a:hover { background: color-mix(in srgb, var(--rail) 78%, var(--open)); }
-.ends svg { width: 22px; height: 22px; fill: none; stroke: var(--wire); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-/* Until the script has looked, assume the top, so nothing shifts */
-.js .ends:not([data-at]) a:first-child, .ends[data-at='top'] a:first-child, .ends[data-at='end'] a:last-child { display: none; }
-.js .ends:not([data-at]) a:last-child, .ends[data-at='top'] a:last-child { border-left: 0; border-radius: 8px; }
-.ends :focus-visible { outline-color: var(--wire); }
-.foot { padding-right: max(150px, calc((100vw - var(--wrap)) / 2 + var(--edge))); }
+/* The arrow in the lower right corner, where people look for it. It points down until the end
+   of the page, then up. The footer leaves room for it. */
+.ends { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(10px, env(safe-area-inset-bottom)); z-index: 18; display: grid; place-items: center; width: 48px; height: 48px; border: 2px solid var(--desk-soft); border-radius: 10px; background: var(--rail); box-shadow: 0 6px 18px var(--shade); transition: opacity var(--fade), background-color var(--tint), scale var(--press); }
+.ends svg { width: 26px; height: 26px; fill: none; stroke: var(--wire); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; transition: rotate var(--quick) var(--ease); }
+.ends[href='#top'] svg { rotate: -180deg; }
+.ends:hover { background: color-mix(in srgb, var(--rail) 78%, var(--open)); }
+.ends:active { scale: 0.97; }
+.ends:focus-visible { outline-color: var(--wire); border-radius: 10px; }
+/* The first screen stays clear. Without scripts the arrow is always there. */
+.js .ends:not(.on, :focus-visible) { opacity: 0; pointer-events: none; }
+.foot { padding-right: max(84px, calc((100vw - var(--wrap)) / 2 + var(--edge))); }
 
 /* The guided opening: the words scroll, the record stays and changes */
 /* A link to it goes all the way up, past the menu */
@@ -301,8 +300,6 @@ html:not(.js) .cue { display: none; }
   /* LinkedIn takes a line, and the other two share the next one */
   .close .btn { flex: 1 1 auto; }
   .close .btn:first-child, .gate { flex-basis: 100%; }
-  .ends.aside:not(:focus-within) { opacity: 0; translate: 0 70px; pointer-events: none; }
-  .foot { padding-right: var(--edge); padding-bottom: 72px; }
   .menubar, .foot { padding-left: calc(max(0px, (100% - var(--wrap)) / 2) + var(--edge) + var(--lane)); }
 }
 

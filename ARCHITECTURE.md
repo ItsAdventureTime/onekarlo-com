@@ -12,7 +12,7 @@ index.html                 all text and markup
     ├── src/story.ts       the opening: job steps and the AI question
     ├── src/reveal.ts      pictures that join up and words that light up when reached
     ├── src/small.ts       lot trace, four AI decisions, payment rule, job match, small
-    │                      pictures, sliding panels, menu highlight, top/bottom links, top strip
+    │                      pictures, sliding panels, menu highlight, corner arrow, top strip
     ├── src/mail.ts        "Show my email": the check, the address, every error message
     ├── src/theme.ts       light and dark switch
     └── src/styles/

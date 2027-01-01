@@ -80,7 +80,7 @@ message there and works only on the live site.
 | `src/main.ts` | Starts the scripts below, and draws the later sections in spare moments |
 | `src/story.ts` | The opening, where four notes become one record |
 | `src/reveal.ts` | Pictures that join up, and words that light up, when you reach them |
-| `src/small.ts` | The lot trace, the four AI decisions, the job match, the small pictures, the panels that slide open, the Top and Bottom links |
+| `src/small.ts` | The lot trace, the four AI decisions, the job match, the small pictures, the panels that slide open, the arrow in the corner |
 | `src/mail.ts`, `worker/index.ts` | The email button, and the check that has to pass before the address is sent |
 | `src/theme.ts`, `public/theme.js` | The light and dark versions |
 | `src/styles/` | Color tokens, fonts, layout and components |

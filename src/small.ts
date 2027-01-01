@@ -200,29 +200,25 @@ export function startStrip(): void {
   new ResizeObserver(measure).observe(document.body);
 }
 
-// The two links in the corner, to the top and the bottom. Each one hides at its own end. On a
-// phone they'd lie over the words, so they step aside while someone reads down the page.
+// The arrow in the corner. It shows up once someone scrolls and leads to the end of the page.
+// There it turns over and leads back to the top.
 export function startEnds(): void {
-  const ends = document.querySelector<HTMLElement>('#ends');
+  const arrow = document.querySelector<HTMLAnchorElement>('#ends');
   const end = document.querySelector('#end');
-  if (!ends || !end) return;
-  let last = scrollY;
-  let bottom = false;
-  const update = () => {
-    const top = scrollY < innerHeight / 2;
-    ends.dataset.at = bottom ? 'end' : top ? 'top' : '';
-    if (Math.abs(scrollY - last) < 6 && !bottom && !top) return;
-    ends.classList.toggle('aside', scrollY > last && !bottom && !top);
-    last = scrollY;
-  };
+  if (!arrow || !end) return;
+  const scrolled = () => arrow.classList.toggle('on', scrollY > 40);
+  addEventListener('scroll', scrolled, { passive: true });
+  scrolled();
   new IntersectionObserver(
     ([entry]) => {
-      bottom = entry.intersectionRatio > 0.5;
-      update();
+      const there = entry.intersectionRatio > 0.5;
+      const label = there ? 'Scroll to the top' : 'Scroll to the bottom';
+      arrow.setAttribute('href', there ? '#top' : '#end');
+      arrow.setAttribute('aria-label', label);
+      arrow.title = label;
     },
     { threshold: [0, 0.51] },
   ).observe(end);
-  addEventListener('scroll', update, { passive: true });
   // Text that changes on the way down can make the page a line longer, so it finishes the job.
   // Someone who stops the scrolling earlier is left alone.
   const finish = () => {
@@ -230,7 +226,9 @@ export function startEnds(): void {
     if (left > 1 && left < 120) scrollBy(0, left);
   };
   // The same function each time, so presses can't pile up listeners in a browser without scrollend
-  ends.querySelector('[href="#end"]')!.addEventListener('click', () => addEventListener('scrollend', finish, { once: true }));
+  arrow.addEventListener('click', () => {
+    if (arrow.hash === '#end') addEventListener('scrollend', finish, { once: true });
+  });
 }
 
 // Mark the section being read in the menu bar.

@@ -144,16 +144,20 @@ in both. Inside a window they use `--rail-in`.
 - The three ways to get in touch sit on one line, all the same height. LinkedIn is the main
   one, so it's the brightest. On phones it takes the first line, and GitHub and the email
   share the next.
-- LinkedIn's button is solid white with its own blue logo, in the menu and at the end. Its
-  [brand rules](https://brand.linkedin.com/in-logo) prefer blue on white. They don't allow
-  other colors, a changed shape or anything drawn over the logo.
+- LinkedIn's button follows the theme, in the menu and at the end. Light mode shows the blue
+  logo on white. Dark mode shows the white logo on LinkedIn's blue.
+- LinkedIn's [brand rules](https://brand.linkedin.com/in-logo) allow the logo in blue, white
+  or black, with its shape unchanged. LinkedIn offers no ready-made button in two themes. Its
+  profile badge [ended in December 2026](https://www.linkedin.com/help/linkedin/answer/a517984).
 - GitHub is shown with its own logo and name, white on navy. Its
   [brand rules](https://brand.github.com/foundations/logo) don't allow other colors, effects
   or changes to the shape.
-- "Top" and "Bottom" sit joined in the lower right corner, where people look for them. At
-  either end of the page, only the link that still leads somewhere is left.
-- On phones the two step aside while someone reads down, so they don't cover the words. They
-  come back on the first scroll up. The footer leaves room for "Top".
+- One arrow sits in the lower right corner, where people look for it. It points down and leads
+  to the end of the page. There it turns over and leads back to the top.
+- It stays out of the menu, because on phones the menu scrolls away with the page.
+- It appears after the first bit of scrolling, so the first screen stays clear. Keyboard focus
+  brings it up too, and the footer leaves room for it.
+- The arrow has no visible words. Its name for screen readers changes with its direction.
 
 ## Accessibility
 
@@ -375,9 +379,9 @@ scrolling, and the sample job still changes with each step.
 - [ ] The built files contain no email address, readable or scrambled.
 - [ ] "Show my email" shows the address after the check, and Copy copies it. With the check
       blocked, it explains what to do.
-- [ ] "Bottom" reaches the very bottom, "Top" the very top, and neither covers the footer.
-- [ ] The LinkedIn logo is blue on solid white in both themes.
-      On phones the footer link does the second half.
+- [ ] The arrow reaches the very bottom, turns over, reaches the very top, and never covers
+      the footer.
+- [ ] The LinkedIn logo is blue on white in light mode and white on blue in dark mode.
 - [ ] Nothing loads from another site before "Show my email" is pressed.
 - [ ] Reading only the headings and the bold words still tells the story.
 - [ ] New copy follows the content guide.

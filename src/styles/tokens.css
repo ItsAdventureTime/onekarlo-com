@@ -39,6 +39,11 @@
   --wire-wash: light-dark(#3158a0, #352f22);
   --on-brass: #0e1a30;
   --brass-over: light-dark(#ffcd6b, #ffd07a);
+  /* The LinkedIn button: background, hover, words, logo */
+  --in-back: light-dark(#ffffff, #0a66c2);
+  --in-over: light-dark(#dfeafb, #004182);
+  --in-ink: light-dark(#0e1a30, #ffffff);
+  --in-logo: light-dark(#0a66c2, #ffffff);
   --open: light-dark(#b3d5ff, #93c1ff);
   --open-desk: light-dark(#b3d5ff, #9cc7ff);
   --on-open: light-dark(#0e1a30, #0e1a30);

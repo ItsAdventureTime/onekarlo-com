@@ -31,10 +31,10 @@ button.link { border: 0; background: none; color: inherit; text-decoration: unde
 /* The quieter buttons beside the main one */
 .btn.side { background: var(--rail); color: var(--rail-ink); }
 .btn.side:hover { background: color-mix(in srgb, var(--rail) 82%, var(--open)); }
-/* LinkedIn asks for its blue logo on solid white, with nothing drawn over it */
-.btn.linkedin { gap: 0.5em; background: #fff; color: #0e1a30; }
-.btn.linkedin:hover { background: #dfeafb; }
-.linkedin svg { flex: none; width: 1.35em; height: 1.35em; fill: #0a66c2; }
+/* LinkedIn's colors, one pair for each theme: the blue logo on white, or the white logo on blue */
+.btn.linkedin { gap: 0.5em; background: var(--in-back); color: var(--in-ink); }
+.btn.linkedin:hover { background: var(--in-over); }
+.linkedin svg { flex: none; width: 1.35em; height: 1.35em; fill: var(--in-logo); }
 .github { width: 120px; height: 28px; fill: currentColor; }
 /* While the check runs, the email button has the blue dots of something still open. The
    address gets the brass edge of something settled. */
