@@ -201,24 +201,27 @@ export function startStrip(): void {
 }
 
 // The arrow in the corner. It shows up once someone scrolls and leads to the end of the page.
-// There it turns over and leads back to the top.
+// There it turns over, and it keeps leading back to the top until someone is there. Scrolling up
+// a little to read something again doesn't turn it back.
 export function startEnds(): void {
   const arrow = document.querySelector<HTMLAnchorElement>('#ends');
   const end = document.querySelector('#end');
   if (!arrow || !end) return;
-  const scrolled = () => arrow.classList.toggle('on', scrollY > 40);
+  const point = (to: '#top' | '#end') => {
+    if (arrow.getAttribute('href') === to) return;
+    const label = to === '#top' ? 'Scroll to the top' : 'Scroll to the bottom';
+    arrow.setAttribute('href', to);
+    arrow.setAttribute('aria-label', label);
+    arrow.title = label;
+  };
+  const scrolled = () => {
+    const away = scrollY > 40;
+    arrow.classList.toggle('on', away);
+    if (!away) point('#end');
+  };
   addEventListener('scroll', scrolled, { passive: true });
   scrolled();
-  new IntersectionObserver(
-    ([entry]) => {
-      const there = entry.intersectionRatio > 0.5;
-      const label = there ? 'Scroll to the top' : 'Scroll to the bottom';
-      arrow.setAttribute('href', there ? '#top' : '#end');
-      arrow.setAttribute('aria-label', label);
-      arrow.title = label;
-    },
-    { threshold: [0, 0.51] },
-  ).observe(end);
+  new IntersectionObserver((entries) => entries.at(-1)!.intersectionRatio > 0.5 && point('#top'), { threshold: 0.51 }).observe(end);
   // Text that changes on the way down can make the page a line longer, so it finishes the job.
   // Someone who stops the scrolling earlier is left alone.
   const finish = () => {

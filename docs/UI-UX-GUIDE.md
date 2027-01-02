@@ -159,6 +159,8 @@ in both. Inside a window they use `--rail-in`.
   or changes to the shape.
 - One arrow sits in the lower right corner, where people look for it. It points down and leads
   to the end of the page. There it turns over and leads back to the top.
+- Once it points up, it stays that way until the visitor is back at the top. Scrolling up a
+  little to read something again must not turn it around.
 - It stays out of the menu, because on phones the menu scrolls away with the page.
 - It appears after the first bit of scrolling, so the first screen stays clear. Keyboard focus
   brings it up too, and the footer leaves room for it.
@@ -384,6 +386,7 @@ scrolling, and the sample job still changes with each step.
 - [ ] The built files contain no email address, readable or scrambled.
 - [ ] "Show my email" shows the address after the check, and Copy copies it. With the check
       blocked, it explains what to do.
+- [ ] After the bottom, the arrow still points up when you scroll up a little.
 - [ ] The arrow reaches the very bottom, turns over, reaches the very top, and never covers
       the footer.
 - [ ] The LinkedIn logo is blue on white in light mode and white on blue in dark mode.

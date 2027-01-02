@@ -81,7 +81,7 @@ Otherwise choose a sensible default and tell me.
 - Keep the email address on the server. Show it only after a bot check that the server
   confirms, and load that check only when someone presses the button.
 - On a long page, put one arrow in the lower right corner. It leads down to the end, then
-  turns over and leads back to the top.
+  turns over and leads back to the top. It stays turned until the visitor is there.
 - Show the LinkedIn and GitHub logos exactly as their brand pages ask, with a version for
   light mode and one for dark mode.
 - Pick a heading font of normal width that suits me, and show me a few on the real page first.
