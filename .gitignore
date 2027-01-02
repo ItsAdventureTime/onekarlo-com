@@ -3,6 +3,7 @@ node_modules/
 .pnpm-store/
 dist/
 .wrangler/
+.vite/
 *.tsbuildinfo
 
 # Keys and local settings. The real ones live in the Cloudflare dashboard.
@@ -12,9 +13,17 @@ dist/
 *.pem
 *.key
 *.p12
+*.pfx
+id_rsa*
+id_ecdsa*
+id_ed25519*
+*credentials*.json
+*service-account*.json
+secrets.*
 
-# Logs and test reports
+# Logs, recordings and test reports. A .har file can hold cookies and keys.
 *.log
+*.har
 coverage/
 test-results/
 playwright-report/
@@ -29,20 +38,51 @@ Desktop.ini
 .idea/
 .vscode/
 *.swp
+*.bak
+*.orig
 
 # Working files of AI agents and design tools
 .agents/
 .aider*
+.antigravity/
 .claude/
 .codex/
 .cursor/
+.cursorrules
 .gemini/
 .impeccable/
+.lean-ctx/
+.mcp.json
+.opencode/
 .playwright-mcp/
 .serena/
+.windsurf/
+.windsurfrules
 skills-lock.json
 
-# Loose screenshots. The ones the README shows are in docs/images/.
+# Documents, exports and archives, such as a resume or a downloaded copy of an account
+*.pdf
+*.doc
+*.docx
+*.xls
+*.xlsx
+*.ppt
+*.pptx
+*.csv
+*.sql
+*.sqlite*
+*.zip
+*.tar
+*.tgz
+*.gz
+*.7z
+
+# Recordings
+*.mov
+*.mp4
+*.webm
+
+# Loose screenshots. The ones the README shows are named under docs below.
 /*.png
 /*.jpg
 /*.jpeg
@@ -50,6 +90,9 @@ skills-lock.json
 
 # Notes stay private unless they are named here, so a draft can't be published by accident
 *.md
+*.txt
+/docs/*
+/docs/images/*
 !/README.md
 !/ARCHITECTURE.md
 !/CONTRIBUTING.md
@@ -58,6 +101,14 @@ skills-lock.json
 !/docs/CONTENT-GUIDE.md
 !/docs/UI-UX-GUIDE.md
 !/docs/WEBSITE-PROMPT.md
+!/docs/images/
+!/docs/images/home-*.png
+!/docs/images/phone-*.png
+!/docs/images/record-*.png
 
-# Private notes about other projects, kept until their owner has a copy elsewhere. Never commit them.
+# Text files the website serves
+!/public/*.txt
+!/public/fonts/OFL.txt
+
+# Set aside on this computer only
 /obsolete-for-deletion/
