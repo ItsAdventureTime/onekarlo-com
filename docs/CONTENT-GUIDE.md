@@ -16,6 +16,9 @@ Leave these out of the site and out of this repository:
 A framework or platform may be named when it says something about the work. If a detail
 only helps someone guess who the client was, take it out.
 
+**Live demos are the one exception.** Juan Karlo decides which ones get a link. The button says
+what the system does, never who it was built for, even if the demo or its address shows a name.
+
 ## The message
 
 The first screen answers three things in this order:
@@ -113,6 +116,7 @@ Each full project in `#work` has text on one side and a picture on the other.
 | You'd want this if | One situation a client would recognize, in the words they'd use |
 | The problem | What was going wrong before, in one sentence |
 | What I built | The answer in one sentence |
+| Live demo | Only if there is one: "Try the inventory demo", then what to expect |
 | How it works | Concrete rules, one per line, inside a `details` element |
 | Tools | Technologies only |
 | Picture | A redrawn screen with made-up data |

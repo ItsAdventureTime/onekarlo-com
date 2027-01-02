@@ -22,7 +22,8 @@ single record.
 
 The rest of the page follows from that:
 
-- real projects, redrawn with made-up data because client names stay private;
+- real projects, redrawn with made-up data because client records stay private, and two live
+  demos to try;
 - [Delegate Ops](https://delegateops.business), Juan Karlo's own business, for anyone who wants
   an app of their own;
 - how the work gets done, and who decides what;
