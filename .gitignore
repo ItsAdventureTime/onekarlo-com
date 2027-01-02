@@ -1,15 +1,39 @@
-# Packages and build output
-node_modules/
-.pnpm-store/
-dist/
-.wrangler/
-.vite/
-*.tsbuildinfo
+# Everything at the top of the project stays private unless it is named here. A new tool can add
+# its own folder, settings or logs without them ending up on GitHub.
+/*
+!/.github/
+!/docs/
+!/public/
+!/src/
+!/tools/
+!/worker/
+!/.editorconfig
+!/.gitattributes
+!/.gitignore
+!/ARCHITECTURE.md
+!/CONTRIBUTING.md
+!/LICENSE
+!/README.md
+!/SECURITY.md
+!/index.html
+!/package.json
+!/package-lock.json
+!/tsconfig.json
+!/vite.config.ts
+!/wrangler.jsonc
 
-# Keys and local settings. The real ones live in the Cloudflare dashboard.
-.env*
-.dev.vars*
-.npmrc
+# The rules below also work inside the folders named above.
+
+# Hidden files and folders: settings, caches, logs and keys such as .env and .dev.vars.
+# The real keys live in the Cloudflare dashboard.
+.*
+!/.github/
+!/.editorconfig
+!/.gitattributes
+!/.gitignore
+!/public/.well-known/
+
+# Keys
 *.pem
 *.key
 *.p12
@@ -21,46 +45,29 @@ id_ed25519*
 *service-account*.json
 secrets.*
 
-# Logs, recordings and test reports. A .har file can hold cookies and keys.
-*.log
-*.har
+# Packages, build output, logs and test reports. A .har file can hold cookies and keys.
+node_modules/
+dist/
 coverage/
 test-results/
-playwright-report/
-.lighthouseci/
+logs/
+*.tsbuildinfo
+*.log
+*.jsonl
+*.har
 
-# Operating systems and editors
-.DS_Store
-.Spotlight-V100
-.Trashes
-Thumbs.db
-Desktop.ini
-.idea/
-.vscode/
-*.swp
-*.bak
-*.orig
+# Working files of coding assistants and their add-ons
+agents/
+plugins/
+prompts/
+skills/
+transcripts/
+*.local.*
+*.mdc
+*.prompt
+*.skill
 
-# Working files of AI agents and design tools
-.agents/
-.aider*
-.antigravity/
-.claude/
-.codex/
-.cursor/
-.cursorrules
-.gemini/
-.impeccable/
-.lean-ctx/
-.mcp.json
-.opencode/
-.playwright-mcp/
-.serena/
-.windsurf/
-.windsurfrules
-skills-lock.json
-
-# Documents, exports and archives, such as a resume or a downloaded copy of an account
+# Documents, exports, archives, recordings and backup copies, such as a resume
 *.pdf
 *.doc
 *.docx
@@ -76,17 +83,13 @@ skills-lock.json
 *.tgz
 *.gz
 *.7z
-
-# Recordings
 *.mov
 *.mp4
 *.webm
-
-# Loose screenshots. The ones the README shows are named under docs below.
-/*.png
-/*.jpg
-/*.jpeg
-/*.webp
+*.bak
+*.orig
+Thumbs.db
+Desktop.ini
 
 # Notes stay private unless they are named here, so a draft can't be published by accident
 *.md
@@ -108,7 +111,5 @@ skills-lock.json
 
 # Text files the website serves
 !/public/*.txt
+!/public/.well-known/*.txt
 !/public/fonts/OFL.txt
-
-# Set aside on this computer only
-/obsolete-for-deletion/
